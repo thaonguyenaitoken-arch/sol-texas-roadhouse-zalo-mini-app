@@ -78,7 +78,7 @@ export const CategoryItemSkeleton: FC<{ numImages: number }> = ({ numImages }) =
 					<div className="flex flex-col space-x-2 items-center rounded-full">
 						<ImageSkeleton className="w-12 h-12 rounded-full" />
 						<TextSkeleton size="xxSmall" className="text-gray mt-1 mb-1">
-							Cà Phê
+							Steak Mỹ
 						</TextSkeleton>
 					</div>
 				</div>

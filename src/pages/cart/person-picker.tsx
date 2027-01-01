@@ -11,7 +11,7 @@ export const PersonPicker: FC = () => {
     return <RequestPersonPickerPhone />;
   }
 
-  return <ListItem title={`${user.name} - ${phone}`} subtitle="Người nhận" />;
+  return <ListItem title={user.name ? `${user.name} - ${phone}` : phone} subtitle="Người nhận" />;
 };
 
 export const RequestPersonPickerPhone: FC = () => {

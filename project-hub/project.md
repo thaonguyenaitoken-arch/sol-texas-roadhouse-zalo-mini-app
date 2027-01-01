@@ -44,5 +44,5 @@ REST (tích hợp Airtable / Backend API tùy chọn; hiện tại fallback về
 - Open — pending PO/PM: Xác nhận vai trò, người duyệt UI/UX và Zalo Mini App ID (`OI-0001`, `INT-0001`).
 - Open — pending PO/PM: Cung cấp bảng giá VNĐ chính thức của Texas Roadhouse Landmark 81 cho các món đang dùng giá tham khảo từ `texasroadhouse.com/global-menu` (`OI-0002`).
 - Open — pending Tech Lead: Cấu hình `API_SERVER`, `API_TOKEN` và backend tạo chữ ký `mac` cho thanh toán ZaloPay (`OI-0003`).
-- Open — pending DevOps / SRE: Thiết lập Zalo Mini App ID thật và quy trình deploy `zmp deploy` (`OI-0004`).
+- Open — pending DevOps / SRE: Đã có Zalo Mini App ID `1787027345236730248` (`SOL Dining S79`) và đã deploy Testing tại commit `9208f3f`; chờ `OI-0002`/`OI-0003` và kiểm thử trước khi gửi duyệt PROD (`OI-0004`).
 - Open — pending Tech Lead: Xây dựng context store bằng `/aidlc-context` sau lần triển khai PROD đầu tiên (`OI-0005`).

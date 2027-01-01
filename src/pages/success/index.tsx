@@ -28,7 +28,9 @@ const SuccessPage: FC = () => {
 				<img src={success} className="w-28 h-28 object-cover" alt="success" />
 				<Text className="font-bold text-2xl text-slate-700">Cảm ơn quý khách!</Text>
 				<Text className="text-sm text-slate-500 text-center">
-					Yêu cầu đặt món tại <strong>Texas Roadhouse Landmark 81</strong> đã được ghi nhận.
+					Đây là <strong>bản dùng thử</strong>, đơn hàng chưa được gửi tới nhà hàng{" "}
+					<strong>Texas Roadhouse Landmark 81</strong>. Để đặt bàn, vui lòng gọi hotline{" "}
+					<strong>0888 153 689</strong>.
 				</Text>
 				{lastOrder && (
 					<Box className="w-full max-w-sm bg-white rounded-xl p-4 space-y-1.5 border border-slate-200 text-left">

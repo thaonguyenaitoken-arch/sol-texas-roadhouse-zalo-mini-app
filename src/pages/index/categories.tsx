@@ -35,7 +35,7 @@ export const CategoriesDev: FC = () => {
 	const checkLengthCategory = Array.isArray(categories) && categories.length > 0 ? categories.length : 6;
 
 	return (
-		<div className="grid grid-cols-4 items-center">
+		<div className="grid grid-cols-4 items-start gap-y-2 py-2">
 			{isLoading ? (
 				<CategoryItemSkeleton numImages={Number(checkLengthCategory)} />
 			) : (
@@ -45,7 +45,7 @@ export const CategoriesDev: FC = () => {
 					<div key={i} onClick={() => gotoCategory(category?.id)} className="w-full">
 						<div className="flex flex-col items-center rounded-full">
 							<img className="w-12 h-12 rounded-full" src={category.fields.icon} />
-							<Text size="xxSmall" className="text-gray mt-1 mb-1">
+							<Text size="xxSmall" className="text-gray text-center px-1 mt-1 mb-1">
 								{category.fields.name}
 							</Text>
 						</div>

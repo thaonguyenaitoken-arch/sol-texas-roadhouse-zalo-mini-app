@@ -28,13 +28,12 @@ const NotificationList: FC = () => {
 					noDivider
 					items={notify}
 					renderLeft={(item: NotifyItem) => (
-						// eslint-disable-next-line jsx-a11y/alt-text
-						<img className="w-10 h-10 rounded-full" src={convertIconStatus(item.fields.status)} />
+						<img className="w-10 h-10 rounded-full object-cover" src={convertIconStatus(item.fields.status)} alt="" />
 					)}
 					renderRight={(item) => (
 						<Box key={item.id}>
 							<Text.Header>{item.fields.title}</Text.Header>
-							<Text size="small" className="text-gray overflow-hidden whitespace-nowrap text-ellipsis">
+							<Text size="small" className="text-gray leading-snug mt-0.5">
 								{item.fields.description}
 							</Text>
 						</Box>

@@ -118,12 +118,8 @@ export const ProductPicker: FC<ProductPickerProps> = ({ children, product, selec
 								<Text>
 									<FinalPrice options={options}>{product.fields}</FinalPrice>
 								</Text>
-								<Text>
-									<div
-										dangerouslySetInnerHTML={{
-											__html: product.fields?.description ?? ""
-										}}
-									></div>
+								<Text size="small" className="text-gray leading-snug">
+									{product.fields?.description ?? ""}
 								</Text>
 							</Box>
 							<Box className="space-y-5">

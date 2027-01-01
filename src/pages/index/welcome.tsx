@@ -25,10 +25,11 @@ export const Welcome: React.FC = () => {
 							<img
 								className="w-8 h-8 rounded-lg border-inset"
 								src={getConfig((c) => c.template.headerLogo) || logo}
+								alt="Sense Of Life"
 							/>
 							<Box>
 								<Text.Title size="small">{appConfig.app.title}</Text.Title>
-								{user.state === "hasValue" ? (
+								{user.state === "hasValue" && user.contents?.name ? (
 									<Text size="xxSmall" className="text-gray">
 										Chào {user.contents.name}! • B1-39 Landmark 81
 									</Text>
