@@ -1,0 +1,19 @@
+{
+ "entries": [
+  {
+   "path": ".claude/skills",
+   "include_only": [
+    "aidlc-bootstrap",
+    "aidlc-bug",
+    "aidlc-check",
+    "aidlc-context",
+    "aidlc-cr",
+    "aidlc-doctor",
+    "aidlc-feedback",
+    "aidlc-next",
+    "aidlc-onboarding",
+    "aidlc-status"
+   ]
+  }
+ ]
+}

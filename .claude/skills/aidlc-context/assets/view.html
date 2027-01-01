@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ctx-source-hash" content="__HASH__">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="__BPMN_JS__/assets/diagram-js.css">
+<link rel="stylesheet" href="__BPMN_JS__/assets/bpmn-js.css">
+<link rel="stylesheet" href="__BPMN_JS__/assets/bpmn-font/css/bpmn.css">
+<link rel="stylesheet" href="__DMN_JS__/assets/dmn-js-shared.css">
+<link rel="stylesheet" href="__DMN_JS__/assets/dmn-js-drd.css">
+<link rel="stylesheet" href="__DMN_JS__/assets/dmn-font/css/dmn.css">
+<style>
+/* Layout: a light rail on the left carries the product, the search and every page; the paper on the right carries the
+   page title, its tabs and the work; the detail panel opens on the right only while something is selected.
+   Look: cobalt on a cool slate paper, Inter for text and JetBrains Mono for ids, columns and code.
+   One light content surface, because the diagrams are drawn on white. */
+:root {
+  --paper: #f5f6f8; --surface: #ffffff; --surface-2: #eff1f5; --sunken: #e6e9ef;
+  --line: #dcdfe6; --line-strong: #b9c0cc; --grid: #e7edf5;
+  --ink: #0f172a; --ink-2: #334155; --ink-3: #52607a;
+  --accent: #2347c5; --accent-ink: #1a3597; --accent-wash: #e8edfc; --accent-line: #c3d0f5; --focus: #2347c5;
+  --rail: #ffffff; --rail-2: #f1f3f7; --rail-3: #e6ebf7; --rail-line: #dcdfe6; --rail-ink: #0f172a; --rail-mute: #52607a; --mark: #2347c5;
+  --ok: #1d6e37; --okbg: #e6f4ea; --bad: #a8242b; --badbg: #fbe9ea; --warn: #8a5200; --warnbg: #fdf0dc; --hl: #fdf0b8;
+  /* one pair per kind of thing the store names: a tag is always written in its pair */
+  --rl: #2347c5; --rlbg: #e8edfc; --rlln: #c3d0f5;
+  --tp: #2347c5; --tpbg: #e8edfc; --tpln: #c3d0f5;
+  --wf: #6d3fc4; --wfbg: #f0eafb; --wfln: #d6c9f1;
+  --qd: #a8283a; --qdbg: #fbe9ec; --qdln: #f0c2ca;
+  --op: #8a5500; --opbg: #fdf0d8; --opln: #f0d3a0;
+  --st: #3a4f68; --stbg: #edf1f6; --stln: #d0d9e5;
+  --dm: #0f172a; --dmbg: #e6e9ef; --dmln: #c6ccd8;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head: var(--sans);
+  /* the diagram libraries read their own font variables */
+  --bjs-font-family: var(--sans); --popup-font-family: var(--sans); --search-font-family: var(--sans); --drd-font-family-monospace: var(--mono);
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-xs: 12px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px;
+  --r-1: 4px; --r-2: 6px; --r-3: 10px;
+  --shadow: 0 1px 2px rgba(15, 45, 79, .06), 0 2px 8px -2px rgba(15, 45, 79, .08);
+  --pw: 480px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+[hidden] { display: none !important; }
+body { font: 400 var(--fs-md)/1.55 var(--sans); color: var(--ink); background: var(--paper); color-scheme: light;
+  display: grid; grid-template-columns: 252px minmax(0, 1fr); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--mark); color: var(--rail); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-1); }
+code, kbd { font: 400 12px/1.4 var(--mono); }code { background: var(--sunken); padding: 1px 5px; border-radius: var(--r-1); color: var(--ink); }
+kbd { border: 1px solid var(--line-strong); border-radius: var(--r-1); padding: 0 5px; background: var(--surface-2); }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; font-family: var(--head); }
+
+/* ---- the rail ---- */
+#rail { border-right: 1px solid var(--line); background: var(--rail); color: var(--rail-ink); overflow-y: auto; padding-bottom: 24px; scrollbar-width: thin; scrollbar-color: var(--rail-line) transparent; }
+#brand { display: flex; flex-direction: column; gap: 2px; padding: 22px 22px 6px; color: inherit; text-decoration: none; }
+#brand .b1 { font-family: var(--head); font-weight: 600; font-size: var(--fs-xl); letter-spacing: -.015em; line-height: 1.2; }
+#brand .b2 { font-size: var(--fs-xs); color: var(--rail-mute); }
+.srch { position: relative; margin: 16px 16px 8px; }
+#jump { width: 100%; font: inherit; font-size: var(--fs-md); padding: 8px 30px 8px 12px; border: 1px solid var(--rail-line); border-radius: var(--r-2); background: var(--rail-2); color: var(--rail-ink); }
+#jump::placeholder { color: var(--rail-mute); }
+#jump:focus { background: var(--rail-3); }
+#jump:focus-visible, .ri:focus-visible, #brand:focus-visible { outline-color: var(--mark); }
+.srch kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; color: var(--rail-mute); border-color: var(--rail-line); font-size: var(--fs-xs); pointer-events: none; }
+#doms { padding: 0 10px; }
+#doms .grp { font-size: var(--fs-xs); color: var(--rail-mute); padding: 18px 12px 6px; }
+.ri { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; border: 0; background: none; color: var(--rail-ink); font: 400 var(--fs-md)/1.35 var(--sans); padding: 8px 12px; border-radius: var(--r-2); cursor: pointer; transition: background .15s; }
+.ri:hover { background: var(--rail-2); }
+.ri.on { background: var(--rail-3); font-weight: 500; }
+.ri .rc { font: 500 12px/1.35 var(--mono); color: var(--rail-mute); min-width: 34px; }
+.ri.on .rc { color: var(--mark); }
+.ri:disabled { color: var(--rail-mute); opacity: .6; cursor: default; }
+.ri:disabled:hover { background: none; }
+
+#legend { margin: 22px 16px 0; padding: 12px 6px 0; border-top: 1px solid var(--rail-line); font-size: var(--fs-xs); color: var(--rail-mute); }
+#legend summary { cursor: pointer; padding: 4px 6px; border-radius: var(--r-1); color: var(--rail-ink); font-size: var(--fs-md); }
+#legend summary:hover { background: var(--rail-2); }
+#legend dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; margin: 12px 0 10px; align-items: center; }
+#legend dt, #legend dd { margin: 0; }
+#legend dd code { background: var(--rail-2); color: var(--rail-ink); }
+#legend p { margin: 6px 0 0; line-height: 1.55; }
+#legend p b { color: var(--rail-ink); font-weight: 500; }
+
+/* ---- the page: title, tabs ---- */
+#col { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; }
+#page { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0 32px; display: flex; align-items: center; gap: 22px; min-height: 40px; }
+#ptitle { display: flex; align-items: center; gap: 10px; flex: none; }
+#ptitle:empty { display: none; }
+#ptitle h1 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -.015em; margin: 0; }
+#ptitle .code { font: 500 var(--fs-md)/24px var(--mono); background: var(--rail); color: var(--mark); padding: 0 9px; border-radius: var(--r-1); }
+nav#tabs { display: flex; gap: 2px; overflow-x: auto; margin: 0 -10px; min-width: 0; scrollbar-width: none; }
+nav#tabs button { border: 0; background: none; padding: 11px 12px 12px; font: inherit; font-size: var(--fs-md); color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+nav#tabs button:hover { color: var(--ink); }
+nav#tabs button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+nav#tabs .n { font: 500 12px/16px var(--mono); color: var(--ink-3); background: var(--sunken); border-radius: 8px; padding: 0 6px; margin-left: 6px; }
+nav#tabs button.on .n { background: var(--accent-wash); color: var(--accent-ink); }
+
+/* ---- stage and detail panel ---- */
+main { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; position: relative; }
+main.open { grid-template-columns: minmax(0, 1fr) var(--pw); }
+main:not(.open) aside { display: none; }
+#stage { position: relative; min-width: 0; min-height: 0; }
+.view { position: absolute; inset: 0; overflow: auto; padding: 20px 32px 0; display: none; font-size: var(--fs-md); line-height: 1.65; }
+.view.on { display: block; }
+/* prose: justified, in a measure of about 110 characters; tables and diagrams use the full width */
+.view > p, .view > ul, .view > ol, .view > blockquote { max-width: 110ch; }
+.view > p, .view > ul > li, .view > ol > li, .view > blockquote { text-align: justify; text-justify: inter-word; text-wrap: pretty; }
+main.open .view > p, main.open .view > ul > li, main.open .view > ol > li { text-align: left; }
+.view p.note { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-3); padding: 12px 16px; margin: 18px 0; }
+.glance { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.tag.lg { height: 30px; padding: 0 13px; font-size: var(--fs-md); gap: 7px; margin: 0; }
+button.tag.lg.dom, button.tag.lg.wf { font-family: var(--sans); }
+.tag.lg b { font: 600 var(--fs-md)/1 var(--mono); }
+.colsw { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-xs); color: var(--ink-3); margin: 8px 0 0; cursor: pointer; }
+.colsw input { margin: 0; accent-color: var(--accent); }
+.tw:not(.all) table.tpt :is(th, td):nth-child(n+5) { display: none; }
+.tw:not(.all) table.wft :is(th, td):nth-child(5), .tw:not(.all) table.wft :is(th, td):nth-child(10) { display: none; }
+.view h2 { font-size: var(--fs-xl); margin: 30px 0 10px; letter-spacing: -.012em; font-weight: 600; }
+.view h2:first-child { margin-top: 0; }
+.view h3 { font-size: var(--fs-lg); margin: 20px 0 6px; font-weight: 600; }
+.view p { margin: 8px 0; }
+.view li { margin: 4px 0; }
+.view a:not(.tag):not(.ref):not(.btn) { color: var(--accent); }
+aside { position: relative; border-left: 1px solid var(--line); background: var(--surface); overflow: auto; min-height: 0; box-shadow: -10px 0 24px -16px rgba(15, 45, 79, .25); }
+#grip { position: absolute; left: -3px; top: 0; bottom: 0; width: 7px; cursor: col-resize; z-index: 5; }
+#grip:hover, #grip.drag { background: linear-gradient(to right, transparent 3px, var(--accent) 3px, var(--accent) 4px, transparent 4px); }
+#pbar { position: sticky; top: 0; display: flex; gap: 10px; align-items: center; padding: 9px 16px; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2; min-height: 48px; }
+#pbar #phint { font-size: var(--fs-xs); color: var(--ink-3); flex: 1; }
+#pbody { padding: 18px 20px 56px; }
+#pbody h2 { font-size: var(--fs-lg); margin: 8px 0 8px; font-weight: 600; letter-spacing: -.008em; }
+#pbody h2.mono { font-family: var(--mono); font-size: var(--fs-lg); font-weight: 500; word-break: break-all; }
+#pbody h3 { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-3); margin: 24px 0 8px; letter-spacing: .02em; }
+#pbody p { margin: 6px 0; }
+.muted { color: var(--ink-3); }
+.built { font-size: var(--fs-xs); margin-top: 32px; }
+
+/* ---- one family of controls ---- */
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--r-2); padding: 3px 11px; min-height: 30px; font: 500 var(--fs-md)/1.2 var(--sans); cursor: pointer; color: var(--ink); transition: border-color .15s, background .15s, color .15s; }
+.btn:hover { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); }
+.btn:disabled { opacity: .4; cursor: default; background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn.quiet { border-color: transparent; background: none; color: var(--ink-2); }
+.btn.quiet:hover { background: var(--sunken); color: var(--ink); border-color: transparent; }
+select.btn { padding-right: 6px; }
+.seg { display: inline-flex; }
+.seg .btn { border-radius: 0; margin-left: -1px; min-width: 40px; justify-content: center; }
+.seg .btn:first-child { border-radius: var(--r-2) 0 0 var(--r-2); margin-left: 0; }
+.seg .btn:last-child { border-radius: 0 var(--r-2) var(--r-2) 0; }
+.seg .btn:hover { position: relative; z-index: 1; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: var(--fs-md); }
+.toolbar label { font-size: var(--fs-xs); color: var(--ink-3); }
+.toolbar .hint { margin-left: auto; color: var(--ink-3); font-size: var(--fs-xs); }
+.toolbar .sep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 2px; }
+
+/* a tag: every link to a thing the store names (rule, step, table, screen, domain) is one of these */
+.tag, a.ref { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: var(--r-1); border: 1px solid var(--stln); background: var(--stbg); color: var(--st);
+  font: 500 12px/1 var(--sans); white-space: nowrap; vertical-align: 1px; margin: 1px 4px 1px 0; text-decoration: none; max-width: 100%; }
+a.ref, button.tag, a.tag, .tag[role="link"] { cursor: pointer; transition: background .12s, border-color .12s, color .12s; }
+button.tag { appearance: none; font-family: var(--sans); }
+a.ref:hover, button.tag:hover, a.tag:hover { background: var(--accent-wash); border-color: var(--accent); color: var(--accent-ink); }
+.tag.br, a.ref.br, .tag.sr, a.ref.sr { background: var(--rlbg); border-color: var(--rlln); color: var(--rl); font-family: var(--mono); }
+.tag.tp, a.ref.tp { background: var(--tpbg); border-color: var(--tpln); color: var(--tp); font-family: var(--mono); }
+.tag.ct, a.ref.ct { background: var(--tpbg); border-color: var(--tp); color: var(--tp); font-family: var(--mono); font-weight: 600; }
+.ovct { font: 600 11px/1 var(--mono); color: var(--tp); background: var(--tpbg); border: 1px solid var(--tpln); border-radius: 4px; padding: 2px 4px; cursor: pointer; white-space: nowrap; }
+.ctcard { border: 1px solid var(--line); border-radius: var(--r-2, 6px); padding: 8px 10px; margin: 6px 0; }
+.ctcard.focus { border-color: var(--tp); box-shadow: 0 0 0 1px var(--tp); }
+.ctcard.dim { opacity: .35; }
+table.ctf tr[data-ctfield] { cursor: pointer; }
+table.ctf tr.on td { background: var(--tpbg); }
+.tag.qd, a.ref.qd { background: var(--qdbg); border-color: var(--qdln); color: var(--qd); font-family: var(--mono); }
+.tag.op, a.ref.op { background: var(--opbg); border-color: var(--opln); color: var(--op); font-family: var(--mono); }
+.tag.wf, a.ref.wf, button.tag.wf { background: var(--wfbg); border-color: var(--wfln); color: var(--wf); font-family: var(--mono); }
+.tag.tb, a.ref.tb, button.tag.tb { background: var(--stbg); border-color: var(--stln); color: var(--st); font-family: var(--mono); }
+.tag.el, .tag.step, a.ref.step, a.ref.st { background: var(--stbg); border-color: var(--stln); color: var(--st); }
+.tag.dom, a.ref.dom, button.tag.dom { background: var(--dmbg); border-color: var(--dmln); color: var(--dm); }
+.tag.on, a.ref.on { background: var(--rail); border-color: var(--rail); color: var(--mark); }
+.tag.br:hover, a.ref.br:hover, .tag.sr:hover, a.ref.sr:hover, .tag.tp:hover, a.ref.tp:hover, .tag.qd:hover, a.ref.qd:hover, .tag.op:hover, a.ref.op:hover,
+.tag.wf:hover, a.ref.wf:hover, .tag.tb:hover, a.ref.tb:hover { filter: brightness(.93); border-color: currentColor; background: inherit; }
+.tag.static { cursor: default; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.rec { display: inline-block; padding: 1px 8px; border-radius: var(--r-1); font-size: var(--fs-xs); white-space: nowrap; border: 1px solid transparent; }
+.rec.ok { color: var(--ok); background: var(--okbg); border-color: #c4e3cd; }
+.rec.bad { color: var(--bad); background: var(--badbg); border-color: #f1c3c6; font-weight: 600; }
+.rec.warn { color: var(--warn); background: var(--warnbg); border-color: #f1d6a8; }
+.pii { display: inline-block; font-size: var(--fs-xs); font-weight: 600; padding: 0 6px; border-radius: var(--r-1); background: var(--warnbg); color: var(--warn); }
+.card { border: 1px solid var(--line); border-radius: var(--r-3); padding: 12px 14px; margin: 10px 0; background: var(--surface); }
+.kv { display: grid; grid-template-columns: 112px 1fr; gap: 6px 12px; font-size: var(--fs-md); }
+.kv > div:nth-child(odd) { color: var(--ink-3); }
+blockquote { margin: 14px 0; padding: 10px 16px; background: var(--accent-wash); border-radius: var(--r-2); color: var(--ink); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+
+/* ---- tables ---- */
+.tw { overflow-x: auto; margin: 8px 0 18px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--surface); box-shadow: var(--shadow); }
+table.t { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--fs-md); line-height: 1.5; font-variant-numeric: tabular-nums; }
+table.t th, table.t td { padding: 6px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.t tr:last-child td { border-bottom: 0; }
+table.t th { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); background: var(--surface-2); white-space: nowrap; padding-top: 6px; padding-bottom: 6px; }
+table.t td { min-width: 96px; }
+table.t td.id, table.t th:first-child { position: sticky; left: 0; background: var(--surface); }
+table.t th:first-child { background: var(--surface-2); z-index: 1; }
+table.t td.id { font: 500 var(--fs-xs)/1.7 var(--mono); white-space: nowrap; min-width: 0; z-index: 1; color: var(--ink); }
+table.t tr.click { cursor: pointer; }
+/* System parameters: a long PROD value (JSON, a mail text) wraps and stops at 3 lines so Mismatch stays in view; the panel shows it whole */
+table.prm td:not(.id) { max-width: 26ch; min-width: 64px; }
+table.prm td:not(.id) code { white-space: normal; overflow-wrap: anywhere; display: -webkit-inline-box; max-width: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+table.t tr.click:hover td { background: var(--surface-2); }
+table.t tr.hl td { background: var(--hl) !important; }
+table.t tr.topic-start td { border-top: 2px solid var(--line-strong); }
+table.t td.muted { font-size: var(--fs-xs); }
+table.tpt td:nth-child(2) { min-width: 130px; } table.tpt td:nth-child(3) { min-width: 200px; } table.tpt td:nth-child(4) { min-width: 260px; }
+table.tpt td:nth-child(5), table.tpt td:nth-child(6) { min-width: 240px; } table.tpt td:nth-child(7) { min-width: 200px; }
+table.wft td:nth-child(2) { min-width: 150px; } table.wft td:nth-child(3), table.wft td:nth-child(4) { min-width: 56px; } table.wft td:nth-child(5) { min-width: 88px; }
+table.wft td:nth-child(6) { min-width: 170px; } table.wft td:nth-child(7) { min-width: 96px; } table.wft td:nth-child(8) { min-width: 260px; }
+table.wft td:nth-child(9) { min-width: 110px; } table.wft td:nth-child(10) { min-width: 240px; }
+table.brt td:nth-child(3) { min-width: 320px; }
+/* a decision table keeps the DMN look: double rule between the inputs and the outputs */
+table.dmn { border-collapse: collapse; background: var(--surface); border: 2px solid #3d4f66; font-size: var(--fs-md); }
+table.dmn th, table.dmn td { border: 1px solid var(--line-strong); padding: 7px 11px; vertical-align: top; text-align: left; }
+table.dmn th { background: var(--surface-2); font-weight: 600; }
+table.dmn th small { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+table.dmn th.hp { text-align: center; font-size: var(--fs-lg); min-width: 38px; }
+table.dmn .in-last, table.dmn .out-last { border-right: 3px double #3d4f66; }
+table.dmn th.ann { background: #fbfaf3; } table.dmn td.ann { background: #fffef8; }
+table.dmn td.case { font: 600 var(--fs-xs)/1.5 var(--mono); text-align: center; white-space: nowrap; }
+table.dmn tr.hl td { background: var(--hl) !important; }
+table.kdc tr.fld td { background: var(--surface); border-top: 1px solid var(--line-strong); }
+table.kdc td.where { font-weight: 600; white-space: nowrap; background: var(--surface-2) !important; }
+table.kdc td.mark { text-align: center; }
+.mk { font-weight: 700; } .mk.ok { color: var(--ok); } .mk.bad { color: var(--bad); }
+.srblock { margin: 0 0 34px; }
+.srblock h3 { margin: 0 0 6px; font-size: var(--fs-lg); }
+.srblock .meta, section.wf .meta { font-size: var(--fs-md); margin: 5px 0; }
+.srblock .meta b, section.wf .meta b { color: var(--ink-3); font-weight: 600; margin-right: 6px; }
+section.wf { margin: 0 0 34px; }
+.hit-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+
+/* ---- diagram frames: a sheet on a faint grid ---- */
+.frame { margin: 10px 0 18px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+.frame:fullscreen, .frame.max { position: fixed; inset: 0; z-index: 40; margin: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; background: var(--surface); box-shadow: none; }
+.frame:fullscreen .cv, .frame.max .cv { flex: 1; height: auto; }
+.l0box .cv { height: 750px; }
+.drdbox .cv { height: 56vh; }
+.cv, .dgm-vp { background: #fff; }
+.cv { flex: 1; min-height: 0; position: relative; }
+.frame.readable .hint::before { content: "Opened at 80% · Fit shows the whole diagram · "; color: var(--accent-ink); font-weight: 500; }
+.dgm-vp { overflow: hidden; max-height: 75vh; padding: 8px; cursor: grab; touch-action: pan-x pan-y; }
+.dgm-vp.drag { cursor: grabbing; user-select: none; }
+.dgm-vp svg { display: block; max-width: none; }
+.frame:fullscreen .dgm-vp, .frame.max .dgm-vp { flex: 1; max-height: none; overflow: auto; }
+.dgm-vp:focus-visible, .frame .cv:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.editor { position: fixed; inset: 0; z-index: 50; background: var(--surface); display: flex; flex-direction: column; }
+.editor .cv { flex: 1; min-height: 0; }
+.seqbox h3 { margin: 24px 0 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* the script-drawn diagrams carry their own palette; bring it to the page's (the SVG reads these tokens) */
+figure.dgm svg.cx { font-family: var(--sans); color: var(--ink); --ac: var(--accent); --act: rgba(31,85,166,.08); --acs: rgba(31,85,166,.24); --link: var(--accent); --muted: var(--ink-2); --soft: var(--ink-3); --rule: rgba(14,32,56,.18); }
+figure.dgm { margin: 10px 0 18px; }
+/* the script-drawn diagrams use the same scale: 12 for labels, 14 for titles; ids in the mono face */
+figure.dgm svg.cx text { font-size: 12px; }
+figure.dgm svg.cx text.nm, figure.dgm svg.cx text.pn, figure.dgm svg.cx text.zt { font-size: 14px; }
+figure.dgm svg.cx .mono { font-family: var(--mono); font-size: 12px; }
+g.arrow.hl line, g.arrow.hl path { stroke: var(--accent) !important; stroke-width: 3px !important; }
+g.arrow.hl text { font-weight: 700; }
+g.goto { cursor: pointer; }
+g.goto:hover text { fill: var(--accent); text-decoration: underline; }
+.callnote h3 { margin-top: 0; }
+.ov { display: flex; gap: 3px; white-space: nowrap; pointer-events: none; }
+.ovt { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--rlln); border-radius: var(--r-1); background: var(--rlbg); color: var(--rl); font: 500 12px/1 var(--mono); }
+.ovt.lech { background: var(--badbg); border-color: #f1c3c6; color: var(--bad); font-family: var(--sans); font-weight: 600; }
+.ovt.wfb { background: var(--wfbg); border-color: var(--wfln); color: var(--wf); }
+.djs-element.ctx-lech .djs-visual > :first-child { stroke: var(--bad) !important; stroke-width: 2.5px !important; }
+.djs-element.ctx-sel .djs-visual > :first-child { stroke: var(--accent) !important; stroke-width: 3.5px !important; }
+.djs-connection.ctx-sel .djs-visual > path { stroke: var(--accent) !important; stroke-width: 3.5px !important; }
+.dmn-definitions { display: none !important; }
+.drdbox .djs-connection:hover .djs-visual > path { stroke: var(--accent) !important; stroke-width: 2.5px !important; }
+.drdbox .djs-connection:hover .djs-visual > text, .drdbox .djs-label:hover text { fill: var(--accent) !important; }
+
+/* ---- ERD ---- */
+.erd-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.erd-pick .lbl { font-size: var(--fs-xs); color: var(--ink-3); margin-right: 10px; }
+.erdbox figure.dgm svg g[data-table] { cursor: pointer; }
+.erdbox figure.dgm svg g[data-table] .box { transition: fill .12s, stroke .12s; }
+.erdbox figure.dgm svg g[data-table]:hover .box { fill: var(--accent-wash); stroke: var(--accent); }
+.erdbox figure.dgm svg g[data-table].sel .box { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2.5; }
+.erd-focus .cx g[data-table]:not(.hl):not(.sel), .erd-focus .cx g.ln:not(.on) { opacity: .25; }
+.erd-focus .cx g.ln.on .edge { stroke: var(--accent); stroke-width: 2; }
+.erdbox.has-sel .cx g.ln:not(.rel) { opacity: .3; }
+.erdbox.has-sel .cx g.ln.rel .edge { stroke: var(--accent); stroke-width: 2; }
+.cols td.nm { font: 500 var(--fs-xs)/1.5 var(--mono); min-width: 150px; max-width: 220px; overflow-wrap: anywhere; }
+.cols td.nm .tag { margin-top: 3px; }
+.cols th:first-child { position: static; }
+.cols th, .cols td { padding: 8px 10px; min-width: 0; }
+.cols td.ty { font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--ink-2); min-width: 84px; }
+.cols tr.hidden { display: none; }
+.cols .pk, .cols .uq { font: 600 12px/16px var(--mono); border-radius: 3px; padding: 0 4px; margin-left: 6px; vertical-align: 1px; }
+.cols .pk { background: var(--warnbg); color: var(--warn); }
+.cols .uq { background: var(--stbg); color: var(--st); }
+.cf { width: 100%; font: inherit; font-size: var(--fs-md); padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); color: var(--ink); margin: 6px 0 10px; }
+.rel-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-md); }
+.rel-row:last-child { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- search hits and panel counts ---- */
+mark { background: var(--hl); color: inherit; border-radius: 2px; padding: 0 1px; }
+#pbody h3 .cnt { font: 500 var(--fs-xs)/16px var(--mono); background: var(--sunken); color: var(--ink-3); border-radius: 8px; padding: 0 6px; margin-left: 6px; letter-spacing: 0; }
+.hit-t { color: var(--ink); }
+.hit-s { margin-top: 2px; font-size: var(--fs-xs); line-height: 1.5; }
+.rec-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 6px; }
+/* in the panel the reconciliation column of a decision table stays in view while the table scrolls */
+#pbody table.dmn th.ann:last-child, #pbody table.dmn td.ann:last-child { position: sticky; right: 0; z-index: 1; box-shadow: -6px 0 8px -6px rgba(15, 23, 42, .25); }
+
+/* ---- sub-tabs ---- */
+.subtabs { display: flex; gap: 2px; position: sticky; top: 0; z-index: 4; background: var(--paper); margin: 0 -32px 14px; padding: 0 32px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.subtabs button { border: 0; background: none; padding: 6px 12px 7px; font: inherit; font-size: var(--fs-md); color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+.subtabs button:hover { color: var(--ink); }
+.subtabs button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.subtabs .n { font: 500 var(--fs-xs)/16px var(--mono); color: var(--ink-3); background: var(--sunken); border-radius: 8px; padding: 0 6px; margin-left: 6px; }
+.subtabs button.on .n { background: var(--accent-wash); color: var(--accent-ink); }
+/* many tabs (the screens, the sequences): they wrap as a row of toggles, not as a tab bar */
+.subtabs.wrap { position: static; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; border-bottom: 0; overflow: visible; }
+.subtabs.wrap button { border: 1px solid var(--line-strong); border-radius: var(--r-2); padding: 6px 12px; background: var(--surface); }
+.subtabs.wrap button:hover { border-color: var(--accent); }
+.subtabs.wrap button.on { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); font-weight: 500; }
+.subtabs .sid { font: 500 var(--fs-xs)/1 var(--mono); margin-right: 8px; color: var(--wf); }
+.subtabs button.on .sid { color: inherit; }
+.subpane > section.wf, .subpane > .seqbox { margin: 0; }
+.subpane > h3:first-child { margin-top: 0; }
+.subpane > p, .subpane > ul, .subpane > ol, .subpane > blockquote { max-width: 110ch; }
+.subpane > p, .subpane > ul > li { text-align: justify; text-justify: inter-word; text-wrap: pretty; }
+main.open .subpane > p, main.open .subpane > ul > li { text-align: left; }
+.srbar { display: flex; gap: 4px; margin: 4px 0 8px; }
+.srd { border: 1px solid var(--line); border-radius: var(--r-3); background: var(--surface); margin: 8px 0; }
+.srd > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.srd > summary::-webkit-details-marker { display: none; }
+.srd > summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(-45deg); transition: transform .15s; margin-right: 4px; }
+.srd[open] > summary::before { transform: rotate(45deg); }
+.srd[open] > summary { border-bottom: 1px solid var(--line); }
+.srd > summary:hover { background: var(--surface-2); }
+.srd-name { flex: 1; min-width: 0; font-weight: 500; }
+.srd-sum { display: flex; align-items: center; gap: 8px; flex: none; font-size: var(--fs-xs); }
+.srd > .srblock { padding: 14px 16px 2px; margin: 0; }
+.tfilter { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
+.tfilter input { width: 260px; font: inherit; font-size: var(--fs-md); padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); color: var(--ink); }
+.tfilter + .tw, .tfilter + .colsw { margin-top: 8px; }
+.tw tr.hidden { display: none; }
+/* quiet tags: inside table cells and running text a tag is an id with a faint ground; hover brings the full tag back */
+.view table.t td :is(.tag, a.ref), .view > p :is(.tag, a.ref), .view > ul li :is(.tag, a.ref), .view > ol li :is(.tag, a.ref), .subpane > p :is(.tag, a.ref), .subpane > ul li :is(.tag, a.ref) {
+  height: auto; padding: 0 5px; border-color: transparent; border-radius: 3px; line-height: 1.6; background: color-mix(in srgb, currentColor 9%, transparent); }
+.view table.t td :is(.tag, a.ref):hover, .view > p :is(.tag, a.ref):hover, .view > ul li :is(.tag, a.ref):hover, .view > ol li :is(.tag, a.ref):hover, .subpane > p :is(.tag, a.ref):hover, .subpane > ul li :is(.tag, a.ref):hover {
+  background: color-mix(in srgb, currentColor 18%, transparent); border-color: transparent; filter: none; }
+
+ul.src { margin: 6px 0; padding-left: 18px; }
+ul.src li { margin: 5px 0; }
+ul.src { color: var(--ink-3); }
+
+/* ---- Not null and Default inside the Description ---- */
+.cmeta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.bd { font: 500 var(--fs-xs)/18px var(--sans); padding: 0 6px; border-radius: 3px; background: var(--sunken); color: var(--ink-2); }
+.bd.nn { background: var(--warnbg); color: var(--warn); }
+.bd code { background: none; padding: 0; font-size: var(--fs-xs); color: inherit; overflow-wrap: anywhere; }
+
+/* ---- sticky sub-tabs and the menu tree ---- */
+/* the sticky sub-tab bar reaches the top of the page: without this it stuck 26px lower and text scrolled in the gap above it */
+.view:has(> .tabbed:first-child > .subtabs:not(.wrap)) { padding-top: 0; }
+/* the menu is a tree */
+.ri.tree { align-items: center; font-weight: 500; }
+.ri.tree::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--rail-mute); border-bottom: 2px solid var(--rail-mute); transform: rotate(-45deg); transition: transform .15s; margin: 0 4px 0 1px; }
+.ri.tree[aria-expanded="true"]::before { transform: rotate(45deg); }
+.ri.tree > span:first-child { flex: 1; }
+.ri .cnt { margin-left: auto; font: 500 12px/1.35 var(--mono); color: var(--rail-mute); }
+#doms .kids { margin: 0 0 0 11px; padding-left: 8px; border-left: 1px solid var(--rail-line); }
+#doms .kids[hidden] { display: none; }
+.ri.lv1 { padding: 7px 10px; }
+table.brt td:nth-child(3) { min-width: 0; } table.brt td:nth-child(2) { min-width: 320px; } table.brt td:nth-child(4) { min-width: 260px; }
+/* topic: a tag on a group row of the Business rules table, a tag in the rule panel */
+.tag.topic { background: var(--sunken); border-color: var(--line-strong); color: var(--ink-2); font-weight: 600; }
+table.t tr.topic-row td { background: var(--surface-2); border-top: 2px solid var(--line-strong); padding: 8px 11px; }
+table.t tr.topic-row td .muted { margin-left: 8px; font-size: var(--fs-xs); }
+.ruletext { margin: 12px 0 8px; font-size: var(--fs-lg); line-height: 1.5; }
+.ruletext .rid { font: 600 var(--fs-md)/1 var(--mono); color: var(--rl); margin-right: 10px; }
+/* the transition table under a state diagram */
+.trt th small { display: inline; margin-left: 4px; font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+.trt .eq { margin: 0 6px; color: var(--ink-3); }
+.trt td code { font-size: var(--fs-xs); }
+/* Key data concepts, one header row for each table */
+table.kdc tr.grp td { background: var(--sunken); border-top: 2px solid var(--line-strong); padding: 8px 11px; }
+table.kdc tr.grp td .muted { margin-left: 8px; font-size: var(--fs-xs); }
+
+/* ---- spacing ---- */
+.view > :last-child { margin-bottom: 28px; }
+.view > .tabbed:last-child { margin-bottom: 0; }
+.subpane > :last-child { margin-bottom: 28px; }
+.subpane > .seqbox:last-child, .subpane > .drdbox:last-child, .frame[data-fill], figure.dgm[data-fill] { margin-bottom: 0; }
+.tbar { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; }
+.tbar .colsw { margin: 0 0 0 auto; }
+.tbar .tfilter { margin: 0; }
+.tbar + .tw { margin-top: 6px; }
+.toolbar { padding: 6px 12px; }
+.frame-bar .hint { margin-right: 0; }
+.frame-bar .hint + .btn { margin-left: 4px; }
+
+/* ---- column switch ---- */
+.colsw { display: flex; width: fit-content; margin: 8px 0 0 auto; }
+
+/* ---- L0 box ---- */
+.l0box { margin-top: 0; }
+</style>
+</head>
+<body>
+<nav id="rail" aria-label="Pages">
+  <a id="brand" role="link" tabindex="0" href="#L0/overview" title="__TITLE__"><span class="b1" id="title">__TITLE__</span><span class="b2">Project context</span></a>
+  <div class="srch"><input id="jump" type="search" placeholder="Search" aria-label="Search the store"><kbd>/</kbd></div>
+  <div id="doms"></div>
+  <details id="legend"><summary>What the tags mean</summary>
+    <dl>
+      <dt><span class="tag br static">BR</span></dt><dd>business rule, one sentence</dd>
+      <dt><span class="tag sr static">SR</span></dt><dd>system rule, a decision table; <code>C1</code> is one case of it</dd>
+      <dt><span class="tag tp static">TP</span></dt><dd>touchpoint: a call between two systems</dd>
+      <dt><span class="tag qd static">QĐ</span></dt><dd>decision card: code and document differ</dd>
+      <dt><span class="tag op static">OPEN</span></dt><dd>open question, not answered yet</dd>
+      <dt><span class="tag wf static">WF</span></dt><dd>a screen running on PROD</dd>
+      <dt><span class="tag tb static">table</span></dt><dd>a table of the data model</dd>
+    </dl>
+    <p>Reconciliation of a rule with the code: <b>khớp</b> they agree, <b>lệch</b> they differ (see its QĐ card), <b>chỉ code</b> only the code has it, <b>chỉ tài liệu</b> only a document has it.</p>
+  </details>
+</nav>
+<div id="col">
+  <header id="page"><div id="ptitle"></div><nav id="tabs" aria-label="Tabs of this page"></nav></header>
+  <main>
+    <section id="stage"></section>
+    <aside><div id="grip" title="Drag to resize"></div><div id="pbar"><button class="btn" id="pback" type="button">Back</button><span id="phint">Detail</span><button class="btn quiet" id="pclose" type="button" aria-label="Close the detail panel">Close</button></div><div id="pbody"></div></aside>
+  </main>
+</div>
+<script id="ctx-data" type="application/json">__DATA__</script>
+<script src="__BPMN_JS__/bpmn-navigated-viewer.production.min.js"></script>
+<script src="__DMN_JS__/dmn-navigated-viewer.production.min.js"></script>
+<script>
+(function () {
+'use strict';
+var DATA = JSON.parse(document.getElementById('ctx-data').textContent);
+var Viewer = window.BpmnJS;  // the modeler bundle, loaded only to edit, replaces window.BpmnJS
+var DOM = {}; DATA.domains.forEach(function (d) { DOM[d.code] = d; });
+// the screens tied to a process step: 'DEP:UT_C1' -> [screen, ...] (the Used in line of each wireframe)
+var WFBY = {};
+if (DATA.wf) DATA.wf.screens.forEach(function (sc) { sc.used.forEach(function (u) { if (u[1]) (WFBY[u[0] + ':' + u[1]] = WFBY[u[0] + ':' + u[1]] || []).push(sc); }); });
+var stage = document.getElementById('stage'), tabsEl = document.getElementById('tabs');
+var pbody = document.getElementById('pbody'), pback = document.getElementById('pback');
+var mainEl = document.querySelector('main'), asideEl = document.querySelector('aside'), userPw = 0;
+var cur = { dom: 'L0', tab: 'overview' }, views = {}, bpmn = {}, dmn = {}, trail = [], l0v = null;
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function ref(id, dom, label) { return '<a class="ref" data-ref="' + esc(id) + '" data-domain="' + esc(dom || '') + '">' + esc(label || id) + '</a>'; }
+function recChip(html, cls) { return '<span class="rec ' + (cls || '') + '">' + html + '</span>'; }
+function find(arr, key, val) { for (var i = 0; i < arr.length; i++) if (arr[i][key] === val) return arr[i]; return null; }
+function br(id) { var m = DATA.ids[id]; return m && DOM[m[1]] ? find(DOM[m[1]].brs, 'id', id) : null; }
+function sr(id) { var m = DATA.ids[id]; return m && DOM[m[1]] ? find(DOM[m[1]].srs, 'id', id) : null; }
+function tp(id) { var m = DATA.ids[id]; return m && DOM[m[1]] ? find(DOM[m[1]].tps, 'id', id) : null; }
+function domOf(id) { var m = DATA.ids[id]; return m ? m[1] : cur.dom; }
+
+// "Built from …" closes the L0 Overview, after its Freshness section
+var BUILT = 'Built from ' + (DATA.freshness.map(function (f) { return f.Repo + ' @ ' + String(f.Commit).replace(/`/g, '').slice(0, 9) + ' (' + f['Checked on'] + ')'; }).join(' · ') || 'unknown commit');
+
+// ------------------------------------------------------------------ navigation
+var TABS_L0 = [['overview', 'Overview'], ['landscape', 'System landscape'], ['tp', 'Contracts'], ['pointers', 'Tech pointers'], ['glossary', 'Glossary'], ['process', 'Business process'], ['issues', 'Store issues']];
+var TABS_D = [['overview', 'Overview'], ['process', 'Process'], ['rules', 'Rules'], ['data', 'Data & states'], ['sequences', 'Sequences'],
+  ['ops', 'Operations'], ['decisions', 'Decisions & open']];
+// the two product-wide pages next to the Overview: one ERD, one Wireframes page
+var TABS_ERD = [['erd', 'ERD']], TABS_WF = [['wf', 'Wireframes']];
+// 3.7.0: one product-wide page for the system parameters, shown only when the store has some
+var TABS_PARAMS = [['params', 'System parameters']];
+// 4.0.0: the error codes the code declares, with the messages the user sees
+var TABS_ERR = [['err', 'Error codes']];
+// tabs of earlier views, kept so old links still open: DRD + BR + SR sit in Rules
+var ALIAS = { map: 'overview', seq: 'sequences', drd: 'rules', br: 'rules', sr: 'rules' };
+// the page pickers in the top bar: Overview, one per domain (L1), then the two product-wide pages
+var domsEl = document.getElementById('doms');
+// The menu is a tree: lv0 Overview, Domains (its six domains are lv1), System landscape, Touchpoints, Tech pointers.
+// Data model (ERD) and Wireframes stay in the menu as lv0 items; the group label and the short codes ERD and WF are gone.
+var treeOpen = true;
+var L0_PAGES = { landscape: 'System landscape', tp: 'Contracts', pointers: 'Tech pointers' };
+function drawNav() {
+  function item(code, label, sub, on, o) {
+    o = o || {};
+    return '<button type="button" class="ri' + (o.lv1 ? ' lv1' : '') + (on ? ' on' : '') + '" data-page="' + esc(code) + '"' + (o.tab ? ' data-tab="' + esc(o.tab) + '"' : '') + (on ? ' aria-current="page"' : '') + '>' +
+      (sub ? '<span class="rc">' + esc(sub) + '</span>' : '') + '<span class="rn">' + esc(label) + '</span>' + (o.count ? '<span class="cnt">' + o.count + '</span>' : '') + '</button>';
+  }
+  var onL0 = cur.dom === 'L0', page = onL0 && L0_PAGES[cur.tab] ? cur.tab : '';
+  if (DOM[cur.dom] && drawNav.seen !== cur.dom) treeOpen = true;
+  drawNav.seen = cur.dom;
+  domsEl.innerHTML = item('L0', 'Overview', '', onL0 && !page) +
+    '<button type="button" class="ri tree" data-tree="domains" aria-expanded="' + treeOpen + '"><span>Domains</span><span class="cnt">' + DATA.domains.length + '</span></button>' +
+    '<div class="kids"' + (treeOpen ? '' : ' hidden') + '>' + DATA.domains.map(function (d) { return item(d.code, d.title, d.code, cur.dom === d.code, { lv1: true }); }).join('') +
+    DATA.notBuilt.map(function (d) { return '<button type="button" class="ri lv1" disabled title="Not built"><span class="rc">' + esc(d.code) + '</span><span class="rn">' + esc(d.title) + '</span></button>'; }).join('') + '</div>' +
+    item('L0', 'System landscape', '', page === 'landscape', { tab: 'landscape' }) +
+    item('L0', 'Contracts', '', page === 'tp', { tab: 'tp', count: ctCount() }) +
+    item('L0', 'Tech pointers', '', page === 'pointers', { tab: 'pointers' }) +
+    (DATA.params ? item('PARAMS', 'System parameters', '', cur.dom === 'PARAMS', { count: DATA.params.rows.length }) : '') +
+    ((DATA.errors || []).length ? item('ERR', 'Error codes', '', cur.dom === 'ERR', { count: errCount() }) : '') +
+    item('ERD', 'Data model', '', cur.dom === 'ERD') + item('WF', 'Wireframes', '', cur.dom === 'WF');
+}
+domsEl.addEventListener('click', function (e) {
+  var t = e.target.closest('button[data-tree]'); if (t) { treeOpen = !treeOpen; drawNav(); return; }
+  var b = e.target.closest('button[data-page]'); if (b) go(b.dataset.page, b.dataset.tab || '');
+});
+document.getElementById('brand').addEventListener('click', function (e) { e.preventDefault(); go('L0', ''); });
+
+function count(d, k) {
+  if (k === 'rules') return d.brs.length + d.srs.length; if (k === 'sequences') return d.sequences.length;
+  if (k === 'process') return d.flows.length; if (k === 'decisions') return Object.keys(d.cards).length + Object.keys(d.opens).length;
+  return '';
+}
+// the tabs of a page: L0, ERD, Wireframes, or a domain (Sequences only when it has a flow)
+function tabsOf(dom) {
+  if (dom === 'L0') return TABS_L0; if (dom === 'ERD') return TABS_ERD; if (dom === 'WF') return TABS_WF;
+  if (dom === 'PARAMS') return TABS_PARAMS; if (dom === 'ERR') return TABS_ERR;
+  var d = DOM[dom];
+  return TABS_D.filter(function (t) { return t[0] !== 'sequences' || d.flows.length; });
+}
+// the title of a page that has no domain: the Overview group has none, the menu already shows where the reader is
+function pageName() { return cur.dom === 'ERD' ? 'Data model' : cur.dom === 'WF' ? 'Wireframes' : cur.dom === 'PARAMS' ? 'System parameters' : cur.dom === 'ERR' ? 'Error codes' : (cur.dom === 'L0' && L0_PAGES[cur.tab]) || ''; }
+function drawTabs() {
+  var d = DOM[cur.dom], list = tabsOf(cur.dom);
+  document.getElementById('ptitle').innerHTML = d ? '<span class="code">' + esc(d.code) + '</span><h1>' + esc(d.title) + '</h1>'
+    : (pageName() ? '<h1>' + esc(pageName()) + '</h1>' : '');
+  tabsEl.innerHTML = (cur.dom === 'ERD' || cur.dom === 'WF' || cur.dom === 'PARAMS' || cur.dom === 'ERR' || (cur.dom === 'L0' && L0_PAGES[cur.tab])) ? '' : list.filter(function (t) { return !(cur.dom === 'L0' && L0_PAGES[t[0]]); }).map(function (t) {
+    var n = d ? count(d, t[0]) : '';
+    return '<button type="button" data-tab="' + t[0] + '" class="' + (t[0] === cur.tab ? 'on' : '') + '">' + esc(t[1]) + (n !== '' ? '<span class="n">' + n + '</span>' : '') + '</button>';
+  }).join('');
+  tabsEl.hidden = !tabsEl.innerHTML;
+  drawNav();
+}
+tabsEl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(cur.dom, b.dataset.tab); });
+
+function view(key, build, canvas) {
+  if (!views[key]) {
+    var v = document.createElement('div'); v.className = 'view' + (canvas ? ' canvas' : '');
+    stage.appendChild(v); views[key] = v; build(v); decorate(v);
+  }
+  return views[key];
+}
+function go(dom, tab, after) {
+  // an unknown page opens the Overview; a tab the page does not have (#L0/process, a typo) opens its first tab
+  if (dom !== 'L0' && dom !== 'ERD' && dom !== 'WF' && !DOM[dom] && !(dom === 'PARAMS' && DATA.params) && !(dom === 'ERR' && (DATA.errors || []).length)) dom = 'L0';
+  if (DOM[dom] && (tab === 'tp' || tab === 'pointers')) { var legacy = dom; return go('L0', tab, function () { var lv = views['L0:' + tab]; if (lv) activateSub(lv.querySelector('.tabbed'), legacy); if (after) after(); }); }
+  var hint = tab; tab = ALIAS[tab] || tab;
+  var list = tabsOf(dom);
+  if (!list.some(function (t) { return t[0] === tab; })) tab = list[0][0];
+  cur = { dom: dom, tab: tab }; closePanel(); drawTabs();
+  document.querySelectorAll('.frame.max').forEach(function (f) { f.classList.remove('max'); fullChanged(f); });
+  Object.keys(views).forEach(function (k) { views[k].classList.remove('on'); });
+  var key = dom + ':' + tab, v;
+  if (dom === 'L0') v = view(key, function (el) {
+    el.innerHTML = { overview: l0, landscape: l0Landscape, tp: l0Tp, pointers: l0Pointers, process: l0Process }[tab] ? { overview: l0, landscape: l0Landscape, tp: l0Tp, pointers: l0Pointers, process: l0Process }[tab]() : (tab === 'glossary' ? DATA.glossary : DATA.issues);
+  });
+  else if (dom === 'ERD') v = view(key, function (el) { el.innerHTML = erdPage(); });
+  else if (dom === 'PARAMS') v = view(key, function (el) { el.innerHTML = paramsPage(); });
+  else if (dom === 'ERR') v = view(key, function (el) { el.innerHTML = errPage(); });
+  else if (dom === 'WF') v = view(key, function (el) { el.innerHTML = wfPage(); });
+  else {
+    var d = DOM[dom];
+    if (tab === 'process') v = view(key, function (el) { buildProcess(el, d); });
+    else v = view(key, function (el) { el.innerHTML = page(d, tab); });
+  }
+  v.classList.add('on');
+  fillBottom(v);
+  initDgms(v);
+  var subKey = { drd: 'map', br: 'business', sr: 'system' }[hint]; if (subKey) activateSub(v.querySelector('.tabbed'), subKey, true);
+  setHash(pageHash());
+  if (dom === 'L0' && tab === 'process') mountL0(v, after);
+  else if (tab === 'process') mountBpmn(DOM[dom], after); else if (tab === 'rules') mountDmn(DOM[dom], after); else if (after) after();
+}
+
+// ------------------------------------------------------------------ second-level tabs
+// tabbed(id, items): items are { key, label, count, html }. One pane shows at a time; the others stay in the page, so a link can open them.
+function tabbed(id, items, wrap) {
+  return '<div class="tabbed" data-tabbed="' + esc(id) + '"><div class="subtabs' + (wrap ? ' wrap' : '') + '" role="tablist">' + items.map(function (it, i) {
+    return '<button type="button" role="tab" class="' + (i ? '' : 'on') + '" data-sub="' + esc(it.key) + '" aria-selected="' + (i ? 'false' : 'true') + '">' + it.label + (it.count != null ? '<span class="n">' + it.count + '</span>' : '') + '</button>';
+  }).join('') + '</div>' + items.map(function (it, i) { return '<div class="subpane" role="tabpanel" data-pane="' + esc(it.key) + '"' + (i ? ' hidden' : '') + '>' + it.html + '</div>'; }).join('') + '</div>';
+}
+function activateSub(box, key, noHash) {
+  if (!box) return false;
+  var btns = Array.prototype.slice.call(box.querySelectorAll(':scope > .subtabs > button')), hit = btns.some(function (b) { return b.dataset.sub === key; });
+  if (!hit) return false;
+  btns.forEach(function (b) { var on = b.dataset.sub === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  box.querySelectorAll(':scope > .subpane').forEach(function (p) { p.hidden = p.dataset.pane !== key; });
+  var pane = box.querySelector(':scope > .subpane[data-pane="' + key + '"]');
+  fillBottom(pane);
+  initDgms(pane);
+  var drb = pane.querySelector('.drdbox'), st = drb && dmn[cur.dom];
+  if (st && st.drd) openCanvas(st.drd.get('canvas'), drb);
+  if (!noHash) setHash(pageHash() + '/' + key);
+  return true;
+}
+// bring an element into view: show its pane, open its details, scroll to it
+function reveal(el) {
+  var pane = el.closest && el.closest('.subpane');
+  if (pane) activateSub(pane.closest('.tabbed'), pane.dataset.pane, true);
+  var d = el.closest && el.closest('details'); if (d) d.open = true;
+  el.scrollIntoView({ block: 'start' });
+}
+// a filter above a table of 12 rows or more (not in the panel)
+var tfId = 0;
+function filterable(root) {
+  if (root === pbody) return;
+  root.querySelectorAll('.tw').forEach(function (tw) {
+    if (tw.dataset.fl || tw.querySelector('table.cols, table.dmn')) return;
+    var n = tw.querySelectorAll('tbody tr:not(.topic-row):not(.grp)').length; if (n < 12) return;
+    tw.dataset.fl = '1';
+    var anchor = tw.previousElementSibling && tw.previousElementSibling.classList.contains('colsw') ? tw.previousElementSibling : tw;
+    var box = document.createElement('div'); box.className = 'tfilter';
+    box.innerHTML = '<input type="search" id="tf-' + (++tfId) + '" placeholder="Filter ' + n + ' rows" aria-label="Filter the rows of this table"><span class="muted"></span>';
+    if (anchor === tw) anchor.parentNode.insertBefore(box, anchor);
+    else { var bar = document.createElement('div'); bar.className = 'tbar'; anchor.parentNode.insertBefore(bar, anchor); bar.appendChild(box); bar.appendChild(anchor); }
+  });
+}
+
+// ------------------------------------------------------------------ pages
+// System landscape (picture and Systems table) and Business process (L0) are tabs of their own; the Overview keeps the rest of the L0 page
+var L0_SPLIT = (function () {
+  var h = DATA.l0, cut = {};
+  ['System landscape', 'Business process (L0)'].forEach(function (t) {
+    var a = h.indexOf('<h2>' + t + '</h2>'); if (a < 0) return;
+    var b = h.indexOf('<h2>', a + 5); if (b < 0) b = h.length;
+    cut[t] = h.slice(a, b).replace('<h2>' + t + '</h2>', ''); h = h.slice(0, a) + h.slice(b);
+  });
+  return { rest: h, cut: cut };
+})();
+function l0() { return L0_SPLIT.rest + '<p class="muted built" id="built">' + esc(BUILT) + '</p>'; }
+// the diagram only, down to the bottom of the page (the journey sentence of the source section is not shown)
+function l0Process() {
+  return '<div class="frame l0box" data-frame="bpmn" data-fill>' + frameBar('', 'Each step opens in its domain') + CV + '</div>';
+}
+function l0Landscape() { return (L0_SPLIT.cut['System landscape'] || '').replace('<!--LANDSCAPE-->', dgm(DATA.systemMap, 'Click a system for its touchpoints')); }
+// The domains that use a touchpoint: the one whose table defines it, then any domain that puts it on a step, on a sequence arrow or in a rule
+var TPUSE = (function () {
+  var u = {}, RE = /TP-\d+(?!\d)/g;
+  function add(id, code) { if (!find(allTps(), 'id', id)) return; var a = u[id] = u[id] || []; if (a.indexOf(code) < 0) a.push(code); }
+  DATA.domains.forEach(function (d) { d.tps.forEach(function (t) { add(t.id, d.code); }); });
+  DATA.domains.forEach(function (d) {
+    Object.keys(d.elements).forEach(function (k) { (d.elements[k].tps || []).forEach(function (t) { add(t, d.code); }); });
+    d.sequences.forEach(function (q) { q.calls.forEach(function (c) { if (c.tp) add(c.tp, d.code); }); });
+    d.brs.concat(d.srs).forEach(function (r) { (JSON.stringify(r).match(RE) || []).forEach(function (t) { add(t, d.code); }); });
+  });
+  return u;
+})();
+function usedTps(d) { return allTps().filter(function (t) { return (TPUSE[t.id] || []).indexOf(d.code) >= 0; }); }
+function allTps() { var a = []; DATA.domains.forEach(function (d) { d.tps.forEach(function (t) { a.push(t); }); }); return a; }
+// Touchpoints of the whole product: All, then one sub-tab per domain with the domain's own note above its table
+function ctCount() { return (DATA.contracts || []).length; }
+function l0Tp() {
+  var C = DATA.contracts || [], items = [];
+  if (C.length) {
+    items.push({ key: 'all', label: 'All', count: C.length, html: '<p class="muted">One Contract per operation a system provides; its touchpoints are the callers that use it. Click a row for its fields, error codes and every caller.</p>' + ctTable(C) });
+    var provs = []; C.forEach(function (c) { if (provs.indexOf(c.provider) < 0) provs.push(c.provider); });
+    provs.forEach(function (pv) { var l = C.filter(function (c) { return c.provider === pv; }); items.push({ key: 'p-' + pv.replace(/\W+/g, '-'), label: esc(pv), count: l.length, html: ctTable(l) }); });
+    var unk = C.filter(function (c) { return c.unknown; });
+    items.push({ key: 'unknown', label: 'Chưa rõ ai gọi', count: unk.length, html: '<p class="muted">Operations no touchpoint of the store calls. Ask who calls them before you change one.</p>' + (unk.length ? ctTable(unk) : '') });
+  }
+  DATA.domains.forEach(function (d) {
+    var used = usedTps(d);
+    if (used.length) items.push({ key: d.code, label: esc(d.code), count: used.length, html: d.sections['Integrations & touchpoints'] + tpTable({ code: d.code, tps: used }) });
+  });
+  return tabbed('tp', items, true);
+}
+// Where to look in the code, one sub-tab per domain
+function l0Pointers() {
+  var items = DATA.domains.map(function (d) {
+    return { key: d.code, label: esc(d.code), html: d.sections['Technical pointers'] + (d.sections.History ? '<h2>History</h2>' + d.sections.History : '') };
+  });
+  var repos = pointerRepos();
+  items.push({ key: 'repos', label: 'By repo', count: repos.length, html: reposHtml(repos) });
+  return tabbed('pointers', items, true);
+}
+// The pointer rows of every domain, grouped by the repo they name. The Repo cell can name several repos (comma or semicolon);
+// a note in brackets after a name is dropped; a row that names no repo goes to "No repo named".
+var NO_REPO = 'No repo named';
+function repoNames(text) {
+  var out = [];
+  text.split(/[,;]/).forEach(function (p) {
+    var n = p.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    if (!n || n === '—' || /^ngoài /i.test(n)) return;
+    if (out.indexOf(n) < 0) out.push(n);
+  });
+  return out.length ? out : [NO_REPO];
+}
+function pointerRepos() {
+  var by = {};
+  DATA.domains.forEach(function (d) {
+    var box = document.createElement('div'); box.innerHTML = d.sections['Technical pointers'] || '';
+    box.querySelectorAll('table tbody tr').forEach(function (tr) {
+      var td = tr.children; if (td.length < 4) return;
+      var row = { dom: d.code, task: td[0].innerHTML, repo: td[1].innerHTML, entry: td[2].innerHTML, notes: td[3].innerHTML };
+      repoNames(plain(td[1].innerHTML)).forEach(function (n) { var g = by[n] = by[n] || { name: n, doms: [], rows: [] }; if (g.doms.indexOf(d.code) < 0) g.doms.push(d.code); g.rows.push(row); });
+    });
+  });
+  return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) {
+    return (a.name === NO_REPO) - (b.name === NO_REPO) || b.doms.length - a.doms.length || b.rows.length - a.rows.length || (a.name < b.name ? -1 : 1);
+  });
+}
+function reposHtml(repos) {
+  return '<div class="srbar"><button type="button" class="btn quiet" data-srall="open">Expand all</button><button type="button" class="btn quiet" data-srall="close">Collapse all</button></div>' +
+    repos.map(function (g) {
+      return '<details class="srd"><summary><span class="srd-name">' + (g.name === NO_REPO ? esc(g.name) : '<code>' + esc(g.name) + '</code>') + '</span><span class="srd-sum"><span class="muted">' +
+        g.doms.map(esc).join(' · ') + '</span><span class="muted">' + g.rows.length + (g.rows.length === 1 ? ' row' : ' rows') + '</span></span></summary>' +
+        '<div class="srblock"><div class="tw"><table class="t"><thead><tr><th>Domain</th><th>Task</th><th>Repo as written</th><th>Entry point</th><th>Notes, traps</th></tr></thead><tbody>' +
+        g.rows.map(function (r) {
+          return '<tr><td><button type="button" class="tag dom" data-goto-tab="pointers" data-domain="L0" data-sub="' + esc(r.dom) + '">' + esc(r.dom) + '</button></td><td>' + r.task + '</td><td>' + r.repo + '</td><td>' + r.entry + '</td><td>' + r.notes + '</td></tr>';
+        }).join('') + '</tbody></table></div></div></details>';
+    }).join('');
+}
+// What a domain holds, each part one click away (a tag is the same control as everywhere else)
+function glance(d) {
+  var scr = DATA.wf ? DATA.wf.screens.filter(function (sc) { return sc.used.some(function (u) { return u[0] === d.code; }); }).length : 0;
+  var parts = [[d.flows.length, 'flow', 'flows', 'process'], [d.brs.length + d.srs.length, 'rule', 'rules', 'rules'], [usedTps(d).length, 'touchpoint', 'touchpoints', 'tp'],
+    [d.sequences.length, 'sequence', 'sequences', 'sequences'], [Object.keys(d.cards).length + Object.keys(d.opens).length, 'decision or open question', 'decisions and open questions', 'decisions']];
+  return '<div class="glance">' + parts.filter(function (p) { return p[0]; }).map(function (p) {
+    return '<button type="button" class="tag lg dom" data-goto-tab="' + p[3] + '" data-domain="' + esc(p[3] === 'tp' ? 'L0' : d.code) + '"' + (p[3] === 'tp' ? ' data-sub="' + esc(d.code) + '"' : '') + '><b>' + p[0] + '</b>' + (p[0] === 1 ? p[1] : p[2]) + '</button>';
+  }).join('') + (scr ? '<button type="button" class="tag lg wf" data-nav="WF"><b>' + scr + '</b>' + (scr === 1 ? 'screen' : 'screens') + '</button>' : '') + '</div>';
+}
+// The system rules of a domain, one collapsed entry each: what it is, how many cases, how many differ; the table opens on a click
+function srCounts(r) { var c = { ok: 0, bad: 0, warn: 0 }; r.rows.forEach(function (row) { c[row.recClass === 'bad' ? 'bad' : (row.recClass === 'warn' ? 'warn' : 'ok')]++; }); return c; }
+function srList(d) {
+  return '<div class="srbar"><button type="button" class="btn quiet" data-srall="open">Expand all</button><button type="button" class="btn quiet" data-srall="close">Collapse all</button></div>' +
+    d.srs.map(function (r) {
+      var c = srCounts(r);
+      return '<details class="srd"><summary>' + ref(r.id, d.code) + '<span class="srd-name">' + esc(r.name) + '</span><span class="srd-sum"><span class="muted">' + r.rows.length + (r.rows.length === 1 ? ' case' : ' cases') + '</span>' +
+        (c.bad ? recChip(c.bad + ' lệch', 'bad') : '') + (c.warn ? recChip(c.warn + ' chỉ code hoặc chỉ tài liệu', 'warn') : '') + '</span></summary>' + srBlock(r, d.code, null, false) + '</details>';
+    }).join('');
+}
+function page(d, tab) {
+  var s = d.sections;
+  // the Overview holds the lead sentence, the Flows table generated from the flow files, Not here, Good to know
+  if (tab === 'overview') return glance(d) + s.Overview;
+  if (tab === 'sequences') return sequences(d);
+  if (tab === 'rules') return tabbed('rules', [
+    { key: 'map', label: 'Rules map', html: '<div class="frame drdbox" data-frame="dmn" data-fill>' + frameBar('', 'Click a rule or an input') + CV + '</div>' },
+    { key: 'business', label: 'Business rules', count: d.brs.length, html: s['Business rules'] + brTable(d) },
+    { key: 'system', label: 'System rules', count: d.srs.length, html: s['System rules'] + srList(d) + (d.retiredHtml ? '<h3>Retired IDs</h3>' + d.retiredHtml : '') }]);
+  if (tab === 'data') {
+    var erdLink = DATA.erd && DATA.erd.domains[d.code] ? '<p><a class="ref" href="#ERD/' + esc(d.code) + '" data-erd="' + esc(d.code) + '">Show on ERD</a></p>' : '';
+    if (!d.lifecycles.length) return erdLink + groupKdc(s['Data & states']);
+    return tabbed('data', [
+      { key: 'states', label: 'States', count: d.lifecycles.length, html: d.lifecycles.map(function (l) { return '<h3>States of ' + esc(l.name) + '</h3>' + dgm(l.svg) + transTable(l); }).join('') },
+      { key: 'concepts', label: 'Data concepts', html: erdLink + groupKdc(s['Data & states']) }]);
+  }
+  if (tab === 'ops') return s.Operations;
+  if (tab === 'decisions') return '<h2>Decision cards</h2>' + (Object.keys(d.cards).map(function (k) { return '<div class="card" id="card-' + esc(k) + '"><h3 style="margin:2px 0 6px">' + esc(k + ' · ' + d.cards[k].title) + '</h3>' + d.cards[k].html + '</div>'; }).join('') || '<p class="muted">None.</p>') +
+    '<h2>Open questions</h2>' + s['Open questions'];
+  return '';
+}
+// The transition table of a state diagram sits under it: where in data the state is kept, and the value of the From and To state there
+function erdTable(name) { return DATA.erd && DATA.erd.tables && DATA.erd.tables[name]; }
+// t: the trans of a lifecycle; its table is the ERD's name when the ERD has it, so the tag opens its panel
+function whereHtml(t) {
+  return (erdTable(t.table) ? '<button type="button" class="tag tb" data-table-open="' + esc(t.table) + '">' + esc(t.table) + '</button>' : '<code>' + esc(t.table) + '</code>') +
+    (t.column ? '<code>.' + esc(t.column) + '</code>' : '') + (t.note ? ' <span class="muted">' + esc(t.note) + '</span>' : '');
+}
+// val: the Value cell as HTML; a stored value is code, words (a row exists or not) are muted
+function stateCell(name, val) {
+  if (name === '(start)' || name === '(end)') return '<span class="muted">' + esc(name) + '</span>';
+  return esc(name) + (val ? '<span class="eq">=</span>' + (/^<code>/.test(val) ? val : '<span class="muted">' + val + '</span>') : '');
+}
+function transTable(l) {
+  var t = l.trans; if (!t || !t.rows.length) return '';
+  return '<p class="meta"><b>Where in data</b> ' + (t.table ? whereHtml(t) : t.whereHtml) + '</p>' +
+    '<div class="tw"><table class="t trt"><thead><tr><th>From <small>= value in data</small></th><th>Event</th><th>To <small>= value in data</small></th><th>Rules</th></tr></thead><tbody>' +
+    t.rows.map(function (r) { return '<tr><td>' + stateCell(r.from, r.fromVal) + '</td><td>' + r.event + '</td><td>' + stateCell(r.to, r.toVal) + '</td><td>' + r.rules + '</td></tr>'; }).join('') + '</tbody></table></div>';
+}
+// Key data concepts, grouped by table: a header row for each table, then its columns and their values
+function groupKdc(html) {
+  if (html.indexOf('class="t kdc"') < 0) return html;
+  var box = document.createElement('div'); box.innerHTML = html;
+  var tb = box.querySelector('table.kdc tbody'); if (!tb) return html;
+  var span = tb.parentNode.tHead && tb.parentNode.tHead.rows[0] ? tb.parentNode.tHead.rows[0].cells.length : 5;
+  var groups = [], by = {}, cur = null;
+  Array.prototype.slice.call(tb.children).forEach(function (tr) {
+    if (tr.classList.contains('fld')) {
+      var cell = tr.querySelector('td.where'), full = cell ? cell.textContent.trim() : '', dot = full.indexOf('.'), t = dot > 0 ? full.slice(0, dot) : full;
+      if (!by[t]) { by[t] = { t: t, rows: [], cols: 0 }; groups.push(by[t]); }
+      cur = by[t];
+      if (dot > 0) { cur.cols++; cell.innerHTML = '<code>' + esc(full.slice(dot + 1)) + '</code>'; } else if (cell) { cell.innerHTML = '<span class="muted">the table</span>'; }
+    }
+    if (cur) cur.rows.push(tr);
+  });
+  tb.innerHTML = '';
+  groups.forEach(function (g) {
+    var h = document.createElement('tr'); h.className = 'grp';
+    h.innerHTML = '<td colspan="' + span + '">' + (erdTable(g.t) ? '<button type="button" class="tag tb" data-table-open="' + esc(g.t) + '">' + esc(g.t) + '</button>' : '<span class="tag tb static">' + esc(g.t) + '</span>') +
+      (g.cols ? '<span class="muted">' + g.cols + (g.cols === 1 ? ' column' : ' columns') + '</span>' : '') + '</td>';
+    tb.appendChild(h); g.rows.forEach(function (r) { tb.appendChild(r); });
+  });
+  return box.innerHTML;
+}
+// ERD: one picture for the product; #ERD/<CODE> highlights the tables that domain's Key data concepts name
+function erdPage() {
+  if (!DATA.erd) return '<h2>ERD</h2><p class="muted">No table is named in the Key data concepts of any domain, so there is no ERD.</p>';
+  return '<div class="erd-pick"><span class="lbl">Highlight a domain</span>' + Object.keys(DATA.erd.domains).sort().map(function (c) {
+      return '<a class="ref" href="#ERD/' + esc(c) + '" data-erd="' + esc(c) + '" title="' + esc(DOM[c] ? DOM[c].title : c) + '">' + esc(c) + '</a>';
+    }).join('') + '<a class="ref" href="#ERD" data-erd="">None</a></div><div class="erdbox">' + dgm(DATA.erd.svg, 'Solid line: relation the code or the database declares · dashed line: logical reference the store states · click a table for its columns') + '</div>';
+}
+function erdFocus(code) {
+  var v = views['ERD:erd'], box = v && v.querySelector('.erdbox'); if (!box) return;
+  var names = (DATA.erd && DATA.erd.domains[code]) || [];
+  box.classList.toggle('erd-focus', names.length > 0);
+  box.querySelectorAll('g[data-table]').forEach(function (g) { g.classList.toggle('hl', names.indexOf(g.getAttribute('data-table')) >= 0); });
+  box.querySelectorAll('g.ln[data-a]').forEach(function (g) { g.classList.toggle('on', names.indexOf(g.getAttribute('data-a')) >= 0 && names.indexOf(g.getAttribute('data-b')) >= 0); });
+  v.querySelectorAll('[data-erd]').forEach(function (a) { a.classList.toggle('on', a.dataset.erd === code); });
+  setHash('ERD' + (names.length ? '/' + code : ''));
+}
+// Wireframes: one entry per screen running on PROD; the code is the source of truth, the UI/UX specification an assumption
+var WF_COLS = ['ID', 'Component', 'Type', 'M/O', 'Data type', 'Validation', 'Rule', 'Behavior', 'Reconciliation', 'Source'];
+function wfPage() {
+  var w = DATA.wf;
+  if (!w) return '<h2>Wireframes</h2><p class="muted">The store has no wireframes.md.</p>';
+  var items = w.screens.map(function (s) {
+    return { key: s.id, label: '<span class="sid">' + esc(s.id) + '</span>' + esc(s.name) + (s.open ? ' <span class="rec bad" title="code not in the store\'s sources">!</span>' : ''),
+      html: '<section class="wf" id="wf-' + esc(s.id) + '">' + (s.open ? '<p><span class="rec bad">⚠ code not in the store\'s sources</span></p>' : '') +
+        '<p class="meta"><b>Used in</b> ' + s.used.map(function (u) {
+          return u[1] ? '<button class="tag step" data-show-el="' + esc(u[1]) + '" data-domain="' + esc(u[0]) + '">' + esc(u[0] + ' › ' + u[2]) + '</button>'
+            : '<a class="ref" href="#' + esc(u[0]) + '/overview" data-goto="' + esc(u[0]) + '">' + esc(u[0] + ' · ' + u[2]) + '</a>';
+        }).join(' ') + '</p><p class="meta"><b>Code</b> ' + s.code + '</p>' + (s.spec ? '<p class="meta"><b>Spec</b> ' + s.spec + '</p>' : '') +
+        (s.calls ? '<p class="meta"><b>Calls</b> ' + s.calls + '</p>' : '') +
+        colSw('wf-' + s.id) + '<div class="tw"><table class="t wft"><thead><tr>' + WF_COLS.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        s.rows.map(function (r) { return '<tr>' + r.cells.map(function (c, i) { return '<td' + (i ? '' : ' class="id"') + '>' + c + '</td>'; }).join('') + '<td>' + recChip(r.rec, r.recClass) + '</td><td class="muted">' + r.source + '</td></tr>'; }).join('') +
+        '</tbody></table></div></section>' };
+  });
+  var no = Object.keys(w.opens).length;
+  if (no) items.push({ key: 'open', label: 'Open questions', count: no,
+    html: '<div class="tw"><table class="t"><thead><tr><th>ID</th><th>Question</th><th>Where looked</th></tr></thead><tbody>' +
+      Object.keys(w.opens).map(function (k) { return '<tr id="wf-' + esc(k) + '"><td class="id">⚠ ' + esc(k) + '</td><td>' + w.opens[k].question + '</td><td class="muted">' + w.opens[k].where + '</td></tr>'; }).join('') + '</tbody></table></div>' });
+  return (w.lead ? '<p>' + w.lead + '</p>' : '') + tabbed('wf', items, true);
+}
+function wfShow(id) {
+  var v = views['WF:wf'], box = v && v.querySelector('.tabbed'), x = document.getElementById('wf-' + id);
+  if (box && !activateSub(box, id, true) && x) reveal(x);
+  if (v) v.scrollTop = 0;
+  setHash('WF/' + id);
+}
+// System parameters (3.7.0): the keys the code reads (reference/config.md) joined with the PROD values the agent
+// recorded (reference/_prod-config.md); built by ctx.py check/build, which never writes a value of a masked key
+var MIS_NAMES = { M1: 'the store depends on it, no PROD value', M4: 'value does not parse as the type the code reads',
+  M7: 'domain page states another value' };
+function misChip(id) { return '<span class="rec ' + (id === 'M7' ? 'bad' : 'warn') + '" title="' + esc(MIS_NAMES[id] || '') + '">' + esc(id) + '</span>'; }
+function prmVal(v) { return !v || v === '—' ? '<span class="muted">—</span>' : /^(đã che|đã đặt|rỗng|không đặt|đã che bởi (?=.{1,30}$)\p{L}{1,12}(?: \p{L}{1,12}){0,2}|chưa có)$/u.test(v) ? '<span class="muted">' + esc(v) + '</span>' : '<code>' + esc(v) + '</code>'; }
+function prmNote(r) { return r.note ? '<div class="muted">' + esc(r.note) + '</div>' : ''; }
+function paramsPage() {
+  var P = DATA.params, th = function (hs) { return '<thead><tr>' + hs.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead>'; };
+  var all = '<div class="tw"><table class="t prm">' + th(['Key', 'Deployment or table', 'Kind', 'Type', 'Default', 'PROD value', 'Mismatch']) + '<tbody>' +
+    P.rows.map(function (r) {
+      return '<tr data-param="' + esc(r.key) + '" tabindex="0"><td class="id"><code>' + esc(r.key) + '</code></td><td>' + esc(r.where) + (r.scope ? ' · ' + esc(r.scope) : '') +
+        '</td><td>' + esc(r.kind) + '</td><td>' + esc(r.type || '—') + '</td><td>' + prmVal(r['default']) + '</td><td>' + prmVal(r.prod_value) + prmNote(r) + '</td><td>' + (r.flags.map(misChip).join(' ') || '<span class="muted">—</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  // Business parameters: the keys a domain page names — a change of value is a change of business behaviour
+  var bizRows = P.rows.filter(function (r) { return r.domains && r.domains.length && !r.credential; }).sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
+  var domChip = function (d) { return '<span class="rec ok">' + esc(d.replace(/^domains\//, '').replace(/\.md$/, '')) + '</span>'; };
+  var biz = bizRows.length ? '<p class="muted">Tham số mà rule hoặc trang domain nhắc tới: đổi giá trị là đổi hành vi nghiệp vụ.</p>' +
+    '<div class="tw"><table class="t prm">' + th(['Key', 'Domain', 'Deployment or table', 'Kind', 'PROD value', 'Mismatch']) + '<tbody>' +
+    bizRows.map(function (r) {
+      return '<tr data-param="' + esc(r.key) + '" tabindex="0"><td class="id"><code>' + esc(r.key) + '</code></td><td>' + r.domains.map(domChip).join(' ') + '</td><td>' + esc(r.where) + (r.scope ? ' · ' + esc(r.scope) : '') +
+        '</td><td>' + esc(r.kind) + '</td><td>' + prmVal(r.prod_value) + prmNote(r) + '</td><td>' + (r.flags.map(misChip).join(' ') || '<span class="muted">—</span>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' : '<p class="muted">No domain page names a parameter yet.</p>';
+  var jobs = P.jobs.length ? '<div class="tw"><table class="t">' + th(['Job', 'Kind', 'Deployment', 'Schedule', 'Time zone', 'Suspend', 'Calls', 'Headers', 'Body keys']) + '<tbody>' +
+    P.jobs.map(function (j) { return '<tr><td class="id">' + esc(j.job) + '</td><td>' + esc(j.kind) + '</td><td>' + esc(j.deployment) + '</td><td>' + prmVal(j.schedule) + (j.schedule_format ? ' <span class="muted">' + esc(j.schedule_format) + '</span>' : '') + '</td><td>' + esc(j.time_zone) + '</td><td>' + esc(j.suspend) + '</td><td>' + prmVal(j.calls) + '</td><td>' + esc(j.headers) + '</td><td>' + esc(j.body_keys) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' : '<p class="muted">No job recorded.</p>';
+  var mis = P.mismatches.slice().sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+  var misHtml = mis.length ? '<div class="tw"><table class="t">' + th(['ID', 'Where', 'Key', 'Detail']) + '<tbody>' +
+    mis.map(function (m) { return '<tr' + (P.rows.some(function (r) { return r.key === m.key; }) ? ' data-param="' + esc(m.key) + '"' : '') + '><td>' + misChip(m.id) + '</td><td>' + esc(m.where) + '</td><td><code>' + esc(m.key) + '</code></td><td>' + esc(m.detail) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>' : '<p class="muted">No mismatch between the code and the PROD values recorded.</p>';
+  var ask = P.ask.length ? '<p>Send this list to SRE; record what they send in <code>reference/_prod-config.md</code>, then run <code>ctx.py build</code>.</p><ul class="ask">' +
+    P.ask.map(function (a) { return '<li>' + esc(a).replace(/`([^`]+)`/g, '<code>$1</code>') + '</li>'; }).join('') + '</ul>' : '<p class="muted">Nothing to ask SRE.</p>';
+  return '<p class="muted">Config keys a rule or a page depends on, joined with the PROD values recorded from what SRE sent. Only passwords, keys, tokens and other credentials are hidden (đã che). Click a row for where the code reads it.</p>' +
+    tabbed('params', [{ key: 'all', label: 'All parameters', count: P.rows.length, html: all }, { key: 'biz', label: 'Business parameters', count: bizRows.length, html: biz },
+      { key: 'jobs', label: 'Jobs', count: P.jobs.length, html: jobs },
+      { key: 'mismatch', label: 'Mismatches', count: mis.length, html: misHtml }, { key: 'ask', label: 'Ask SRE', count: P.ask.length, html: ask }], true);
+}
+function showParam(key) {
+  var P = DATA.params; if (!P) return;
+  if (cur.dom !== 'PARAMS') return go('PARAMS', 'params', function () { showParam(key); });
+  var rows = P.rows.filter(function (r) { return r.key === key; }); if (!rows.length) return;
+  var src = function (id) { var s = find(P.sources, 'id', id); return s ? esc(s.id + ' · ' + s.kind + ' · ' + s.from + ', ' + s.export_date) : '—'; };
+  var doms = [];
+  rows.forEach(function (r) { r.domains.forEach(function (d) { if (doms.indexOf(d) < 0) doms.push(d); }); });
+  show('<span class="tag tb static">System parameter</span><h2><code>' + esc(key) + '</code></h2>' +
+    rows.map(function (r) {
+      return '<h3>' + esc(r.where) + (r.scope ? ' · ' + esc(r.scope) : '') + '</h3><p>PROD value: ' + prmVal(r.prod_value) + ' · type ' + esc(r.type || '—') + (r['default'] ? ' · default ' + prmVal(r['default']) : '') + '</p>' + prmNote(r) +
+        '<p class="muted">Source: ' + src(r.source) + '</p>' + (r.flags.length ? '<p>' + r.flags.map(function (f) { return misChip(f) + ' ' + esc(MIS_NAMES[f] || ''); }).join('<br>') + '</p>' : '') +
+        '<h3>Read in the code</h3>' + (r.reads.length ? '<ul>' + r.reads.map(function (x) { return '<li><code>' + esc((r.repo ? r.repo + '/' : '') + x) + '</code></li>'; }).join('') + '</ul>' : '<p class="muted">No read found in the code.</p>');
+    }).join('') +
+    '<h3>Named on</h3>' + (doms.length ? '<ul>' + doms.map(function (d) { return '<li><code>' + esc(d) + '</code></li>'; }).join('') + '</ul>' : '<p class="muted">No domain page names this key.</p>'),
+    ['prm:' + key, 'PARAMS']);
+}
+// A topic groups rules, so it is a row above them, not a column
+function brTable(d) {
+  var last = null, n = {};
+  d.brs.forEach(function (b) { n[b.topic] = (n[b.topic] || 0) + 1; });
+  return '<div class="tw"><table class="t brt"><thead><tr><th>ID</th><th>Rule</th><th>Reconciliation</th><th>Source</th></tr></thead><tbody>' +
+    d.brs.map(function (b) {
+      var head = b.topic !== last ? '<tr class="topic-row"><td colspan="4"><span class="tag topic static">' + esc(b.topic) + '</span><span class="muted">' + n[b.topic] + (n[b.topic] === 1 ? ' rule' : ' rules') + '</span></td></tr>' : '';
+      last = b.topic;
+      return head + '<tr class="click" data-open="' + b.id + '"><td class="id">' + b.id + '</td><td>' + b.rule + '</td><td>' + recChip(b.recHtml, b.recClass) + '</td><td class="muted">' + b.source + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+function colSw(id) { return '<label class="colsw" for="cs-' + esc(id) + '"><input type="checkbox" id="cs-' + esc(id) + '" data-colsw> Show all columns</label>'; }
+function ctTable(list) {
+  function n(id) { return parseInt(id.replace(/\D/g, ''), 10); }
+  return '<div class="tw"><table class="t"><thead><tr><th>ID</th><th>Contract</th><th>Provider</th><th>Kind</th><th>Operation</th><th>Callers</th><th>Domains</th></tr></thead><tbody>' +
+    list.slice().sort(function (a, b) { return n(a.id) - n(b.id); }).map(function (c) {
+      return '<tr class="click" data-open="' + c.id + '"><td class="id">' + c.id + '</td><td>' + esc(c.name) + '</td><td>' + esc(c.provider) + '</td><td>' + esc(c.kind) + '</td><td>' +
+        c.operations.map(function (o) { return '<code>' + esc(o.split('·').pop().trim()) + '</code>'; }).join('<br>') + '</td><td>' +
+        (c.tps.length ? c.tps.map(function (i) { var t = tp(i); return esc(i + (t ? ' (' + (t.caller || t.from) + ')' : '')); }).join('<br>') : '<span class="rec warn">chưa rõ ai gọi</span>') + '</td><td>' + esc(c.domains.join(' · ')) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+function ct(id) { return find(DATA.contracts || [], 'id', id); }
+// A Contract: what it does, its operation, fields and error codes once, then every touchpoint that uses it.
+// focus: the touchpoint of the step or arrow the reader clicked, first and outlined
+function showCT(id, focus, note) {
+  var c = ct(id); if (!c) return;
+  var tps = c.tps.slice().sort(function (a, b) { return a === focus ? -1 : b === focus ? 1 : 0; });
+  show('<span class="tag ct static">Contract</span><h2>' + esc(id) + ' · ' + esc(c.name) + '</h2>' + (note || '') +
+    '<p class="meta"><b>Provider</b> <a class="ref" data-sys="' + esc(c.provider) + '">' + esc(c.provider) + '</a> · ' + esc(c.kind) + '</p>' +
+    (c.what ? '<p>' + c.what + '</p>' : '') +
+    '<h3>Operation</h3><ul class="src">' + c.operations.map(function (o) { return '<li><code>' + esc(o) + '</code></li>'; }).join('') + '</ul>' +
+    '<h3>Fields <span class="cnt">' + c.fields.length + '</span></h3>' + (c.fields.length ? '<p class="muted">Click a field: the callers that use it stay lit.</p><div class="tw"><table class="t ctf"><thead><tr><th>Field</th><th>Direction</th><th>Type</th><th>M/O</th><th>Meaning</th></tr></thead><tbody>' +
+      c.fields.map(function (f) { return '<tr data-ctfield="' + esc(f.field) + '"><td><code>' + esc(f.field) + '</code></td><td>' + esc(f.direction) + '</td><td>' + esc(f.type) + '</td><td>' + esc(f.mo) + '</td><td>' + f.meaning + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">No field written yet.</p>') +
+    '<h3>Error codes <span class="cnt">' + c.errors.length + '</span></h3>' + (c.errors.length ? c.errors.map(function (e) { return '<div class="rel-row">' + errChip(e.code) + e.when + (e.chain && e.chain !== '—' ? ' <span class="muted">' + esc(e.chain) + '</span>' : '') + '</div>'; }).join('') : '<p class="muted">None written.</p>') +
+    '<h3>Touchpoints <span class="cnt">' + tps.length + '</span></h3>' + (tps.length ? tps.map(function (i) {
+      var t = tp(i); if (!t) return '';
+      return '<div class="ctcard' + (i === focus ? ' focus' : '') + '" data-fields="' + esc((t.fieldsUsed || []).join('|')) + '">' + ref(i, domOf(i)) + ' ' + (t.caller && t.caller !== t.from ? esc(t.from) + ' → <b>' + esc(t.to) + '</b>' : '<b>' + esc(t.from) + '</b> → ' + esc(t.to)) + ' · ' + esc(domOf(i)) +
+        '<p>' + t.cells['Business message'] + '</p>' +
+        (t.cells['Differs from contract'] && t.cells['Differs from contract'] !== '—' ? '<p class="meta"><b>Differs</b> ' + t.cells['Differs from contract'] + '</p>' : '') +
+        '<p class="meta"><b>Fields used</b> ' + (t.cells['Fields used'] || '—') + '</p><p class="meta"><b>On failure</b> ' + t.cells['On failure'] + '</p></div>';
+    }).join('') : '<p class="muted">Chưa rõ ai gọi: no touchpoint of the store uses this Contract.</p>') +
+    (c.source ? '<h3>Source</h3><p class="muted">' + c.source + '</p>' : ''), [id, 'L0'], true);
+}
+function errPage() {
+  var E = DATA.errors || [], repos = [];
+  E.forEach(function (x) { if (repos.indexOf(x.repo) < 0) repos.push(x.repo); });
+  function table(list) {
+    return '<div class="tw"><table class="t prm"><thead><tr><th>Code</th><th>Title (vi)</th><th>Message (vi)</th><th>Message (en)</th><th>Maps</th><th>Contracts</th></tr></thead><tbody>' +
+      list.map(function (x) { return '<tr class="click" data-err="' + esc(x.code) + '"><td class="id"><code>' + esc(x.code) + '</code></td><td>' + esc(x.title === '—' ? '' : x.title) + '</td><td>' + esc(x.vi === '—' ? '' : x.vi) + '</td><td>' + esc(x.en === '—' ? '' : x.en) + '</td><td>' +
+        esc(x.mapsFrom.map(function (m) { return m + ' →'; }).concat(x.mapsTo.map(function (m) { return '→ ' + m; })).join(' ')) + '</td><td>' + esc(x.contracts.join(' ')) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  return '<p class="muted">The error codes the Contracts return, with the message a user sees in each language and the mapping between codes (reference/error-codes.md). Click a row for the Contracts that return it.</p>' +
+    tabbed('err', [{ key: 'all', label: 'All', count: E.length, html: table(E) }].concat(repos.map(function (r) { var l = E.filter(function (x) { return x.repo === r; }); return { key: r.replace(/\W+/g, '-'), label: esc(r), count: l.length, html: table(l) }; })), true);
+}
+// The menu counts distinct codes; the tables have one row per declaration
+function errCount() { var s = {}; (DATA.errors || []).forEach(function (x) { s[x.code] = 1; }); return Object.keys(s).length; }
+function errRows(code) { return (DATA.errors || []).filter(function (x) { return x.code === code; }); }
+// A code the catalog holds opens its panel; any other code (a partner's, one extract does not read) is plain text
+function errChip(code) { return errRows(code).length ? '<button class="tag tp" data-err="' + esc(code) + '">' + esc(code) + '</button>' : '<code>' + esc(code) + '</code> '; }
+function showErr(code) {
+  var rows = errRows(code); if (!rows.length) return;   // no catalog, or no such code: nothing to open
+  if (cur.dom !== 'ERR') return go('ERR', 'err', function () { showErr(code); });
+  var x = rows[0];
+  function codes(l) { return l.map(errChip).join(' '); }
+  function txt(v) { return v && v !== '—' ? v : ''; }
+  // every declaration: the same code in several repos, or with another message at another site
+  show('<span class="tag tp static">Error code</span><h2><code>' + esc(code) + '</code></h2>' +
+    '<h3>Message <span class="cnt">' + rows.length + '</span></h3>' + rows.map(function (r) {
+      return '<div class="card"><p class="meta">' + esc(r.repo) + (txt(r.name) ? ' · <code>' + esc(r.name) + '</code>' : '') + '</p>' +
+        '<p><b>vi</b> ' + esc([txt(r.title), txt(r.vi)].filter(Boolean).join(' — ') || '—') + '</p><p><b>en</b> ' + esc(txt(r.en) || '—') + '</p>' +
+        '<p class="muted"><code>' + esc(r.source) + '</code></p></div>';
+    }).join('') +
+    (x.mapsFrom.length ? '<h3>Comes from</h3>' + codes(x.mapsFrom) : '') + (x.mapsTo.length ? '<h3>Becomes</h3>' + codes(x.mapsTo) : '') +
+    '<h3>Returned by</h3>' + (x.contracts.map(function (i) { return ref(i, 'L0'); }).join(' ') || '<p class="muted">No Contract names it.</p>') +
+    '<h3>Named on</h3>' + (x.pages.map(function (d) { return '<button type="button" class="tag dom" data-nav="' + esc(d) + '">' + esc(d) + '</button>'; }).join(' ') || '<p class="muted">No domain page names it.</p>'), ['err:' + code, 'ERR']);
+}
+function tpTable(d) {
+  function byId(list) { return list.slice().sort(function (a, b) { return parseInt(a.id.replace(/\D/g, ''), 10) - parseInt(b.id.replace(/\D/g, ''), 10); }); }
+  var groups = [['Calls', byId(d.tps.filter(function (t) { return !t.reads; }))], ['Reads data', byId(d.tps.filter(function (t) { return t.reads; }))]];
+  return groups.filter(function (g) { return g[1].length; }).map(function (g) {
+    return '<h3>' + g[0] + '</h3>' + colSw('tp-' + d.code + '-' + g[0].replace(/\W/g, '')) + '<div class="tw"><table class="t tpt"><thead><tr><th>ID</th><th>From → To</th><th>Contract</th><th>Business message</th><th>What differs</th><th>Fields used</th><th>On failure</th></tr></thead><tbody>' +
+      g[1].map(function (t) {
+        var c = t.cells;
+        return '<tr class="click" data-open="' + t.id + '"><td class="id">' + t.id + ((TPUSE[t.id] || []).length > 1 ? '<div class="muted">' + esc((TPUSE[t.id] || []).join(' · ')) + '</div>' : '') + '</td><td>' + esc(t.from + ' → ' + t.to) + '</td><td>' + (t.contract ? ref(t.contract, 'L0') : '<span class="muted">—</span>') + '</td><td>' + c['Business message'] + '</td><td>' +
+          c['Differs from contract'] + '</td><td>' + c['Fields used'] + '</td><td>' + c['On failure'] + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
+  }).join('');
+}
+function srBlock(r, dom, hlCase, full) {
+  var ni = r.inputs.length, no = r.outputs.length;
+  var h = '<div class="srblock" id="sr-' + esc(r.id) + '">';
+  if (full) h += '<h3>' + ref(r.id, dom) + ' — ' + esc(r.name) + '</h3>';
+  h += '<p class="meta"><b>Applies at</b> ' + (r.appliesIds.length ? r.appliesIds.map(function (p) { var el = DOM[p[0]] && DOM[p[0]].elements[p[1]]; return '<button class="tag step" data-show-el="' + esc(p[1]) + '" data-domain="' + esc(p[0]) + '">' + esc((p[0] !== dom ? p[0] + ' › ' : '') + (el ? el.name : p[1])) + '</button>'; }).join('') : esc(r.applies.join(', '))) + '</p>';
+  h += '<p class="meta"><b>Implements</b> ' + (r.implements.length ? r.implements.map(function (b) { return ref(b, domOf(b)); }).join(', ') : '—') + '</p>';
+  var head1 = '<tr><th class="hp" title="Hit policy">' + esc(r.hit) + '</th>';
+  r.inputs.forEach(function (n, i) { var from = r.inputFrom[n]; head1 += '<th class="' + (i === ni - 1 ? 'in-last' : '') + '"><small>' + (i ? 'And' : 'When') + '</small>' + esc(n) + (from ? ' <small>← ' + ref(from, domOf(from)) + '</small>' : '') + '</th>'; });
+  r.outputs.forEach(function (n, i) { head1 += '<th class="' + (i === no - 1 ? 'out-last' : '') + '"><small>' + (i ? 'And' : 'Then') + '</small>' + esc(n) + '</th>'; });
+  r.annotations.forEach(function (n) { head1 += '<th class="ann"><small>Annotation</small>' + esc(n) + '</th>'; });
+  head1 += '</tr>';
+  var body = r.rows.map(function (row) {
+    var t = '<tr class="' + (row.case === hlCase ? 'hl' : '') + '" id="case-' + esc(r.id + '/' + row.case) + '"><td class="case">' + esc(row.case) + '</td>';
+    row.in.forEach(function (c, i) { t += '<td class="' + (i === ni - 1 ? 'in-last' : '') + '">' + c + '</td>'; });
+    row.out.forEach(function (c, i) { t += '<td class="' + (i === no - 1 ? 'out-last' : '') + '">' + c + '</td>'; });
+    row.ann.forEach(function (c, i) { t += '<td class="ann">' + (i === row.ann.length - 1 ? recChip(c, row.recClass) : c) + '</td>'; });
+    return t + '</tr>';
+  }).join('');
+  h += '<div class="tw"><table class="dmn"><thead>' + head1 + '</thead><tbody>' + body + '</tbody></table></div>';
+  h += '<p class="meta muted"><b>Source</b> ' + r.source + '</p></div>';
+  return h;
+}
+
+// ------------------------------------------------------------------ history
+// Every page, tab and opened item is a history entry (#CODE/tab/ID), so Back and Forward walk them and a copied link opens the same place.
+var hist = { quiet: false, first: true };
+function curHash() { var h = (location.hash || '').replace(/^#/, ''); try { return decodeURIComponent(h); } catch (e) { return h; } }
+function pageHash() { return cur.dom === 'ERD' || cur.dom === 'WF' || cur.dom === 'PARAMS' || cur.dom === 'ERR' ? cur.dom : cur.dom + '/' + cur.tab; }
+function setHash(h) {
+  if (hist.quiet || curHash() === h) return;
+  try { window.history[hist.first ? 'replaceState' : 'pushState'](null, '', '#' + h); } catch (e) { /* file:// in some browsers */ }
+  hist.first = false;
+}
+function hashFor(e) {
+  if (!e) return null;
+  var id = e[0], dom = e[1];
+  if (id.indexOf('sys:') === 0) return null;
+  if (id.indexOf('tbl:') === 0) return 'ERD/' + id.slice(4);
+  if (id.indexOf('prm:') === 0) return 'PARAMS/' + id.slice(4);
+  if (id.indexOf('err:') === 0) return 'ERR/' + id.slice(4);
+  if (/^CT-\d+$/.test(id)) return 'CT/' + id;
+  if (id.indexOf('el:') === 0) return cur.dom + '/' + cur.tab + '/' + id.slice(3);
+  if (/^(QĐ|OPEN)-\d+$/.test(id) && DOM[dom] && dom !== cur.dom) return dom + '/decisions/' + id;
+  return pageHash() + '/' + id;
+}
+
+// ------------------------------------------------------------------ panel
+// the canvases (BPMN, DRD) keep their scale when the stage changes width; only the visible area changes
+function panelChanged() {
+  requestAnimationFrame(function () {
+    Object.keys(bpmn).forEach(function (k) { if (bpmn[k].ready) try { bpmn[k].viewer.get('canvas').resized(); } catch (e) { /* gone */ } });
+    if (l0v) try { l0v.get('canvas').resized(); } catch (e) { /* gone */ }
+    Object.keys(dmn).forEach(function (k) { if (dmn[k].drd) try { dmn[k].drd.get('canvas').resized(); } catch (e) { /* gone */ } });
+  });
+}
+function closePanel() {
+  if (!mainEl.classList.contains('open')) return;
+  mainEl.classList.remove('open'); trail.length = 0; panelChanged();
+  document.querySelectorAll('.erdbox').forEach(function (b) { b.classList.remove('has-sel'); b.querySelectorAll('.sel, .rel').forEach(function (g) { g.classList.remove('sel', 'rel'); }); });
+  setHash(pageHash());
+}
+document.getElementById('pclose').addEventListener('click', closePanel);
+// the panel: wide for a table (many columns), the width the reader dragged to otherwise
+function show(html, entry, wide) {
+  var was = mainEl.classList.contains('open'); mainEl.classList.add('open');
+  pbody.innerHTML = html; decorate(pbody);
+  if (entry) { trail.push(entry); }
+  pback.disabled = trail.length < 2;
+  asideEl.scrollTop = 0;
+  var w = wide === true ? 640 : wide;
+  mainEl.style.setProperty('--pw', (w ? Math.max(userPw, w) : (userPw || 480)) + 'px');
+  if (!was) panelChanged();
+  var hh = hashFor(entry); if (hh) setHash(hh);
+}
+// every link to a named thing is a tag of its kind: rule, system rule, touchpoint, decision, open question, screen, table, domain, step
+var KINDS = [[/-BR\d+/, 'br'], [/-SR\d+/, 'sr'], [/^TP-\d+/, 'tp'], [/^CT-\d+/, 'ct'], [/^QĐ-\d+/, 'qd'], [/^OPEN-\d+/, 'op'], [/^WF-\d+/, 'wf'], [/^ISS-\d+/, 'st']];
+function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i][0].test(id)) return KINDS[i][1]; return ''; }
+function decorate(root) {
+  filterable(root);
+  root.querySelectorAll('a.ref:not([data-kind])').forEach(function (n) {
+    var d = n.dataset, k = d.ref ? kindOf(d.ref) : d.wf ? 'wf' : d.erd !== undefined ? 'tb' : d.goto ? 'dom' : d.sys ? 'st' : kindOf(n.textContent.trim());
+    k = k || 'step'; n.classList.add(k); n.dataset.kind = k; n.setAttribute('role', 'link'); n.tabIndex = 0;
+  });
+  root.querySelectorAll('p').forEach(function (p) { var b = p.firstElementChild; if (b && b.tagName === 'B' && /^Not here/i.test(b.textContent)) p.classList.add('note'); });
+  root.querySelectorAll('tr[data-open], tr[data-row]').forEach(function (r) { r.tabIndex = 0; });
+  root.querySelectorAll('g[data-table]').forEach(function (g) { g.setAttribute('role', 'link'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Table ' + g.getAttribute('data-table')); });
+}
+pback.addEventListener('click', function () { trail.pop(); var e = trail.pop(); if (e) openRef(e[0], e[1]); });
+
+function elementsUsing(dom, id) {
+  var out = [], els = DOM[dom] ? DOM[dom].elements : {};
+  Object.keys(els).forEach(function (k) { var e = els[k]; if ((e.refs || []).concat(e.tps || []).some(function (r) { return r === id || r.split('/')[0] === id; })) out.push(k); });
+  return out;
+}
+function elButtons(dom, ids) {
+  if (!ids.length) return '<p class="muted">Not placed on the process diagram.</p>';
+  return ids.map(function (e) { var el = DOM[dom].elements[e]; return '<button class="tag step" data-show-el="' + esc(e) + '" data-domain="' + dom + '">' + esc((el && el.name) || e) + '</button>'; }).join('');
+}
+// What a rule touches: touchpoints at its steps, screens that cite it or sit on its steps, tables its text names, decision cards of its mismatch
+function plain(s) { return String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+function related(dom, ids, els, texts) {
+  var out = { tps: [], screens: [], tables: [], cards: [] }, seen = {};
+  function once(k, v) { return seen[k + v] ? false : (seen[k + v] = true); }
+  els.forEach(function (e) {
+    var el = DOM[dom].elements[e]; if (!el) return;
+    (el.tps || []).forEach(function (t) { if (once('t', t)) out.tps.push(t); });
+    (WFBY[dom + ':' + e] || []).forEach(function (sc) { if (once('s', sc.id)) out.screens.push(sc); });
+  });
+  if (DATA.wf) DATA.wf.screens.forEach(function (sc) {
+    var hit = sc.rows.some(function (r) { var c = plain(r.cells.join(' ')); return ids.some(function (id) { return c.indexOf(id) >= 0; }); });
+    if (hit && once('s', sc.id)) out.screens.push(sc);
+  });
+  var text = texts.map(plain).join(' ');
+  Object.keys((DATA.erd && DATA.erd.tables) || {}).forEach(function (nm) {
+    if (new RegExp('(^|[^A-Za-z0-9_])' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^A-Za-z0-9_])').test(text) && once('b', nm)) out.tables.push(nm);
+  });
+  (text.match(/QĐ-\d+/g) || []).forEach(function (c) { if (DOM[dom].cards[c] && once('c', c)) out.cards.push(c); });
+  return out;
+}
+function relatedHtml(rel, dom) {
+  var h = '';
+  if (rel.cards.length) h += '<h3>Decision cards</h3>' + rel.cards.map(function (c) { return '<div class="rel-row">' + ref(c, dom) + esc(DOM[dom].cards[c].title) + '</div>'; }).join('');
+  if (rel.tps.length) h += '<h3>Touchpoints</h3>' + rel.tps.map(function (t) { var x = tp(t); return '<div class="rel-row">' + ref(t, domOf(t)) + (x ? esc(x.from + ' → ' + x.to + ': ' + x.message) : '') + '</div>'; }).join('');
+  if (rel.screens.length) h += '<h3>Screens</h3>' + rel.screens.map(function (sc) { return '<div class="rel-row"><button class="tag wf" data-wf="' + esc(sc.id) + '">' + esc(sc.id) + '</button>' + esc(sc.name) + '</div>'; }).join('');
+  if (rel.tables.length) h += '<h3>Tables</h3><div class="tags">' + rel.tables.map(function (n) { return '<button class="tag tb" data-table-open="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
+  return h || '<p class="muted">No touchpoint, screen, table or decision card is tied to it.</p>';
+}
+function showBR(id) {
+  var b = br(id), dom = domOf(id); if (!b) return;
+  var impl = [];
+  DATA.domains.forEach(function (d) { d.srs.forEach(function (s) { if (s.implements.indexOf(id) >= 0) impl.push([s, d.code]); }); });
+  var where = elementsUsing(dom, id);
+  impl.forEach(function (x) { x[0].appliesIds.forEach(function (p) { if (p[0] === dom && where.indexOf(p[1]) < 0) where.push(p[1]); }); });
+  var rel = related(dom, [id].concat(impl.map(function (x) { return x[0].id; })), where, [b.rule, b.source, b.recHtml].concat(impl.map(function (x) { return x[0].name; })));
+  show('<span class="tag br static">Business rule</span><span class="tag topic static">' + esc(b.topic) + '</span><p class="ruletext"><b class="rid">' + esc(id) + '</b>' + b.rule + '</p><p>' + recChip(b.recHtml, b.recClass) + '</p>' + relatedHtml(rel, dom) +
+    '<h3>Implemented by</h3>' + (impl.map(function (x) { return '<div class="card">' + ref(x[0].id, x[1]) + ' — ' + esc(x[0].name) + '</div>'; }).join('') || '<p class="muted">No system rule implements it.</p>') +
+    '<h3>In the process</h3>' + elButtons(dom, where) + '<h3>Source</h3><p class="muted">' + b.source + '</p>', [id, dom]);
+}
+// The reconciliation of a decision table, first: how many cases agree, which differ, and the card of each difference
+function srSummary(r, dom) {
+  var n = r.rows.length, c = { ok: 0, bad: 0, warn: 0 }, odd = [];
+  r.rows.forEach(function (row) { var k = row.recClass === 'bad' ? 'bad' : (row.recClass === 'warn' ? 'warn' : 'ok'); c[k]++; if (k !== 'ok') odd.push(row); });
+  var h = '<div class="rec-sum"><b>' + n + (n === 1 ? ' case' : ' cases') + '</b>' + (c.ok ? recChip(c.ok + ' khớp', 'ok') : '') + (c.bad ? recChip(c.bad + ' lệch', 'bad') : '') + (c.warn ? recChip(c.warn + ' chỉ code hoặc chỉ tài liệu', 'warn') : '') + '</div>';
+  h += odd.map(function (row) {
+    var last = plain(row.ann[row.ann.length - 1]), q = /QĐ-\d+/.exec(last);
+    return '<div class="rel-row">' + ref(r.id + '/' + row.case, dom) + recChip(esc(last), row.recClass) + (q && DOM[dom].cards[q[0]] ? ref(q[0], dom) + esc(DOM[dom].cards[q[0]].title) : '') + '</div>';
+  }).join('');
+  return { html: h, texts: r.rows.map(function (row) { return row.ann[row.ann.length - 1]; }) };
+}
+function showSR(id, kase) {
+  var r = sr(id), dom = domOf(id); if (!r) return;
+  var users = [];
+  DATA.domains.forEach(function (d) { d.srs.forEach(function (s) { Object.keys(s.inputFrom).forEach(function (n) { if (s.inputFrom[n] === id) users.push([s, d.code, n]); }); }); });
+  var els = elementsUsing(dom, id);
+  r.appliesIds.forEach(function (p) { if (p[0] === dom && els.indexOf(p[1]) < 0) els.push(p[1]); });
+  var sm = srSummary(r, dom), rel = related(dom, [id].concat(r.implements), els, [r.name, r.source].concat(sm.texts, r.inputs, r.outputs));
+  show('<span class="tag sr">System rule</span><h2>' + esc(id) + (kase ? '/' + esc(kase) : '') + ' — ' + esc(r.name) + '</h2>' +
+    r.implements.map(function (b) { var x = br(b); return x ? '<div class="card"><span class="tag br">' + esc(b) + '</span>' + x.rule + '</div>' : ''; }).join('') +
+    sm.html + srBlock(r, dom, kase, false) + relatedHtml(rel, dom) +
+    (users.length ? '<h3>Feeds into</h3>' + users.map(function (u) { return '<div class="card">' + ref(u[0].id, u[1]) + ' — ' + esc(u[0].name) + ' <span class="muted">(input “' + esc(u[2]) + '”)</span></div>'; }).join('') : '') +
+    '<p><button class="btn" data-goto-tab="sr" data-domain="' + dom + '" data-target="sr-' + esc(id) + '">Open in System rules</button> <button class="btn" data-goto-tab="drd" data-domain="' + dom + '">Rules map</button></p>', [id + (kase ? '/' + kase : ''), dom], 760);
+}
+// One arrow of a sequence drawn from a calls table: what this very call is for, above its touchpoint or Contract
+var RUNS = { start: 'starts the flow', then: 'in order', or: 'one of the alternatives', background: 'in the background, in order with the other steps of its box', end: 'then the flow ends here' };
+function callNote(c) {
+  var runs = c.runs === 'end' ? RUNS.end : c.alt && c.runs !== 'start' ? RUNS.or : RUNS[c.runs] || '';
+  if (c.bg && c.runs !== 'background') runs += ', in the background';
+  function line(k, v) { return v ? '<p class="meta"><b>' + k + '</b> ' + v + '</p>' : ''; }
+  return '<div class="card callnote"><h3>' + (c.kind === 'answer' ? 'This answer' : 'This call') + '</h3>' + line('What', esc(c.what)) + line('When', esc(c.when)) + line('Runs', runs) +
+    line('Source', c.source) + (c.el ? '<button class="tag step" data-show-el="' + esc(c.el) + '" data-domain="' + esc(c.dom) + '">Show the step in the process</button>' : '') + '</div>';
+}
+function showCall(dom, seq, i) {
+  var q = find(DOM[dom].sequences, 'id', seq), c = q && find(q.calls, 'i', i); if (!c) return;
+  if (!c.self) return showTP(c.tp, callNote(c));
+  var rules = (c.what.match(/[A-Z][A-Z0-9]*-SR\d+/g) || []).filter(sr);
+  show('<span class="tag el">Processing step</span><h2>' + esc(c.what) + '</h2>' + callNote(c).replace('This call', 'This step') +
+    (rules.length ? '<h3>Rules here</h3>' + rules.map(function (r) { return '<div class="card">' + ref(r, domOf(r)) + ' ' + esc(sr(r).name) + '</div>'; }).join('') : ''), null);
+}
+function showTP(id, note) { var t = tp(id); if (t) showCT(t.contract, id, note); }
+function showElement(dom, id) {
+  var d = DOM[dom], e = d.elements[id]; if (!e) return;
+  if (e.kind === 'Message flow') { var t = (e.refs || []).filter(function (r) { return /^TP-/.test(r); })[0]; if (t) return showTP(t); }
+  var rules = (e.refs || []).filter(function (r) { return !/^TP-/.test(r); });
+  var html = '<span class="tag el">' + esc(e.kind) + (e.pool ? ' · ' + esc(e.pool) : '') + '</span><h2>' + esc(e.name || id) + '</h2>' + (e.doc ? '<p>' + esc(e.doc) + '</p>' : '');
+  if (e.state) html += '<p>State: <b>' + esc(e.state) + '</b></p>';
+  html += '<h3>Rules here</h3>' + (rules.map(function (r) {
+    var base = r.split('/')[0], kase = r.split('/')[1];
+    if (/-BR\d+$/.test(r)) { var b = br(r); return b ? '<div class="card">' + ref(r, domOf(r)) + ' ' + b.rule + ' ' + recChip(b.recHtml, b.recClass) + '</div>' : ''; }
+    var s = sr(base); if (!s) return '';
+    if (kase) { var row = find(s.rows, 'case', kase); return '<div class="card">' + ref(r, domOf(base)) + ' ' + esc(s.name) + (row ? '<div class="kv" style="margin-top:4px">' + s.inputs.map(function (n, i) { return '<div>' + esc(n) + '</div><div>' + row.in[i] + '</div>'; }).join('') + s.outputs.map(function (n, i) { return '<div><b>' + esc(n) + '</b></div><div><b>' + row.out[i] + '</b></div>'; }).join('') + '<div>Reconciliation</div><div>' + recChip(row.ann[row.ann.length - 1], row.recClass) + '</div></div>' : '') + '</div>'; }
+    return '<div class="card">' + ref(r, domOf(r)) + ' ' + esc(s.name) + ' <span class="muted">(' + s.rows.length + ' cases)</span></div>';
+  }).join('') || '<p class="muted">No rule named on this element.</p>');
+  var scr = WFBY[dom + ':' + id] || [];
+  html += '<h3>Screens</h3>' + (scr.map(function (sc) { return '<div class="rel-row"><button class="tag wf" data-wf="' + esc(sc.id) + '">' + esc(sc.id) + '</button>' + esc(sc.name) + '</div>'; }).join('') || '<p class="muted">No screen is tied to this step.</p>');
+  if ((e.reads || []).length || (e.writes || []).length) html += '<h3>Data</h3>' + (e.reads || []).map(function (x) { return '<div>reads <b>' + esc(x.name) + '</b>' + (x.state ? ' [' + esc(x.state) + ']' : '') + '</div>'; }).join('') + (e.writes || []).map(function (x) { return '<div>writes <b>' + esc(x.name) + '</b>' + (x.state ? ' [' + esc(x.state) + ']' : '') + '</div>'; }).join('');
+  html += '<h3>Calls</h3>' + ((e.tps || []).map(function (t) { var x = tp(t); return '<div class="card">' + ref(t, domOf(t)) + ' ' + esc(x ? x.from + ' → ' + x.to + ': ' + x.message : '') + (d.sequences.some(function (q) { return q.calls.some(function (c) { return c.tp === t; }); }) ? ' <button class="tag step" data-show-arrow="' + t + '" data-step="' + esc(id) + '" data-domain="' + dom + '">in sequence</button>' : '') + '</div>'; }).join('') || '<p class="muted">No call between systems at this step.</p>');
+  show(html, ['el:' + id, dom]);
+}
+function showCard(dom, id) {
+  var c = DOM[dom] && DOM[dom].cards[id]; if (!c) return;
+  var who = DOM[dom].brs.filter(function (b) { return b.rec.indexOf(id) >= 0; }).map(function (b) { return ref(b.id, dom); });
+  DOM[dom].srs.forEach(function (s) { s.rows.forEach(function (r) { if ((r.ann[r.ann.length - 1] || '').indexOf(id) >= 0) who.push(ref(s.id + '/' + r.case, dom)); }); });
+  show('<span class="tag qd static">Decision card</span><h2>' + esc(id + ' · ' + c.title) + '</h2>' + c.html + (who.length ? '<h3>Rules with this mismatch</h3><p>' + who.join(', ') + '</p>' : ''), [id, dom]);
+}
+function showOpen(dom, id) {
+  var o = dom === 'WF' ? DATA.wf && DATA.wf.opens[id] : DOM[dom] && DOM[dom].opens[id]; if (!o) return;
+  show('<span class="tag op static">Open question</span><h2>' + esc(id) + '</h2><p>' + o.question + '</p><h3>Where looked</h3><p class="muted">' + o.where + '</p>', [id, dom]);
+}
+function showSystem(name) {
+  var s = find(DATA.systems, 'name', name) || { name: name, role: '', status: '' };
+  var rows = [];
+  DATA.domains.forEach(function (d) { d.tps.forEach(function (t) { if (t.from === name || t.to === name) rows.push([t, d.code]); }); });
+  show('<span class="tag el">System</span><h2>' + esc(name) + '</h2><p>' + esc(s.role) + '</p>' + (s.status ? '<p class="muted">Status: ' + esc(s.status) + '</p>' : '') +
+    '<h3>Touchpoints</h3>' + (rows.map(function (r) { return '<div class="card">' + ref(r[0].id, r[1]) + ' ' + esc(r[0].from + ' → ' + r[0].to + ': ' + r[0].message) + ' <span class="muted">(' + r[1] + ')</span></div>'; }).join('') || '<p class="muted">None.</p>'), ['sys:' + name, 'L0']);
+}
+function showInput(dom, name) {
+  var users = DOM[dom].srs.filter(function (s) { return s.inputs.indexOf(name) >= 0; });
+  show('<span class="tag el">Input data</span><h2>' + esc(name) + '</h2><h3>Used by</h3>' + users.map(function (s) { return '<div class="card">' + ref(s.id, dom) + ' — ' + esc(s.name) + '</div>'; }).join(''), null);
+}
+// A table of the ERD: columns (from reference/data-model), what it joins to, which domains name it
+function showTable(name) {
+  var T = DATA.erd && DATA.erd.tables && DATA.erd.tables[name]; if (!T) return;
+  if (cur.dom !== 'ERD') return go('ERD', 'erd', function () { showTable(name); });
+  var box = views['ERD:erd'] && views['ERD:erd'].querySelector('.erdbox');
+  if (box) {
+    box.classList.add('has-sel');
+    box.querySelectorAll('g[data-table]').forEach(function (g) { g.classList.toggle('sel', g.getAttribute('data-table') === name); });
+    box.querySelectorAll('g.ln[data-a]').forEach(function (g) { g.classList.toggle('rel', g.getAttribute('data-a') === name || g.getAttribute('data-b') === name); });
+  }
+  var to = {};
+  T.rels.forEach(function (r) { String(r.fields || '').split(/\s*,\s*/).forEach(function (f) { if (f) (to[f] = to[f] || []).push(r.to); }); });
+  var rows = T.cols.map(function (c) {
+    var j = (to[c.n] || []).filter(function (x, i, a) { return a.indexOf(x) === i && x !== name; });
+    return '<tr><td class="nm">' + esc(c.n) + (c.pk ? '<span class="pk">PK</span>' : '') + (c.uq ? '<span class="uq">UNIQUE</span>' : '') +
+      (j.length ? '<div>' + j.map(function (x) { return '<button class="tag tb" data-table-open="' + esc(x) + '" title="Joins to ' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
+      '</td><td class="ty">' + esc(c.t) + '</td><td>' + (c.c ? esc(c.c) : '') +
+      (c.nn || c.df ? '<div class="cmeta">' + (c.nn ? '<span class="bd nn">NOT NULL</span>' : '') + (c.df ? '<span class="bd">default <code>' + esc(c.df) + '</code></span>' : '') + '</div>' : (c.c ? '' : '<span class="muted">—</span>')) + '</td></tr>';
+  }).join('');
+  show('<span class="tag tb static">Table</span><h2 class="mono">' + esc(name) + '</h2>' +
+    '<p class="muted">' + (T.schema ? 'Schema <code>' + esc(T.schema) + '</code> · ' : '') + (T.cols.length ? T.cols.length + ' columns' : 'columns not known') + (T.source ? ' · <code>' + esc(T.source) + '</code>' : '') + '</p>' +
+    '<h3>Used by</h3><div class="tags">' + (T.domains.map(function (c) { return '<button class="tag dom" data-goto-tab="data" data-domain="' + esc(c) + '" title="' + esc((DOM[c] ? DOM[c].title : c) + ' · Data & states') + '">' + esc(c) + '</button>'; }).join('') || '<span class="muted">No domain.</span>') + '</div>' +
+    '<h3>Columns</h3>' + (T.cols.length
+      ? '<input class="cf" id="colf" type="search" placeholder="Filter columns" aria-label="Filter the columns of ' + esc(name) + '"><div class="tw"><table class="t cols"><thead><tr><th>Column</th><th>Data type</th><th>Description</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<div class="card"><span class="rec warn">OPEN</span> reference/data-model has no columns for this table: no schema dump of the store declares it. Run <code>ctx.py extract</code> on a dump that does, or write the table in <code>reference/data-model/_&lt;repo&gt;.md</code>, then <code>ctx.py build</code>.</div>') +
+    '<h3>Relations</h3>' + (T.rels.length ? T.rels.map(function (r) {
+      return '<div class="rel-row"><button class="tag tb" data-table-open="' + esc(r.to) + '">' + esc(r.to) + '</button><span class="muted">on</span><code>' + esc(r.fields) + '</code>' +
+        (r.dashed ? '<span class="rec warn" title="The database does not declare it; the store states it in reference/_relations.md">logical reference</span>' : '<span class="rec ok" title="Declared by the code or the database">declared</span>') + '</div>';
+    }).join('') : '<p class="muted">No relation drawn for this table.</p>') +
+    (T.file ? '<h3>Source</h3><p class="muted"><code>' + esc(T.file) + '</code>' + (T.alts ? ' · the name also appears in ' + T.alts + ' other model file' + (T.alts > 1 ? 's' : '') : '') + '</p>' : ''), ['tbl:' + name, 'ERD'], true);
+  var f = document.getElementById('colf');
+  if (f) f.addEventListener('input', function () { var q = f.value.trim().toLowerCase(); pbody.querySelectorAll('table.cols tbody tr').forEach(function (r) { r.classList.toggle('hidden', q !== '' && r.textContent.toLowerCase().indexOf(q) < 0); }); });
+}
+function openRef(id, dom) {
+  if (!id) return;
+  if (id.indexOf('tbl:') === 0) return showTable(id.slice(4));
+  if (id.indexOf('prm:') === 0) return showParam(id.slice(4));
+  if (id.indexOf('err:') === 0) return showErr(id.slice(4));
+  if (id.indexOf('el:') === 0) return showElement(dom, id.slice(3));
+  if (id.indexOf('sys:') === 0) return showSystem(id.slice(4));
+  if (/^QĐ-\d+$/.test(id)) return showCard(dom || cur.dom, id);
+  if (/^OPEN-\d+$/.test(id)) return showOpen(dom || cur.dom, id);
+  if (/^ISS-\d+$/.test(id)) { go('L0', 'issues'); return; }
+  var m = DATA.ids[id]; if (!m) return;
+  if (m[0] === 'br') return showBR(id);
+  if (m[0] === 'sr') return showSR(id);
+  if (m[0] === 'case') return showSR(id.split('/')[0], id.split('/')[1]);
+  if (m[0] === 'tp') return showTP(id);
+  if (m[0] === 'ct') return showCT(id);
+}
+
+// ------------------------------------------------------------------ BPMN
+// One .bpmn per flow: the flow picker loads that file into the domain's viewer.
+function procFrame(d) { return views[d.code + ':process'].querySelector('.procbox'); }
+function buildProcess(view, d) {
+  view.innerHTML = '<div class="subtabs wrap flows" role="group" aria-label="Flow">' +
+    d.flows.map(function (f, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-act="pick" data-i="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(f.name) + '</button>'; }).join('') + '</div>' +
+    '<div class="frame procbox" data-frame="bpmn" data-fill>' + frameBar('<button class="btn" data-act="l1" title="Back to the top of this flow">L1</button>' +
+    d.subprocesses.map(function (s) { return '<button class="btn" data-act="sub" data-id="' + esc(s.id) + '" title="Open the subprocess">' + esc(s.name) + '</button>'; }).join('') +
+    '<button class="btn" data-act="edit">Edit diagram…</button>', 'Click a step for its detail · badges: rules and screens on a step; red outline: a rule there is “lệch”') + CV + '</div>';
+  var el = view.querySelector('.procbox');
+  view.querySelector('.flows').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act="pick"]'), pf = b && d.flows[+b.dataset.i]; if (pf) jumpFlow(d, pf.id);
+  });
+  el._canvas = function () { return bpmn[d.code] && bpmn[d.code].ready ? bpmn[d.code].viewer.get('canvas') : null; };
+  guardWheel(el.querySelector('.cv'), el);
+  el.querySelector('.frame-bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    if (b.dataset.act === 'edit') return openEditor(d);
+    if (!bpmn[d.code] || !bpmn[d.code].ready) return;
+    var v = bpmn[d.code].viewer, cv = v.get('canvas');
+    if (b.dataset.act === 'l1') { cv.setRootElement(cv.getRootElements()[0]); fit(v); }
+    else if (b.dataset.act === 'sub') { var s = find(d.subprocesses, 'id', b.dataset.id); loadFile(d, s ? s.file : bpmn[d.code].file, function () { var r = v.get('elementRegistry').get(b.dataset.id + '_plane'); if (r) { cv.setRootElement(r); fit(v); } }); }
+  });
+}
+// Outside full screen the plain wheel belongs to the page, not to the canvas: it is stopped before
+// bpmn-js / dmn-js sees it (no preventDefault, so the page still scrolls). Ctrl / ⌘ + wheel still zooms.
+function guardWheel(cv, box) {
+  cv.addEventListener('wheel', function (e) { if (!isFull(box) && !e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true });
+}
+function sequences(d) {
+  // a sequence is drawn from the flow's calls table; a flow that has none yet is named, so its absence is not read as "no calls"
+  var bare = d.flows.filter(function (f) { return !find(d.sequences, 'id', f.id); });
+  var note = bare.length ? '<p class="muted">No sequence yet, because the calls of these flows are not written in the store: ' + bare.map(function (f) { return esc(f.name); }).join(' · ') + '.</p>' : '';
+  return d.sequences.length ? note + tabbed('seq', d.sequences.map(function (q) {
+      return { key: q.id, label: esc(q.name),
+        html: '<div class="seqbox" id="seq-' + esc(q.id) + '" data-seq="' + esc(q.id) + '">' + dgm(q.svg, 'Click an arrow for its endpoint', '<button class="btn" data-show-el="' + esc(q.id) + '" data-domain="' + d.code + '">Show in process</button>', true) + '</div>' };
+    }), true) : note;
+}
+// the flow buttons: the one whose file is open is pressed
+function flowOn(d, i) {
+  var v = views[d.code + ':process']; if (!v) return;
+  v.querySelectorAll('[data-act="pick"]').forEach(function (b) { var on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+function flowIndex(d) { var v = views[d.code + ':process'], b = v && v.querySelector('[data-act="pick"].on'); return b ? +b.dataset.i : 0; }
+function jumpFlow(d, id) {
+  var f = find(d.flows, 'id', id); if (!f || !bpmn[d.code]) return;
+  flowOn(d, d.flows.indexOf(f));
+  loadFile(d, f.file, function () { zoomFlow(d, id); });
+}
+function zoomFlow(d, id) {
+  var v = bpmn[d.code].viewer, cv = v.get('canvas'), start = v.get('elementRegistry').get(id); if (!start) return;
+  var root = cv.findRoot(start); if (root && root !== cv.getRootElement()) cv.setRootElement(root);
+  fit(v); mark(v, id);
+}
+function fit(v) { fitCanvas(v.get('canvas')); }
+function mountBpmn(d, after) {
+  var st = bpmn[d.code];
+  if (st) { if (st.ready) { openCanvas(st.viewer.get('canvas'), procFrame(d), st.viewer.get('elementRegistry')); if (after) after(); } else if (after) st.queue.push(after); return; }
+  if (!Viewer) { views[d.code + ':process'].querySelector('.cv').innerHTML = '<p style="padding:16px">bpmn-js did not load (offline?). The process as text: views/*.steps.md.</p>'; return; }
+  if (!d.files.length) { views[d.code + ':process'].querySelector('.cv').innerHTML = '<p style="padding:16px">No process file.</p>'; return; }
+  var cv = views[d.code + ':process'].querySelector('.cv');
+  var viewer = new Viewer({ container: cv, textRenderer: TEXT });
+  st = bpmn[d.code] = { viewer: viewer, ready: false, file: -1, queue: after ? [after] : [] };
+  viewer.get('eventBus').on('element.click', function (ev) {
+    var bo = ev.element.businessObject; if (!bo || ev.element.labelTarget) return;
+    if (/Process|Participant|Lane|Collaboration|SequenceFlow|Association/.test(bo.$type)) return;
+    mark(viewer, ev.element.id); showElement(d.code, ev.element.id);
+  });
+  loadFile(d, 0);   // loadFile runs what was queued while the viewer was busy
+}
+// Import flow file k into the domain's viewer (once), then badges and red outlines, then fit.
+function loadFile(d, k, then) {
+  var st = bpmn[d.code]; if (!st) return;
+  if (st.file === k && st.ready) { if (then) then(); return; }
+  var viewer = st.viewer, cv = views[d.code + ':process'].querySelector('.cv');
+  st.ready = false;
+  viewer.importXML(d.files[k].xml).then(function () {
+    st.file = k;
+    var canvas = viewer.get('canvas'), overlays = viewer.get('overlays'), reg = viewer.get('elementRegistry');
+    reg.forEach(function (el) {
+      var info = d.elements[el.id]; if (!info || el.labelTarget) return;
+      if (el.waypoints) {
+        var cts = []; (info.refs || []).forEach(function (r) { var x = /^TP-/.test(r) && tp(r); if (x && x.contract && cts.indexOf(x.contract) < 0) cts.push(x.contract); });
+        if (!cts.length) return;
+        var w = el.waypoints, k = Math.floor((w.length - 1) / 2), mx = (w[k].x + w[k + 1].x) / 2, my = (w[k].y + w[k + 1].y) / 2;
+        overlays.add(el.id, 'ctx', { position: { left: mx - el.x - 18, top: my - el.y - 9 }, html: '<span class="ovct" title="Contract">' + cts.map(function (c) { return '<span data-ovct="' + esc(c) + '">' + esc(c) + '</span>'; }).join(' · ') + '</span>' });
+        return;
+      }
+      var b = info.badge || {}, wfs = WFBY[d.code + ':' + el.id] || [];
+      if (b.lech) canvas.addMarker(el.id, 'ctx-lech');
+      if (!b.br && !b.sr && !wfs.length) return;
+      var tags = (b.br ? '<span class="ovt br">BR ' + b.br + '</span>' : '') + (b.sr ? '<span class="ovt sr">SR ' + b.sr + '</span>' : '');
+      // anchored left so the badge grows over its own shape, not over the label of the next one;
+      // an external label above the shape (gateways, events) would sit under a top badge: put it below
+      var pos = el.label && el.label.y < el.y ? { bottom: -9, left: 4 } : { top: -9, left: 4 };
+      overlays.add(el.id, 'ctx', { position: pos, html: '<div class="ov">' + tags + (b.lech ? '<span class="ovt lech" title="a rule here is lệch">lệch</span>' : '') + wfs.map(function (sc) { return '<span class="ovt wfb">' + esc(sc.id) + '</span>'; }).join('') + '</div>' });
+    });
+    openCanvas(canvas, procFrame(d), reg); st.ready = true; document.body.dataset.bpmn = 'ok';
+    var f0 = d.flows.filter(function (x) { return x.file === k; })[0];
+    if (f0 && d.flows[flowIndex(d)].file !== k) flowOn(d, d.flows.indexOf(f0));
+    if (then) then();
+    // after every import, not only the first: a go(…, 'process', after) made while this file was loading
+    // queued its callback (mountBpmn), and nothing else would run it
+    st.queue.splice(0).forEach(function (f) { f(); });
+  }).catch(function (err) { cv.insertAdjacentHTML('afterbegin', '<pre style="padding:16px;color:#b4232a">BPMN error: ' + esc(err.message) + '</pre>'); document.body.dataset.bpmn = 'error'; });
+}
+// The L0 process on the Overview: a call activity opens the domain step its calledElement names.
+function mountL0(v, after) {
+  var box = v.querySelector('.l0box .cv');
+  if (!box || !DATA.l0bpmn) { if (after) after(); return; }
+  if (l0v) { openCanvas(l0v.get('canvas'), box.closest('.frame'), l0v.get('elementRegistry')); if (after) after(); return; }
+  if (!Viewer) { box.innerHTML = '<p style="padding:16px">bpmn-js did not load (offline?). The process as text: views/overview.steps.md.</p>'; return; }
+  l0v = new Viewer({ container: box, textRenderer: TEXT });
+  box.closest('.frame')._canvas = function () { return l0v.get('canvas'); };
+  guardWheel(box, box.closest('.frame'));
+  l0v.importXML(DATA.l0bpmn).then(function () {
+    l0v.get('eventBus').on('element.click', function (ev) {
+      var bo = ev.element.businessObject; if (!bo || ev.element.labelTarget) return;
+      if (/Process|Participant|Lane|Collaboration|SequenceFlow/.test(bo.$type)) return;
+      var info = (DATA.l0elements || {})[ev.element.id] || { name: bo.name || ev.element.id, kind: bo.$type, doc: '' };
+      var m = /^([A-Z][A-Z0-9]*)#(.+)$/.exec(info.called || '');
+      mark(l0v, ev.element.id);
+      show('<span class="tag el">' + esc(info.kind) + '</span><h2>' + esc(info.name) + '</h2>' + (info.doc ? '<p>' + esc(info.doc) + '</p>' : '') +
+        (m && DOM[m[1]] ? '<p><button class="btn" data-show-el="' + esc(m[2]) + '" data-domain="' + m[1] + '">Open in ' + esc(m[1] + ' · ' + DOM[m[1]].title) + '</button></p>' : ''), null);
+    });
+    openCanvas(l0v.get('canvas'), box.closest('.frame'), l0v.get('elementRegistry')); document.body.dataset.l0State = 'ok';
+    if (after) after();
+  }).catch(function (err) { box.innerHTML = '<pre style="padding:16px;color:#b4232a">BPMN error: ' + esc(err.message) + '</pre>'; document.body.dataset.l0State = 'error'; });
+}
+var marked = {};
+function mark(viewer, id) {
+  var cv = viewer.get('canvas');
+  if (marked.v && marked.id) { try { marked.v.get('canvas').removeMarker(marked.id, 'ctx-sel'); } catch (e) { /* gone */ } }
+  cv.addMarker(id, 'ctx-sel'); marked = { v: viewer, id: id };
+}
+function showInProcess(dom, id) {
+  go(dom, 'process', function () {
+    var d = DOM[dom], info = d.elements[id], st = bpmn[dom]; if (!st) return;
+    loadFile(d, info && info.file != null ? info.file : st.file, function () {
+      var v = st.viewer, reg = v.get('elementRegistry'), cv = v.get('canvas'), el = reg.get(id);
+      if (!el) return;
+      var root = cv.findRoot(el);
+      if (root && root !== cv.getRootElement()) cv.setRootElement(root);
+      fit(v);
+      try { cv.scrollToElement(el, { top: 120, bottom: 120, left: 120, right: 120 }); } catch (e) { /* older diagram-js */ }
+      mark(v, id); showElement(dom, id);
+    });
+  });
+}
+// Sequences tab: highlight the arrow of a TP (at a step) and open its endpoint, or show one sequence.
+function showInSequence(dom, tpId, step) {
+  go(dom, 'sequences', function () {
+    var v = views[dom + ':sequences'];
+    v.querySelectorAll('g.arrow.hl').forEach(function (g) { g.classList.remove('hl'); });
+    var g = v.querySelector('g.arrow[data-tp="' + tpId + '"][data-step="' + step + '"]') || v.querySelector('g.arrow[data-tp="' + tpId + '"]');
+    if (g) { g.classList.add('hl'); reveal(g.closest('.seqbox') || g); }
+    showTP(tpId);
+  });
+}
+function showSequence(dom, id) {
+  go(dom, 'sequences', function () { var x = document.getElementById('seq-' + id); if (x) reveal(x); });
+}
+
+// ------------------------------------------------------------------ DMN (DRD only; SR tables are HTML)
+function mountDmn(d, after) {
+  var st = dmn[d.code];
+  if (st) { if (st.drd) openCanvas(st.drd.get('canvas'), views[d.code + ':rules'].querySelector('.drdbox')); if (after) after(); return; }
+  var cv = views[d.code + ':rules'].querySelector('.drdbox .cv');
+  if (!window.DmnJS) { cv.innerHTML = '<p style="padding:16px">dmn-js did not load (offline?). The rules are in the Business rules and System rules tabs.</p>'; return; }
+  var viewer = new window.DmnJS({ container: cv, common: { textRenderer: TEXT }, drd: { textRenderer: TEXT } });
+  st = dmn[d.code] = { viewer: viewer, drd: null };
+  cv.closest('.frame')._canvas = function () { return st.drd ? st.drd.get('canvas') : null; };
+  guardWheel(cv, cv.closest('.frame'));
+  viewer.on('views.changed', function (e) {
+    if (e.activeView.type !== 'drd') {   // drill-down icon: show our HTML table instead of dmn-js's one-annotation table
+      var id = (e.activeView.element.name || '').split(' — ')[0];
+      var drdView = viewer.getViews().filter(function (x) { return x.type === 'drd'; })[0];
+      if (drdView) viewer.open(drdView);
+      showSR(id);
+    }
+  });
+  viewer.importXML(d.dmn).then(function () {
+    var drdView = viewer.getViews().filter(function (x) { return x.type === 'drd'; })[0];
+    return viewer.open(drdView);
+  }).then(function () {
+    var av = viewer.getActiveViewer(); st.drd = av;
+    openCanvas(av.get('canvas'), cv.closest('.frame'));
+    av.get('eventBus').on('element.click', function (ev) {
+      var bo = ev.element.businessObject; if (!bo) return;
+      var id = (bo.name || '').split(' — ')[0];
+      var c = av.get('canvas');
+      av.get('elementRegistry').getAll().forEach(function (x) { c.removeMarker(x.id, 'ctx-sel'); });
+      if (bo.$type === 'dmn:KnowledgeSource') { c.addMarker(ev.element.id, 'ctx-sel'); showBR(id); }
+      else if (bo.$type === 'dmn:Decision') { c.addMarker(ev.element.id, 'ctx-sel'); showSR(id); }
+      else if (bo.$type === 'dmn:InputData') { c.addMarker(ev.element.id, 'ctx-sel'); showInput(d.code, bo.name); }
+    });
+    document.body.dataset.dmn = 'ok';
+    if (after) after();
+  }).catch(function (err) { cv.innerHTML = '<pre style="padding:16px;color:#b4232a">DMN error: ' + esc(err.message) + '</pre>'; document.body.dataset.dmn = 'error'; });
+}
+
+// ------------------------------------------------------------------ diagram frame
+// One frame for every diagram: script-drawn SVG (landscape, lifecycles, sequences), the BPMN L0 and L1
+// canvases and the DRD. The toolbar holds the diagram's own controls, then Fit · 100% · Full screen.
+// A frame opens at Fit (the whole diagram, never above 100 % outside full screen); outside full screen
+// there are no scrollbars and the plain wheel scrolls the page; drag moves, Ctrl / ⌘ + wheel zooms;
+// full screen fits on entry and scrolls as usual. A canvas frame gives its diagram-js canvas through
+// frame._canvas(); an SVG frame keeps its zoom in frame._z.
+var TEXT = { defaultStyle: { fontFamily: 'Inter, system-ui, sans-serif', fontSize: 12, lineHeight: 1.2 },
+  externalStyle: { fontFamily: 'Inter, system-ui, sans-serif', fontSize: 12, lineHeight: 1.2 } };   // diagram labels in the page's face and size
+var ZMIN = 0.1, ZMAX = 3;
+// a diagram takes the keyboard focus: arrow keys move it, + and − zoom (outside full screen too)
+var KEYS = 'tabindex="0" role="region" aria-label="Diagram: arrow keys move it, + and − zoom"';
+var CV = '<div class="cv" ' + KEYS + '></div>';
+function frameBar(extra, hint, tail) {
+  return '<div class="toolbar frame-bar" role="toolbar" aria-label="Diagram view">' +
+    '<span class="seg"><button type="button" class="btn" data-z="fit">Fit</button><button type="button" class="btn" data-z="one">100%</button>' +
+    '<button type="button" class="btn" data-z="full" aria-pressed="false">Full screen</button></span>' + (extra ? '<span class="sep"></span>' + extra : '') +
+    '<span class="hint">' + (hint ? esc(hint) + ' · ' : '') + 'drag: move · Ctrl + wheel: zoom</span>' + (tail || '') + '</div>';
+}
+// fill: the box takes the height that is left under it, down to the bottom of the page
+function dgm(svg, hint, tail, fill) {
+  return '<figure class="frame dgm" data-frame="svg"' + (fill ? ' data-fill' : '') + '>' + frameBar('', hint || '', tail) + '<div class="dgm-vp" ' + KEYS + '>' + svg + '</div></figure>';
+}
+function fillBottom(root) {
+  root.querySelectorAll('[data-fill]').forEach(function (fr) {
+    if (!fr.offsetParent || isFull(fr)) return;
+    var t = fr.querySelector('.cv, .dgm-vp'), v = fr.closest('.view'); if (!t) return;
+    if (v) v.scrollTop = 0;
+    t.style.maxHeight = 'none'; t.style.height = Math.max(320, Math.floor(window.innerHeight - t.getBoundingClientRect().top - 2)) + 'px';
+  });
+}
+function isFull(el) { return document.fullscreenElement === el || el.classList.contains('max'); }
+function anyFull() { return !!document.fullscreenElement || !!document.querySelector('.frame.max'); }
+// Fit a diagram-js canvas (bpmn-js, dmn-js DRD); outside full screen never above 100 %.
+function fitCanvas(c) {
+  try {
+    c.resized(); c.zoom('fit-viewport', 'auto');
+    if (!anyFull() && c.zoom() > 1) c.zoom(1, 'auto');
+  } catch (e) { /* not ready */ }
+}
+// Open a diagram at a size that can be read. When the whole diagram fits only below 65 % (the text would be about
+// 7 px), it opens at 80 %, centred on its first start event or at its top-left corner; Fit still shows all of it.
+function openCanvas(c, fr, reg) {
+  try {
+    c.resized(); c.zoom('fit-viewport', 'auto');
+    if (fr) fr.classList.remove('readable');
+    var s = c.zoom();
+    if (s >= 0.65) { if (s > 1 && !anyFull()) c.zoom(1, 'auto'); return; }
+    var k = 0.8, vb = c.viewbox(), w = vb.outer.width / k, h = vb.outer.height / k, a = vb.inner;
+    var st = reg ? reg.filter(function (e) { return e.type === 'bpmn:StartEvent' && !e.labelTarget; }).sort(function (p, q) { return p.x - q.x; })[0] : null;
+    c.viewbox({ x: (st ? st.x : a.x) - 48 / k, y: st ? st.y + st.height / 2 - h / 2 : a.y - 24 / k, width: w, height: h });
+    if (fr) fr.classList.add('readable');
+  } catch (e) { /* not ready */ }
+}
+function frameFit(fr) {
+  fr.classList.remove('readable');
+  if (fr._z) return zoomTo(fr, fitScale(fr));
+  var c = fr._canvas && fr._canvas(); if (c) fitCanvas(c);
+}
+function frameOne(fr) {
+  fr.classList.remove('readable');
+  if (fr._z) return zoomTo(fr, 1);
+  var c = fr._canvas && fr._canvas(); if (c) { c.resized(); c.zoom(1); }
+}
+// Full screen: the Fullscreen API, or a fixed frame when the browser refuses it.
+function toggleFull(fr) {
+  if (document.fullscreenElement === fr) document.exitFullscreen();
+  else if (fr.classList.contains('max')) { fr.classList.remove('max'); fullChanged(fr); }
+  else if (fr.requestFullscreen) fr.requestFullscreen().catch(function () { fr.classList.add('max'); fullChanged(fr); });
+  else { fr.classList.add('max'); fullChanged(fr); }
+}
+function fullChanged(fr) {
+  var on = isFull(fr), b = fr.querySelector('.frame-bar [data-z="full"]');
+  if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Exit full screen' : 'Full screen'; }
+  requestAnimationFrame(function () { frameFit(fr); });
+}
+function initDgms(root) {
+  root.querySelectorAll('figure.dgm:not([data-ready])').forEach(function (fig) {
+    var svg = fig.querySelector('svg'), vp = fig.querySelector('.dgm-vp'); if (!svg || !vp.clientWidth) return;
+    var vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+    fig._z = { w: vb[2] || svg.width.baseVal.value, h: vb[3] || svg.height.baseVal.value, s: 1 };
+    svg.setAttribute('data-theme', 'light'); svg.removeAttribute('width'); svg.removeAttribute('height');
+    fig.dataset.ready = '1';
+    var fs = fitScale(fig);
+    if (fs < 0.65) { zoomTo(fig, 0.8); fig.classList.add('readable'); vp.scrollLeft = 0; vp.scrollTop = 0; } else zoomTo(fig, fs);
+    vp.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomTo(fig, fig._z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e);
+    }, { passive: false });
+    panOn(vp);
+  });
+}
+// Whole diagram visible: in full screen the box is the screen; otherwise the box is as wide as the page
+// and at most 75 % of the window high (.dgm-vp max-height), and Fit never enlarges past 100 %.
+function fitScale(fig) {
+  var vp = fig.querySelector('.dgm-vp'), z = fig._z, full = isFull(fig);
+  var hmax = full || fig.hasAttribute('data-fill') ? vp.clientHeight : Math.round(window.innerHeight * 0.75);
+  var s = Math.min((vp.clientWidth - 18) / z.w, (hmax - 18) / z.h);
+  return Math.max(ZMIN, Math.min(s, full ? ZMAX : 1));
+}
+function zoomTo(fig, s, at) {
+  var vp = fig.querySelector('.dgm-vp'), svg = fig.querySelector('svg'), z = fig._z;
+  s = Math.max(ZMIN, Math.min(s, ZMAX));
+  var r = vp.getBoundingClientRect();
+  var px = at ? at.clientX - r.left : vp.clientWidth / 2, py = at ? at.clientY - r.top : vp.clientHeight / 2;
+  var cx = (vp.scrollLeft + px) / z.s, cy = (vp.scrollTop + py) / z.s;
+  z.s = s;
+  svg.style.width = Math.round(z.w * s) + 'px'; svg.style.height = Math.round(z.h * s) + 'px';
+  vp.scrollLeft = cx * s - px; vp.scrollTop = cy * s - py;
+}
+function panOn(vp) {
+  var st = null;
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    st = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop, moved: false, id: e.pointerId };
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!st) return;
+    var dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+    if (!st.moved) { st.moved = true; vp.classList.add('drag'); try { vp.setPointerCapture(st.id); } catch (err) { /* gone */ } }
+    vp.scrollLeft = st.l - dx; vp.scrollTop = st.t - dy;
+  });
+  function end() { if (st && st.moved) { vp.dataset.dragged = '1'; setTimeout(function () { delete vp.dataset.dragged; }, 0); } st = null; vp.classList.remove('drag'); }
+  vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+  vp.addEventListener('click', function (e) { if (vp.dataset.dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+var fullWas = null;
+document.addEventListener('fullscreenchange', function () {
+  [fullWas, document.fullscreenElement].forEach(function (el) { if (el && el.classList.contains('frame')) fullChanged(el); });
+  fullWas = document.fullscreenElement;
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.frame.max').forEach(function (el) { el.classList.remove('max'); fullChanged(el); });
+});
+// Keyboard on a focused diagram (the SVG viewport or a bpmn-js / dmn-js canvas): arrows move, + / − zoom.
+// Enter or Space on a focused link-like element (an arrow of a sequence, a role="link") opens it like a click.
+document.addEventListener('keydown', function (e) {
+  var t = e.target; if (!t || !t.closest || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (t.matches('.dgm-vp, .frame .cv')) {
+    var fr = t.closest('.frame'), c = fr._canvas && fr._canvas(), step = 80;
+    var mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (mv) {
+      e.preventDefault();
+      if (fr._z) { t.scrollLeft += mv[0]; t.scrollTop += mv[1]; } else if (c) c.scroll({ dx: -mv[0], dy: -mv[1] });
+      return;
+    }
+    var f = { '+': 1.2, '=': 1.2, '-': 1 / 1.2, '−': 1 / 1.2 }[e.key];
+    if (f) { e.preventDefault(); if (fr._z) zoomTo(fr, fr._z.s * f); else if (c) c.zoom(c.zoom() * f); }
+    return;
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches('[role="link"], tr[tabindex], g.arrow[tabindex]')) {
+    e.preventDefault();
+    t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  }
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.frame-bar button[data-z]'); if (!b) return;
+  var fr = b.closest('.frame'), a = b.dataset.z;
+  if (a === 'one') frameOne(fr); else if (a === 'fit') frameFit(fr); else if (a === 'full') toggleFull(fr);
+});
+
+// ------------------------------------------------------------------ BPMN editor
+// Edits a copy of the process with the bpmn-js modeler and downloads it as .bpmn. The page never
+// writes the store: save the file over diagrams/<file>, then run ctx.py build and ctx.py check.
+var Modeler = null;
+function loadModeler() {
+  return new Promise(function (ok, fail) {
+    if (Modeler) return ok(Modeler);
+    var keep = window.BpmnJS, sc = document.createElement('script');
+    sc.src = '__BPMN_JS__/bpmn-modeler.production.min.js';
+    sc.onload = function () { Modeler = window.BpmnJS; window.BpmnJS = keep; ok(Modeler); };
+    sc.onerror = function () { fail(new Error('bpmn-js modeler did not load (offline?)')); };
+    document.head.appendChild(sc);
+  });
+}
+function openEditor(d) {
+  var st = bpmn[d.code], f = d.files[st && st.file >= 0 ? st.file : 0]; if (!f) return;
+  var box = document.createElement('div'); box.className = 'editor';
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Edit process diagram');
+  box.innerHTML = '<div class="toolbar"><b>Edit: ' + esc(f.name) + '</b>' +
+    '<button class="btn" data-ed="save">Download .bpmn</button><button class="btn" data-ed="close">Close</button>' +
+    '<span class="hint">Save the file over <code>' + esc(f.rel) + '</code>, then run <code>ctx.py build</code> and <code>ctx.py check</code> (TP ids on message flows between systems, SR ids on tasks).</span></div><div class="cv"></div>';
+  document.body.appendChild(box);
+  var cv = box.querySelector('.cv'), modeler = null;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ed === 'close') { if (modeler) modeler.destroy(); box.remove(); }
+    if (b.dataset.ed === 'save' && modeler) modeler.saveXML({ format: true }).then(function (r) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([r.xml], { type: 'application/xml' }));
+      a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  });
+  loadModeler().then(function (M) {
+    modeler = new M({ container: cv });
+    return modeler.importXML(f.xml).then(function () { modeler.get('canvas').zoom('fit-viewport', 'auto'); });
+  }).catch(function (err) { cv.innerHTML = '<pre style="padding:16px;color:#b4232a">' + esc(err.message) + '</pre>'; });
+}
+
+// ------------------------------------------------------------------ clicks
+document.addEventListener('change', function (e) {
+  var c = e.target; if (!c || !c.matches || !c.matches('input[data-colsw]')) return;
+  var lab = c.closest('label'), host = lab.parentNode.classList.contains('tbar') ? lab.parentNode : lab, tw = host.nextElementSibling; if (tw) tw.classList.toggle('all', c.checked);
+});
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t || !t.closest) return;
+  var a;
+  if ((a = t.closest('.subtabs button[data-sub]'))) return activateSub(a.closest('.tabbed'), a.dataset.sub);
+  if ((a = t.closest('[data-srall]'))) { a.closest('.subpane').querySelectorAll('details.srd').forEach(function (x) { x.open = a.dataset.srall === 'open'; }); return; }
+  if ((a = t.closest('[data-toc]'))) { var hx = document.getElementById(a.dataset.toc); if (hx) hx.scrollIntoView({ block: 'start' }); return; }
+  if ((a = t.closest('[data-nav]'))) { e.preventDefault(); return go(a.dataset.nav, ''); }
+  if ((a = t.closest('[data-table-open]'))) { e.preventDefault(); return showTable(a.dataset.tableOpen); }
+  if ((a = t.closest('g[data-table]'))) return showTable(a.getAttribute('data-table'));
+  if ((a = t.closest('[data-flow]'))) {   // a row of the Flows table opens that flow in Process
+    e.preventDefault();
+    var fd = a.dataset.domain || cur.dom, fid = a.dataset.flow;
+    return go(fd, 'process', function () { jumpFlow(DOM[fd], fid); });
+  }
+  if ((a = t.closest('[data-erd]'))) { e.preventDefault(); var ec = a.dataset.erd; return go('ERD', 'erd', function () { erdFocus(ec); }); }
+  if ((a = t.closest('[data-wf]'))) { e.preventDefault(); var ws = a.dataset.wf; return go('WF', 'wf', function () { wfShow(ws); }); }
+  if ((a = t.closest('[data-param]'))) { e.preventDefault(); return showParam(a.dataset.param); }
+  if ((a = t.closest('[data-err]'))) { e.preventDefault(); return showErr(a.dataset.err); }
+  if ((a = t.closest('[data-ovct]'))) { e.preventDefault(); e.stopPropagation(); return showCT(a.dataset.ovct); }
+  if ((a = t.closest('tr[data-ctfield]'))) {
+    var on = !a.classList.contains('on'), f = a.dataset.ctfield;
+    a.parentNode.querySelectorAll('tr.on').forEach(function (r) { r.classList.remove('on'); });
+    if (on) a.classList.add('on');
+    pbody.querySelectorAll('.ctcard').forEach(function (cd) { cd.classList.toggle('dim', on && (cd.dataset.fields || '').split('|').indexOf(f) < 0); });
+    return;
+  }
+  if ((a = t.closest('[data-show-el]'))) { e.preventDefault(); return showInProcess(a.dataset.domain || cur.dom, a.dataset.showEl); }
+  if ((a = t.closest('[data-show-arrow]'))) { e.preventDefault(); return showInSequence(a.dataset.domain || cur.dom, a.dataset.showArrow, a.dataset.step); }
+  if ((a = t.closest('[data-goto-tab]'))) {
+    e.preventDefault();
+    var target = a.dataset.target, sub = a.dataset.sub, gd = a.dataset.domain;
+    return go(gd, a.dataset.gotoTab, function () {
+      if (sub) { var sv = views[gd + ':' + cur.tab]; if (sv) activateSub(sv.querySelector('.tabbed'), sub); }
+      var x = target && document.getElementById(target); if (x) reveal(x);
+    });
+  }
+  if ((a = t.closest('a.ref'))) {
+    e.preventDefault();
+    if (a.dataset.tab) return go(cur.dom, a.dataset.tab);
+    if (a.dataset.goto) { var g = a.dataset.goto; if (g === 'L0') return go('L0', 'overview'); if (DOM[g]) { go(g, 'overview'); if (a.dataset.ref) openRef(a.dataset.ref, g); } return; }
+    if (a.dataset.anchor) { var x = document.getElementById(a.dataset.anchor); if (x) x.scrollIntoView(); return; }
+    return openRef(a.dataset.ref, a.dataset.domain || cur.dom);
+  }
+  if ((a = t.closest('g.arrow[data-tp]'))) { var v = a.closest('.view'); v.querySelectorAll('g.arrow.hl').forEach(function (g) { g.classList.remove('hl'); }); a.classList.add('hl');
+    return showCall(cur.dom, a.closest('.seqbox').dataset.seq, +a.dataset.call);
+  }
+  if ((a = t.closest('[data-goto-seq]'))) { var to = a.dataset.gotoSeq.split('#'); return showSequence(to[0], to[1]); }
+  if ((a = t.closest('g[data-tps]'))) {
+    var ids = a.dataset.tps.split(',');
+    return show('<span class="tag el">Link</span><h2>' + esc(a.dataset.a) + ' ↔ ' + esc(a.dataset.b) + '</h2>' + ids.map(function (i) { var x = tp(i); return '<div class="card">' + ref(i, domOf(i)) + ' ' + esc(x ? x.from + ' → ' + x.to + ': ' + x.message : '') + '</div>'; }).join(''), null);
+  }
+  if ((a = t.closest('[data-system]'))) return showSystem(a.dataset.system);
+  if ((a = t.closest('g[data-ref]'))) return openRef(a.dataset.ref, cur.dom);
+  if ((a = t.closest('tr[data-open]'))) return openRef(a.dataset.open, cur.dom);
+  if ((a = t.closest('tr[data-row]'))) return openRef(a.dataset.row.replace(/^⚠\s*/, ''), cur.dom);
+});
+// ------------------------------------------------------------------ search
+// Every word must be in the text, in any order, accents ignored. Results are grouped by kind, each with a count and a snippet.
+function norm(s) { return plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase(); }
+function snippet(text, toks) {
+  var p = plain(text); if (!p) return '';
+  var np = norm(p), at = -1;
+  toks.forEach(function (t) { var i = np.indexOf(t); if (i >= 0 && (at < 0 || i < at)) at = i; });
+  if (at < 0) return '<span class="muted">' + esc(p.slice(0, 110)) + (p.length > 110 ? '…' : '') + '</span>';
+  var s0 = Math.max(0, at - 36), e0 = Math.min(p.length, at + 90), piece = p.slice(s0, e0), nq = norm(piece), r = [];
+  toks.forEach(function (t) { var from = 0, i; while ((i = nq.indexOf(t, from)) >= 0) { r.push([i, i + t.length]); from = i + t.length; } });
+  r.sort(function (a, b) { return a[0] - b[0]; });
+  var h = '', pos = 0;
+  r.forEach(function (x) { if (x[0] < pos) return; h += esc(piece.slice(pos, x[0])) + '<mark>' + esc(piece.slice(x[0], x[1])) + '</mark>'; pos = x[1]; });
+  return '<span class="muted">' + (s0 > 0 ? '…' : '') + h + esc(piece.slice(pos)) + (e0 < p.length ? '…' : '') + '</span>';
+}
+var GROUPS = ['Contracts', 'Error codes', 'Rules', 'Touchpoints', 'Steps', 'Decisions and open questions', 'Tech pointers', 'Tables', 'Screens', 'Systems'];
+function search(q) {
+  var toks = norm(q).split(/\s+/).filter(Boolean), nq = toks.join(' '), items = [];
+  function add(g, main, id, title, hay, snip) {
+    var h = norm(id + ' ' + title + ' ' + hay);
+    if (!toks.every(function (t) { return h.indexOf(t) >= 0; })) return;
+    items.push({ g: g, main: main, title: title, snip: snip, rank: id && norm(id) === nq ? 0 : (norm(id + ' ' + title).indexOf(nq) >= 0 ? 1 : 2) });
+  }
+  DATA.domains.forEach(function (d) {
+    d.brs.forEach(function (b) { add('Rules', ref(b.id, d.code), b.id, b.topic, b.rule + ' ' + b.source, b.rule); });
+    d.srs.forEach(function (s) { var io = s.inputs.concat(s.outputs).join(', '); add('Rules', ref(s.id, d.code), s.id, s.name, io + ' ' + s.source, io); });
+    d.tps.forEach(function (t) {
+      var c = t.cells, body = [c['Differs from contract'], c['Fields used'], c['On failure']].join(' · ');
+      add('Touchpoints', ref(t.id, d.code), t.id, t.from + ' → ' + t.to + ': ' + t.message, body + ' ' + c.Source, body);
+    });
+    Object.keys(d.elements).forEach(function (k) {
+      var x = d.elements[k]; if (!x.name || x.kind === 'Message flow') return;
+      add('Steps', '<button class="tag step" data-show-el="' + esc(k) + '" data-domain="' + d.code + '">' + esc(d.code + ' · ' + x.name) + '</button>', '', x.name, x.doc || '', x.doc || '');
+    });
+    Object.keys(d.cards).forEach(function (k) { var c = d.cards[k]; add('Decisions and open questions', ref(k, d.code), k, d.code + ' · ' + c.title, c.html, c.html); });
+    Object.keys(d.opens).forEach(function (k) { var o = d.opens[k]; add('Decisions and open questions', ref(k, d.code), k, d.code + ' · open question', o.question + ' ' + o.where, o.question); });
+    (d.sections['Technical pointers'] || '').split(/<\/li>|<\/p>|<\/h3>|<\/tr>/).forEach(function (chunk) {
+      var t = plain(chunk); if (t.length < 4) return;
+      add('Tech pointers', '<button class="tag step" data-goto-tab="pointers" data-domain="L0" data-sub="' + d.code + '">' + esc(d.code + ' · Tech pointers') + '</button>', '', t, '', t);
+    });
+  });
+  var ET = (DATA.erd && DATA.erd.tables) || {};
+  Object.keys(ET).forEach(function (nm) {
+    var T = ET[nm], hit = T.cols.filter(function (c) { var h = norm(c.n + ' ' + c.c); return toks.some(function (t) { return h.indexOf(t) >= 0; }); }).slice(0, 3);
+    add('Tables', '<button class="tag tb" data-table-open="' + esc(nm) + '">' + esc(nm) + '</button>', nm, (T.domains || []).join(' '),
+      T.cols.map(function (c) { return c.n + ' ' + c.t + ' ' + c.c; }).join(' '), hit.map(function (c) { return c.n + ' (' + c.t + ')' + (c.c ? ' ' + c.c : ''); }).join(' · '));
+  });
+  ((DATA.wf && DATA.wf.screens) || []).forEach(function (sc) {
+    var comps = sc.rows.map(function (r) { return plain(r.cells[1]); });
+    add('Screens', '<button class="tag wf" data-wf="' + esc(sc.id) + '">' + esc(sc.id) + '</button>', sc.id, sc.name, comps.join(' '), comps.join(' · '));
+  });
+  (DATA.contracts || []).forEach(function (c) { add('Contracts', ref(c.id, 'L0'), c.id, c.name, c.operations.join(' ') + ' ' + c.provider + ' ' + c.fields.map(function (f) { return f.field; }).join(' '), c.operations.join(' · ')); });
+  var errSeen = {};
+  (DATA.errors || []).forEach(function (x) {   // one result per code, with the words of all its rows
+    if (errSeen[x.code]) return; errSeen[x.code] = 1;
+    var rs = errRows(x.code), words = rs.map(function (r) { return [r.vi, r.en, r.name, r.repo].join(' '); }).join(' ');
+    add('Error codes', errChip(x.code), x.code, x.title || x.vi || x.en, words, x.vi || x.en);
+  });
+  DATA.systems.forEach(function (s) { add('Systems', '<a class="ref" data-sys="' + esc(s.name) + '">' + esc(s.name) + '</a>', s.name, s.role, '', s.role); });
+  items.sort(function (a, b) { return a.rank - b.rank; });
+  var by = {}; items.forEach(function (it) { (by[it.g] = by[it.g] || []).push(it); });
+  var ng = Object.keys(by).length, html = '<span class="tag el static">Search</span><h2>' + esc(q) + '</h2>';
+  if (!items.length) html += '<p>Nothing found.</p><p class="muted">Every word must appear, in any order, and accents do not matter. Try fewer words, an id such as <code>TP-22</code>, or a table name.</p>';
+  else {
+    html += '<p class="muted">' + items.length + (items.length === 1 ? ' result' : ' results') + ' in ' + ng + (ng === 1 ? ' group' : ' groups') + '. The arrow keys move through them.</p>';
+    GROUPS.forEach(function (g) {
+      var arr = by[g]; if (!arr) return;
+      html += '<h3>' + esc(g) + ' <span class="cnt">' + arr.length + '</span></h3>' + arr.slice(0, 12).map(function (it) {
+        return '<div class="hit-row">' + it.main + (it.title ? ' <span class="hit-t">' + esc(it.title) + '</span>' : '') + (it.snip ? '<div class="hit-s">' + snippet(it.snip, toks) + '</div>' : '') + '</div>';
+      }).join('') + (arr.length > 12 ? '<p class="muted">' + (arr.length - 12) + ' more. Add a word to narrow the list.</p>' : '');
+    });
+  }
+  show(html, null);
+  return items.length;
+}
+function firstHit() { return pbody.querySelector('.hit-row a.ref, .hit-row button.tag'); }
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-sys]'); if (a) { e.preventDefault(); showSystem(a.dataset.sys); } });
+window.addEventListener('resize', function () {
+  Object.keys(bpmn).forEach(function (k) { if (bpmn[k].ready) fit(bpmn[k].viewer); }); if (l0v) fit(l0v);
+  var on = document.querySelector('.view.on'); if (on) { fillBottom(on); on.querySelectorAll('[data-fill]').forEach(function (fr) { if (fr.offsetParent) frameFit(fr); }); }
+});
+
+// ------------------------------------------------------------------ search box, keys, panel width
+var jump = document.getElementById('jump'), jt = null;
+jump.addEventListener('input', function () { clearTimeout(jt); var q = jump.value.trim(); if (q.length < 2) return; jt = setTimeout(function () { search(q); }, 180); });
+// Enter opens an exact id, or the one result, or moves to the first result; the arrow keys walk the results
+jump.addEventListener('keydown', function (e) {
+  var q = jump.value.trim();
+  if (e.key === 'ArrowDown') { e.preventDefault(); clearTimeout(jt); if (q.length >= 2) { search(q); var f = firstHit(); if (f) f.focus(); } return; }
+  if (e.key !== 'Enter' || !q) return;
+  clearTimeout(jt);
+  var m = DATA.ids[q]; if (m) { openRef(q, m[1]); return; }
+  if (/^(QĐ|OPEN)-\d+$/.test(q) && cur.dom !== 'L0') { openRef(q, cur.dom); return; }
+  var n = search(q), first = firstHit();
+  if (n === 1 && first) first.click(); else if (first) first.focus();
+});
+pbody.addEventListener('keydown', function (e) {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  var row = e.target.closest && e.target.closest('.hit-row'); if (!row) return;
+  var rows = Array.prototype.slice.call(pbody.querySelectorAll('.hit-row')), to = rows[rows.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1)];
+  e.preventDefault();
+  if (to) { var f = to.querySelector('a.ref, button.tag'); if (f) f.focus(); } else if (e.key === 'ArrowUp') jump.focus();
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !(t && t.closest && t.closest('input, textarea, select'))) { e.preventDefault(); jump.focus(); jump.select(); }
+  else if (e.key === 'Escape' && t === jump) { jump.value = ''; jump.blur(); }
+  else if (e.key === 'Escape' && !document.fullscreenElement && !document.querySelector('.frame.max')) closePanel();
+});
+document.addEventListener('input', function (e) {
+  var i = e.target; if (!i || !i.matches || !i.matches('.tfilter input')) return;
+  var box = i.closest('.tfilter'), host = box.parentNode.classList.contains('tbar') ? box.parentNode : box, tw = host.nextElementSibling; if (tw && tw.classList.contains('colsw')) tw = tw.nextElementSibling;
+  var toks = norm(i.value).split(/\s+/).filter(Boolean), rows = tw.querySelectorAll('tbody tr'), shown = 0;
+  rows.forEach(function (r) { var t = norm(r.textContent), ok = toks.every(function (x) { return t.indexOf(x) >= 0; }); r.classList.toggle('hidden', !ok); if (ok) shown++; });
+  box.querySelector('span').textContent = toks.length ? shown + ' of ' + rows.length : '';
+});
+document.addEventListener('keydown', function (e) {
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !e.target.closest) return;
+  var b = e.target.closest('.subtabs button'); if (!b) return;
+  var all = Array.prototype.slice.call(b.parentNode.children), to = all[all.indexOf(b) + (e.key === 'ArrowRight' ? 1 : -1)];
+  if (to) { e.preventDefault(); to.focus(); to.click(); }
+});
+(function () {
+  var g = document.getElementById('grip'), drag = null;
+  g.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, w: parseInt(getComputedStyle(mainEl).getPropertyValue('--pw'), 10) || 480 }; g.classList.add('drag'); g.setPointerCapture(e.pointerId); });
+  g.addEventListener('pointermove', function (e) { if (!drag) return; userPw = Math.max(320, Math.min(900, drag.w + drag.x - e.clientX)); mainEl.style.setProperty('--pw', userPw + 'px'); });
+  function end() { drag = null; g.classList.remove('drag'); }
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+})();
+
+// ------------------------------------------------------------------ start
+function route() {
+  var h = (location.hash || '').replace(/^#/, ''); try { h = decodeURIComponent(h); } catch (e) { /* keep */ }
+  var p = h.split('/');
+  // #ERD, #ERD/<CODE> (that domain's tables highlighted); #WF, #WF/<screen id> (#Wireframes/… too)
+  if (p[0] === 'ERD') return go('ERD', 'erd', function () { if (DATA.erd && DATA.erd.tables && DATA.erd.tables[p[1]]) showTable(p[1]); else erdFocus(p[1] || ''); });
+  if (p[0] === 'WF' || p[0] === 'Wireframes') return go('WF', 'wf', p[1] ? function () { wfShow(p[1]); } : null);
+  if (p[0] === 'PARAMS') return go('PARAMS', 'params', p[1] ? function () { showParam(p[1]); } : null);
+  // #CT/<id> opens a Contract, #CT/unknown its 'chưa rõ ai gọi' tab; #ERR, #ERR/<code> the error codes
+  if (p[0] === 'CT') return go('L0', 'tp', function () { if (/^CT-\d+$/.test(p[1] || '')) showCT(p[1]); else if (p[1]) activateSub(views['L0:tp'].querySelector('.tabbed'), p[1], true); });
+  if (p[0] === 'ERR') return go('ERR', 'err', p[1] ? function () { showErr(p.slice(1).join('/')); } : null);
+  var dom = DOM[p[0]] ? p[0] : 'L0', tab = p[1] || 'overview';
+  var extra = p.slice(2).join('/');
+  go(dom, tab, extra ? function () {
+    var t = cur.tab;   // the tab go() opened: an unknown one became the page's first tab
+    // #CODE/sequences/<sequence id> scrolls to one sequence; #CODE/sequences/<TP>[@<step>] highlights an arrow
+    if (dom === 'L0') { if (!activateSub((views['L0:' + t] || document.createElement('div')).querySelector('.tabbed'), extra, true)) openRef(extra, dom); }
+    else if (t === 'sequences') { var q = extra.split('@'); if (q[1] || /^TP-/.test(q[0])) showInSequence(dom, q[0], q[1]); else showSequence(dom, extra); }
+    else if (t === 'process') {
+      var sub = find(DOM[dom].subprocesses, 'id', extra);
+      if (sub && bpmn[dom]) loadFile(DOM[dom], sub.file, function () { var v = bpmn[dom].viewer, r = v.get('elementRegistry').get(extra + '_plane'); if (r) { v.get('canvas').setRootElement(r); fit(v); } });
+      else if (find(DOM[dom].flows, 'id', extra)) jumpFlow(DOM[dom], extra);
+      else showInProcess(dom, extra);
+    }
+    else if (activateSub((views[dom + ':' + t] || document.createElement('div')).querySelector('.tabbed'), extra, true)) { /* a sub-tab */ }
+    else openRef(extra, dom);
+  } : null);
+}
+route();
+window.addEventListener('popstate', function () { hist.quiet = true; route(); setTimeout(function () { hist.quiet = false; }, 1500); });
+document.addEventListener('pointerdown', function () { hist.quiet = false; }, true);
+})();
+</script>
+</body>
+</html>

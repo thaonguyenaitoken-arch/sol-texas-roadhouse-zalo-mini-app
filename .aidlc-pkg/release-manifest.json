@@ -1,0 +1,1168 @@
+{
+ "schema_version": 1,
+ "version": "2.3.0",
+ "upstream_repository": "Quoc-Org/aidlc",
+ "forbidden_targets": [
+  "README.md"
+ ],
+ "files": [
+  {
+   "source": "antigravity/.agents/aidlc.json",
+   "target": ".agents/aidlc.json",
+   "mode": "copy",
+   "sha256": "a46cb26b95e0862a417110ee4f140db606e2f77e5c176d1fcbc43f93fb1ab9e3"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R000-EVIDENCE-OR-ASK.md",
+   "target": ".agents/rules/AIDLC-R000-EVIDENCE-OR-ASK.md",
+   "mode": "copy",
+   "sha256": "c50f6c9ee379dd58d32ecc5db491e0d952d4c5febe2b16a1a6ab0ceb06a8971b"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R010-PROJECT-OWNERSHIP.md",
+   "target": ".agents/rules/AIDLC-R010-PROJECT-OWNERSHIP.md",
+   "mode": "copy",
+   "sha256": "a952d9f1a0d6d171b1c79554feebacb5dffcc688de4e383e15960337955a3619"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R020-PROFILE-RESOLUTION.md",
+   "target": ".agents/rules/AIDLC-R020-PROFILE-RESOLUTION.md",
+   "mode": "copy",
+   "sha256": "3fc68cfa24d214485757717c8c84aa7d126bac9c452c20d5585951fdf2ab12e6"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R030-AUTHORITY-APPROVAL.md",
+   "target": ".agents/rules/AIDLC-R030-AUTHORITY-APPROVAL.md",
+   "mode": "copy",
+   "sha256": "97a892c2c2ef5e386767dffc8b730f48a2ec87ab6a61a4ad23c5199d75313132"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R040-HUB-TOPOLOGY.md",
+   "target": ".agents/rules/AIDLC-R040-HUB-TOPOLOGY.md",
+   "mode": "copy",
+   "sha256": "abfc057b2d0d7e98d4d7c7cf2c13df1a25933cad1435d2a4075dee154e278a70"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R041-HUB-TREE.md",
+   "target": ".agents/rules/AIDLC-R041-HUB-TREE.md",
+   "mode": "copy",
+   "sha256": "ff950269903b7e6fb8366c49316ba020ed30f0517d325e7a9dc8ad7433db1f9e"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R042-DOCUMENT-CLASSES.md",
+   "target": ".agents/rules/AIDLC-R042-DOCUMENT-CLASSES.md",
+   "mode": "copy",
+   "sha256": "9f38cf5fdc7daba4063c020d1b9bc73f55254119d33dffa3c1d4af368eefa08a"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R050-CLAIMS-LEASES.md",
+   "target": ".agents/rules/AIDLC-R050-CLAIMS-LEASES.md",
+   "mode": "copy",
+   "sha256": "a6a0ff334be26ebbeedf85513a8054555369c08ab0227b5021720624f8f0d6d4"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R051-DECISION-PASS.md",
+   "target": ".agents/rules/AIDLC-R051-DECISION-PASS.md",
+   "mode": "copy",
+   "sha256": "11e1bc767722c4e29b7bcc76df3dcb88373d321821fea99268145c54d2bb7979"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R060-GIT-COORDINATION.md",
+   "target": ".agents/rules/AIDLC-R060-GIT-COORDINATION.md",
+   "mode": "copy",
+   "sha256": "b8b4afb1f693f804aaffdad5990e6434e4d61129c254f5fe77cc3176a3f9ed97"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R070-WORKFLOW-ROUTING.md",
+   "target": ".agents/rules/AIDLC-R070-WORKFLOW-ROUTING.md",
+   "mode": "copy",
+   "sha256": "ffaaf60488c4893103a77db66c220dffc3bbc37624e28ef64caccff5b53aeed9"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R080-QUALITY-EVIDENCE.md",
+   "target": ".agents/rules/AIDLC-R080-QUALITY-EVIDENCE.md",
+   "mode": "copy",
+   "sha256": "001fcaf2b4080b3538b99c3d0ca27b509320eea7effdb2a8154c11d72ce8ba00"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R090-MIGRATION.md",
+   "target": ".agents/rules/AIDLC-R090-MIGRATION.md",
+   "mode": "copy",
+   "sha256": "e6db074697c47aa1d94d3a6941ac44f6e0d394ac5a5c2f273e79dbf948e18254"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R100-BOOTSTRAP.md",
+   "target": ".agents/rules/AIDLC-R100-BOOTSTRAP.md",
+   "mode": "copy",
+   "sha256": "35a5e0b518cd3bb6b0d938f60b1490e9fbd7a8af70b4ce55685670c62aada49d"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R110-CONFORMANCE.md",
+   "target": ".agents/rules/AIDLC-R110-CONFORMANCE.md",
+   "mode": "copy",
+   "sha256": "146ec271d54cafedec2c5060569c19f1a0f0722370679a6e81769e7a94ef9418"
+  },
+  {
+   "source": "antigravity/.agents/rules/AIDLC-R120-RELEASE.md",
+   "target": ".agents/rules/AIDLC-R120-RELEASE.md",
+   "mode": "copy",
+   "sha256": "0822f66b9a68fec562431ee2c5fdf29eb9a411ab7db0d0e2b31567a600891c75"
+  },
+  {
+   "source": "antigravity/.agents/rules/aidlc.md",
+   "target": ".agents/rules/aidlc.md",
+   "mode": "copy",
+   "sha256": "80fdf2efb5d2357b97d3ad5e85379a09aab3f6c1df8587d77bb3d0a456187129"
+  },
+  {
+   "source": "antigravity/.agents/skills.json",
+   "target": ".agents/skills.json",
+   "mode": "copy",
+   "sha256": "01cc3365398e95cea46b35f6dd4bd1026d59b4e363d921346bcbd9d0b6ab1ac6"
+  },
+  {
+   "source": "antigravity/manifest.json",
+   "target": ".aidlc-pkg/adapters/antigravity/manifest.json",
+   "mode": "copy",
+   "sha256": "bf0bf7fcf8e12873a683b0ad6e966526441a2680ba4db109c526e20d805940f7"
+  },
+  {
+   "source": "claude-code/.claude/aidlc.json",
+   "target": ".claude/aidlc.json",
+   "mode": "copy",
+   "sha256": "b0360c7c00fa696fd954f7be2cd0afc407ebb1867e1d5666e800d7fa06337e02"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/kernel.md",
+   "target": ".claude/rules/aidlc/kernel.md",
+   "mode": "copy",
+   "sha256": "dc34b4b6787ec51b16a0252de3a896574b49fb8049d3f2c808400799ca4fadb6"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R000-EVIDENCE-OR-ASK.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R000-EVIDENCE-OR-ASK.md",
+   "mode": "copy",
+   "sha256": "de0fb6753ad30fabe795d51de528f85958f0718b66cd5fa909336c67868071c1"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R010-PROJECT-OWNERSHIP.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R010-PROJECT-OWNERSHIP.md",
+   "mode": "copy",
+   "sha256": "c01fa24a204a6b41372ce67d0881f9694666bab8cc5e5f1dd27df8d3ed4450d0"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R020-PROFILE-RESOLUTION.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R020-PROFILE-RESOLUTION.md",
+   "mode": "copy",
+   "sha256": "040c1d78c95499fcae9bc1b541600b551fef3314882a57a8e70f5f1300d71b71"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R030-AUTHORITY-APPROVAL.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R030-AUTHORITY-APPROVAL.md",
+   "mode": "copy",
+   "sha256": "029d694e4c4e1e527708e390805fd4a9a0bbbcd91ed82c1c9db6f9398a156acc"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R040-HUB-TOPOLOGY.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R040-HUB-TOPOLOGY.md",
+   "mode": "copy",
+   "sha256": "d6f5821d98a766e0a3dc487fad528166825311cec12ef1f81a5f0b965dc5f3db"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R041-HUB-TREE.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R041-HUB-TREE.md",
+   "mode": "copy",
+   "sha256": "5210a50186b9349d6e9cece7d073082cf906febc4e45a20470f0cdb71ee88a0f"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R042-DOCUMENT-CLASSES.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R042-DOCUMENT-CLASSES.md",
+   "mode": "copy",
+   "sha256": "c0d6b8981c0008b30f20added1dda3d98422aa2d4ec625d30b868fd16c87b5e3"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R050-CLAIMS-LEASES.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R050-CLAIMS-LEASES.md",
+   "mode": "copy",
+   "sha256": "7f23fc31d0fe3a0452a1d93974d7e75ae2dc3b463efc3272276099f1ec939be3"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R051-DECISION-PASS.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R051-DECISION-PASS.md",
+   "mode": "copy",
+   "sha256": "98226c5c13429fc37fa69463fb49ba2721f01cb32fbcfce00385b4417d6e0f31"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R060-GIT-COORDINATION.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R060-GIT-COORDINATION.md",
+   "mode": "copy",
+   "sha256": "f262ba759ae73c69f3cd13609e0cfc75769bc274417f17573f93887e21004c22"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R070-WORKFLOW-ROUTING.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R070-WORKFLOW-ROUTING.md",
+   "mode": "copy",
+   "sha256": "ba0fd88eae3b5abf4a47514559b802d7adb7a02f9c32a9c337f5011e3a335c0d"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R080-QUALITY-EVIDENCE.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R080-QUALITY-EVIDENCE.md",
+   "mode": "copy",
+   "sha256": "5e23528eb72b06ce73ea6622fcec49ea30a94aa88166a40281078e907cf38600"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R090-MIGRATION.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R090-MIGRATION.md",
+   "mode": "copy",
+   "sha256": "f6df3764b44a83bd23d7db3e8293a2b117dd0a350a58827f683846627887aab4"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R100-BOOTSTRAP.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R100-BOOTSTRAP.md",
+   "mode": "copy",
+   "sha256": "cc130cdc327fe282729575c404bbda1c23b003b238bb57da9c79a0d86737d615"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R110-CONFORMANCE.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R110-CONFORMANCE.md",
+   "mode": "copy",
+   "sha256": "ec9a3f5cbbd0ec7140b318858041596cda8ee04eb73578f86f2d0031e17f2b53"
+  },
+  {
+   "source": "claude-code/.claude/rules/aidlc/rules/AIDLC-R120-RELEASE.md",
+   "target": ".claude/rules/aidlc/rules/AIDLC-R120-RELEASE.md",
+   "mode": "copy",
+   "sha256": "5675626f83cacd11926cc79005db28d2221fa7330d8d1e8d33884fc524b96a51"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-bootstrap/SKILL.md",
+   "target": ".claude/skills/aidlc-bootstrap/SKILL.md",
+   "mode": "copy",
+   "sha256": "550d78d84c463c261eb074d14e9a26d908a4e4a7fe9ee5befd84462b07ad792f"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-bug/SKILL.md",
+   "target": ".claude/skills/aidlc-bug/SKILL.md",
+   "mode": "copy",
+   "sha256": "defb2f9221a02c9231520c32fc7beab119e42aaa745fe5c436499be21d25ea05"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-check/SKILL.md",
+   "target": ".claude/skills/aidlc-check/SKILL.md",
+   "mode": "copy",
+   "sha256": "7fd3ead69a80e698b9df8cc40224ceb43fe33793803c1682be0a9661e21aff5b"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/SKILL.md",
+   "target": ".claude/skills/aidlc-context/SKILL.md",
+   "mode": "copy",
+   "sha256": "136d1d4a7eda8280a843e318fefb3da7e7f1c405d48fc9ded01b0d5ac5ae840a"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/assets/view.html",
+   "target": ".claude/skills/aidlc-context/assets/view.html",
+   "mode": "copy",
+   "sha256": "29ad8b95cfb15a2cfd08b2f2a9d84ce629c78ef3d25d65fcff93d839dbde9719"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/bpmn.md",
+   "target": ".claude/skills/aidlc-context/references/bpmn.md",
+   "mode": "copy",
+   "sha256": "b4d283830e63882def936c11d6056701f33dc66396f329000d08db20f4121a0d"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/checks.md",
+   "target": ".claude/skills/aidlc-context/references/checks.md",
+   "mode": "copy",
+   "sha256": "1d104677cbc1ff6b0926e6c75a337c7bc6d605d469bc3b1c4a30cc76e07accfc"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/hub-inputs.md",
+   "target": ".claude/skills/aidlc-context/references/hub-inputs.md",
+   "mode": "copy",
+   "sha256": "db096f5c884aa240db66cdfed82246d737558374a5d92d9ba0e4cab137efe546"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/older-stores.md",
+   "target": ".claude/skills/aidlc-context/references/older-stores.md",
+   "mode": "copy",
+   "sha256": "6ea60fb8927ad99d2926dea1a443072febdb8d3b1512a5d396ea324b90c7aa75"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/output-contract.md",
+   "target": ".claude/skills/aidlc-context/references/output-contract.md",
+   "mode": "copy",
+   "sha256": "6110d9fd5d467fb7e1323cd2376efbd901509c7a73cc3365de8de1572cbb27e7"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/rules.md",
+   "target": ".claude/skills/aidlc-context/references/rules.md",
+   "mode": "copy",
+   "sha256": "ae156185dc38dd984eeacc246827284f8846660e848caa0859ead615c18ac72a"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/touchpoints-and-diagrams.md",
+   "target": ".claude/skills/aidlc-context/references/touchpoints-and-diagrams.md",
+   "mode": "copy",
+   "sha256": "c8d5c2266a7ba1d4dac1d8c2545e274865b0544fd62cb9add88fe88ab3874621"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/references/update-and-verify.md",
+   "target": ".claude/skills/aidlc-context/references/update-and-verify.md",
+   "mode": "copy",
+   "sha256": "b7a556a68a912e8e03549833993b64dcb219ad34a28fa58c055e6627c1724eba"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/bpmnlayout.py",
+   "target": ".claude/skills/aidlc-context/scripts/bpmnlayout.py",
+   "mode": "copy",
+   "sha256": "2ee94a0d05ea9836d115d738f9f6e44e4e4522dfeca5026f8f9c205277d0f489"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/bpmnlib.py",
+   "target": ".claude/skills/aidlc-context/scripts/bpmnlib.py",
+   "mode": "copy",
+   "sha256": "cdc400a2ea4f538688f290b0fb1d9d12dd481aff2f4381047a383bc48f822543"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/checks.py",
+   "target": ".claude/skills/aidlc-context/scripts/checks.py",
+   "mode": "copy",
+   "sha256": "83517352aa4178b4ab483e286c157de99e181bb0f9ec93002a774cba1f068847"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/contracts.py",
+   "target": ".claude/skills/aidlc-context/scripts/contracts.py",
+   "mode": "copy",
+   "sha256": "e02f839b828e93a3ac19df5b3a56a4553b594707ef9b7f6c27a8d2e2231a95e2"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/ctx.py",
+   "target": ".claude/skills/aidlc-context/scripts/ctx.py",
+   "mode": "copy",
+   "sha256": "91c77527bebf1c15bc6f3b29825c9798eae5526c2dac94d7dc76aa2be5002cc6"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/dmnlib.py",
+   "target": ".claude/skills/aidlc-context/scripts/dmnlib.py",
+   "mode": "copy",
+   "sha256": "a49069ffd1ca6d9c220f1846aaed7ebbe3457a82e329298eef4a6c12cea5e61b"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/extract.py",
+   "target": ".claude/skills/aidlc-context/scripts/extract.py",
+   "mode": "copy",
+   "sha256": "976ba352d52de20bd4c2a82195524258143682f20742c75504d30fd504ef2e48"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/flowcalls.py",
+   "target": ".claude/skills/aidlc-context/scripts/flowcalls.py",
+   "mode": "copy",
+   "sha256": "063997cf42b166c5acbd88c60103d7cfb3935d3112d9c84b12a1b256b020249d"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/mdhtml.py",
+   "target": ".claude/skills/aidlc-context/scripts/mdhtml.py",
+   "mode": "copy",
+   "sha256": "be860dbc41dbc0b4afc1bc669aa59c6ffec991bc8793a5c60a016940cfc249b9"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/prodcfg.py",
+   "target": ".claude/skills/aidlc-context/scripts/prodcfg.py",
+   "mode": "copy",
+   "sha256": "5640952a4a888c51aa235b07099b657af5800b348bb967c22f8971de0c7822b7"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/repos.py",
+   "target": ".claude/skills/aidlc-context/scripts/repos.py",
+   "mode": "copy",
+   "sha256": "afa9bd93ff94952c02b50693b52b582292276b9537e18203fa3725b9c8ca1de2"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/sensitive.py",
+   "target": ".claude/skills/aidlc-context/scripts/sensitive.py",
+   "mode": "copy",
+   "sha256": "7ff6344db9f9c4907781296b13c90f3616aa3c4afb5de0d35bb50320419f8cc4"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/store.py",
+   "target": ".claude/skills/aidlc-context/scripts/store.py",
+   "mode": "copy",
+   "sha256": "962057f588de1630d4086ba482efaa6f2aaf757b25835c0eac0e0b1b12ffca4a"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/svglib.py",
+   "target": ".claude/skills/aidlc-context/scripts/svglib.py",
+   "mode": "copy",
+   "sha256": "ef267902e10fb3d6da0ee28fec74adb51ccac18851f595cecedbdd5418f32a73"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-context/scripts/views.py",
+   "target": ".claude/skills/aidlc-context/scripts/views.py",
+   "mode": "copy",
+   "sha256": "2856721bfb9b780d45ce841d0b929192e9741cd4425a576ad01bb1bf7869c7a4"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-cr/SKILL.md",
+   "target": ".claude/skills/aidlc-cr/SKILL.md",
+   "mode": "copy",
+   "sha256": "3c531cb067e4102889d3dadf4a143b03fdc51f63142be306ba594697d1677765"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-doctor/SKILL.md",
+   "target": ".claude/skills/aidlc-doctor/SKILL.md",
+   "mode": "copy",
+   "sha256": "d9d0f362541a143c7306ba03a5fdea0d4d73919bcd0e80bc00f678256f58ec63"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-feedback/SKILL.md",
+   "target": ".claude/skills/aidlc-feedback/SKILL.md",
+   "mode": "copy",
+   "sha256": "6ad1f14c6d2f5890a8af6edfb5f3554a5b24fbf7005ef5afbe6d4ba6a96e9532"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/SKILL.md",
+   "target": ".claude/skills/aidlc-next/SKILL.md",
+   "mode": "copy",
+   "sha256": "49d81258e1fe793b3ce679c75a3f1bfe28003e2c7cf478eeb4ba8739366c18ba"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/after-decision.md",
+   "target": ".claude/skills/aidlc-next/references/after-decision.md",
+   "mode": "copy",
+   "sha256": "71614752d8569edee8881d7250f82e0eb3cb137c677e54f2404adfd7a5735db6"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/agree-and-review.md",
+   "target": ".claude/skills/aidlc-next/references/agree-and-review.md",
+   "mode": "copy",
+   "sha256": "2fb3caeb8b6c5869d75a905b82bad522fce92d0eaa7b67232a94a5c8fc50b9d7"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/bpmn-rules.md",
+   "target": ".claude/skills/aidlc-next/references/bpmn-rules.md",
+   "mode": "copy",
+   "sha256": "8bcc9fc0db728d3a05f3db1f8a971cee367b120db0b849c7e236fafe0cca55c8"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/bug.md",
+   "target": ".claude/skills/aidlc-next/references/bug.md",
+   "mode": "copy",
+   "sha256": "bfc2844003b987ad79ff37d8c999fb6348b271c958777f4a10f4141aaa33175a"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/change-log.md",
+   "target": ".claude/skills/aidlc-next/references/change-log.md",
+   "mode": "copy",
+   "sha256": "ab5562b9b6f5768bff1a12a5be890f8830283def19c2d69d567c8c12f6b00210"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/cost.md",
+   "target": ".claude/skills/aidlc-next/references/cost.md",
+   "mode": "copy",
+   "sha256": "d4b2f211a95260681389ae1eead2479a7a0f738b4e944a14880ef9128489446e"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/design-system.md",
+   "target": ".claude/skills/aidlc-next/references/design-system.md",
+   "mode": "copy",
+   "sha256": "f604528cb18bcdb9af8dbd1fd19debbbadcdddf6144764263996dcfaed7b2db8"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/gates.md",
+   "target": ".claude/skills/aidlc-next/references/gates.md",
+   "mode": "copy",
+   "sha256": "46d022e32b32da78f6cc4d0c25b01cecf23940af84c03c68729e0bc74bb5c9fa"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/metric-specs.md",
+   "target": ".claude/skills/aidlc-next/references/metric-specs.md",
+   "mode": "copy",
+   "sha256": "083471e763fdd1f4cab38407ebeb91f8eb855e27384ab7b35b8a1226236c7e7d"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/process.md",
+   "target": ".claude/skills/aidlc-next/references/process.md",
+   "mode": "copy",
+   "sha256": "c5155c95f10b23cab6cb4acccf49ed4721c9a2b5683af3da9a6bbdbfded2482b"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/proposals.md",
+   "target": ".claude/skills/aidlc-next/references/proposals.md",
+   "mode": "copy",
+   "sha256": "82231dfc96d1ea919452391dd2116485810778c1b0adffd8be6d765273b28737"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/release.md",
+   "target": ".claude/skills/aidlc-next/references/release.md",
+   "mode": "copy",
+   "sha256": "21eb7ece5839710256cdbaf32f579b7def16eb328c58c09e05a61c1390faa3dd"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/requirements.md",
+   "target": ".claude/skills/aidlc-next/references/requirements.md",
+   "mode": "copy",
+   "sha256": "6edddb74c024b2433b681e41afd0dc32c301006991b0e16c93f15c8bcb9a4d87"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/store.md",
+   "target": ".claude/skills/aidlc-next/references/store.md",
+   "mode": "copy",
+   "sha256": "f638ee32df7c576ed45ab059900033ec9300cae68c3f280ffb188f918f7fd386"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/test-cases.md",
+   "target": ".claude/skills/aidlc-next/references/test-cases.md",
+   "mode": "copy",
+   "sha256": "682ce92fd98db793dd761cd4b3b4f59a4c29d93aa32853ebdeab24cbb818d8c1"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/references/writing-artifacts.md",
+   "target": ".claude/skills/aidlc-next/references/writing-artifacts.md",
+   "mode": "copy",
+   "sha256": "9aa394a21fd6235dd5777653b12b34606d9d4429fc9fd931b206e16ccc282a34"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/scripts/bpmn.py",
+   "target": ".claude/skills/aidlc-next/scripts/bpmn.py",
+   "mode": "copy",
+   "sha256": "4ef246513de8098bb7832047e5ac52791efd64643169f1a2b706d9f0b40d157c"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/scripts/bpmnlayout.py",
+   "target": ".claude/skills/aidlc-next/scripts/bpmnlayout.py",
+   "mode": "copy",
+   "sha256": "15e07cb12d5dfb13c8692bb4914475c6fc308bcdbca12f7491e51852ba76cb14"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/scripts/bpmnlib.py",
+   "target": ".claude/skills/aidlc-next/scripts/bpmnlib.py",
+   "mode": "copy",
+   "sha256": "8eefe25a851ac1285a1a6d6189361c381858556a2d1f62faa121a120b26e73b0"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/scripts/flows.py",
+   "target": ".claude/skills/aidlc-next/scripts/flows.py",
+   "mode": "copy",
+   "sha256": "9909a4029236d866b22873b8fe62a475b95682105f364e808322e02a5c0496c9"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-next/scripts/storeinfo.py",
+   "target": ".claude/skills/aidlc-next/scripts/storeinfo.py",
+   "mode": "copy",
+   "sha256": "7b75195a4d3aa82a8dc10938b025bcf2ad0dd1bbb4bd42dc044da9f673b98048"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-onboarding/SKILL.md",
+   "target": ".claude/skills/aidlc-onboarding/SKILL.md",
+   "mode": "copy",
+   "sha256": "29e2e5bb23c019b5e62ae371641303a501b6576d2fb4366b8b18ae91d01ae54f"
+  },
+  {
+   "source": "claude-code/.claude/skills/aidlc-status/SKILL.md",
+   "target": ".claude/skills/aidlc-status/SKILL.md",
+   "mode": "copy",
+   "sha256": "6d259692faa6a81a2aaccf2284419826e8586706e38c1fa55f90ebc10936aebf"
+  },
+  {
+   "source": "claude-code/CLAUDE.md",
+   "target": "CLAUDE.md",
+   "mode": "managed-block",
+   "sha256": "5831f0577e571553d9231679f6bb63ac24abc382b05af146310bf2667e8940ab"
+  },
+  {
+   "source": "claude-code/manifest.json",
+   "target": ".aidlc-pkg/adapters/claude-code/manifest.json",
+   "mode": "copy",
+   "sha256": "3c67aed4e9075b4da9ca9c34cd087303f96552591e716471bc84f0b19991a311"
+  },
+  {
+   "source": "core/bootstrap/bootstrap.md",
+   "target": ".aidlc-pkg/core/bootstrap/bootstrap.md",
+   "mode": "copy",
+   "sha256": "3bf58d8e1f8aeaf4d40b6c4ae15688985a3d17eafeb01da2554bce08ab88ce56"
+  },
+  {
+   "source": "core/guide/project-handbook.md",
+   "target": ".aidlc-pkg/core/guide/project-handbook.md",
+   "mode": "copy",
+   "sha256": "5f594d0af1478b7486abdcae0adc9407785df6ef5953b819f45ba6d105005fa9"
+  },
+  {
+   "source": "core/guide/status-by-role.md",
+   "target": ".aidlc-pkg/core/guide/status-by-role.md",
+   "mode": "copy",
+   "sha256": "1b1a2c6e7008db2a9757e8373695d7403867cb1247198a24911e7127e8c92a6c"
+  },
+  {
+   "source": "core/guide/writing-style.md",
+   "target": ".aidlc-pkg/core/guide/writing-style.md",
+   "mode": "copy",
+   "sha256": "611909ca5817c701f4bad7b64e12d245d558e7041f1d17d1a527fa39403b555d"
+  },
+  {
+   "source": "core/kernel.md",
+   "target": ".aidlc-pkg/core/kernel.md",
+   "mode": "copy",
+   "sha256": "cedab7f1f0abc48e70e7c7a115adf61ec9b12a9f6de79c5e9fc95ec94306b196"
+  },
+  {
+   "source": "core/reference/README.md",
+   "target": ".aidlc-pkg/core/reference/README.md",
+   "mode": "copy",
+   "sha256": "7555bebbbff89278dd838ea91e2941bf6f362d2dc05d1cc6b133c386364f04ca"
+  },
+  {
+   "source": "core/reference/hub/design/data-model.md",
+   "target": ".aidlc-pkg/core/reference/hub/design/data-model.md",
+   "mode": "copy",
+   "sha256": "6ef8b0ac2509c0bab1bd8f62c6a11d92af369134894d19b2e19e09a549abfc68"
+  },
+  {
+   "source": "core/reference/hub/requirements/business-rules.md",
+   "target": ".aidlc-pkg/core/reference/hub/requirements/business-rules.md",
+   "mode": "copy",
+   "sha256": "8bd2a79ea8dc73ec9406e72fef65318e2744e24f554a2f13fc5331fe428b5087"
+  },
+  {
+   "source": "core/reference/hub/requirements/items/REQ-04.md",
+   "target": ".aidlc-pkg/core/reference/hub/requirements/items/REQ-04.md",
+   "mode": "copy",
+   "sha256": "c45c2675644c9a4c1f4b41020e23e8b1916d2d8552c9d21752ec0a769e66d36e"
+  },
+  {
+   "source": "core/registry/artifacts.json",
+   "target": ".aidlc-pkg/core/registry/artifacts.json",
+   "mode": "copy",
+   "sha256": "5a0e1d25d9e48eaeaae0fee4890a9e42fa7f01f581d03d0863026b619adde8e5"
+  },
+  {
+   "source": "core/registry/intents.json",
+   "target": ".aidlc-pkg/core/registry/intents.json",
+   "mode": "copy",
+   "sha256": "e912dd4eba783ff915e4d369617c548106914ebf02381ff13c7d000f383f1a14"
+  },
+  {
+   "source": "core/registry/rules.json",
+   "target": ".aidlc-pkg/core/registry/rules.json",
+   "mode": "copy",
+   "sha256": "961f68b0c54ae9072c74bbd306994b06b7584a3dc75592917a65b391eae4576b"
+  },
+  {
+   "source": "core/spec/AI-DLC-spec.md",
+   "target": ".aidlc-pkg/core/spec/AI-DLC-spec.md",
+   "mode": "copy",
+   "sha256": "7fe5b7e00b53b6883d6e50a3cc4bee286a56b33adf06e1976c3e44d7d79ab846"
+  },
+  {
+   "source": "core/templates/00-governance/activation-policy.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/activation-policy.md",
+   "mode": "copy",
+   "sha256": "a043850f2e1a28aaf8c7fa72b8f6374537cdcd6d7da509b6bfa3af267c0a89b4"
+  },
+  {
+   "source": "core/templates/00-governance/change-log.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/change-log.md",
+   "mode": "copy",
+   "sha256": "6fe060de074805634add252d98897f4771a859ea78176a19e47410a294ba810d"
+  },
+  {
+   "source": "core/templates/00-governance/components.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/components.md",
+   "mode": "copy",
+   "sha256": "f59303690663ccc6d18ad8c5156e884c76ac401c1083f414392fc89b41218369"
+  },
+  {
+   "source": "core/templates/00-governance/hub-readme.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/hub-readme.md",
+   "mode": "copy",
+   "sha256": "91ab99ab5a6ce20d18ffcd4b5b8de8650df4a54e2b3659d09929974885280729"
+  },
+  {
+   "source": "core/templates/00-governance/knowledge-source-readme.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/knowledge-source-readme.md",
+   "mode": "copy",
+   "sha256": "590dfc0208a520306d50cf0cbb1e941a926c360aa2df9268faf27544784c47b9"
+  },
+  {
+   "source": "core/templates/00-governance/link.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/link.md",
+   "mode": "copy",
+   "sha256": "b71df7f6c8ab683cea74c345c62fc21139dd12719f5b317496bd4b7d2f98b0b0"
+  },
+  {
+   "source": "core/templates/00-governance/open-items.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/open-items.md",
+   "mode": "copy",
+   "sha256": "03f45c21d55012316b637fbeb5f80e86d98480fb5e302d5dc641b0fc0c07ab8f"
+  },
+  {
+   "source": "core/templates/00-governance/policy-evaluation.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/policy-evaluation.md",
+   "mode": "copy",
+   "sha256": "adc663b7f0a42b105d0f255903243b490d1e271f710fb41c113afb4af3ae4d4a"
+  },
+  {
+   "source": "core/templates/00-governance/project.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/project.md",
+   "mode": "copy",
+   "sha256": "831094c3419993ee91cf4192dacdb1421cca93bb7d19d64659ba7b8fcc1d8298"
+  },
+  {
+   "source": "core/templates/00-governance/quality-policy.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/quality-policy.md",
+   "mode": "copy",
+   "sha256": "3304a99062a064dd123a156e932f7197569c82be4ac89dc54ec4bd48d12db48b"
+  },
+  {
+   "source": "core/templates/00-governance/registry.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/registry.md",
+   "mode": "copy",
+   "sha256": "a8c5f8c7390e421c1f60d3bf0ec67cbf772e6bde4e9499adfdbd3f21752af0d4"
+  },
+  {
+   "source": "core/templates/00-governance/team.md",
+   "target": ".aidlc-pkg/core/templates/00-governance/team.md",
+   "mode": "copy",
+   "sha256": "5819e6773e4440c2929a8005c677e29533daac6c6a3ca58b7dd66c4899f987b4"
+  },
+  {
+   "source": "core/templates/01-audit-records/activation-event.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/activation-event.md",
+   "mode": "copy",
+   "sha256": "977744aadb8d122118c31dd39af4ccf9c42f9e65dabd04d857931175d6c359dc"
+  },
+  {
+   "source": "core/templates/01-audit-records/approval.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/approval.md",
+   "mode": "copy",
+   "sha256": "cb265a3281cb08b902a1790da15ce4b1d061a40c9f7f1cfdba8d6d800feaacc2"
+  },
+  {
+   "source": "core/templates/01-audit-records/artifact-claim.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/artifact-claim.md",
+   "mode": "copy",
+   "sha256": "ae160583b5a94f20b4924cc12781a64b4df0888fd7264adf6b68d79971844683"
+  },
+  {
+   "source": "core/templates/01-audit-records/exception-waiver.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/exception-waiver.md",
+   "mode": "copy",
+   "sha256": "314043edd87686eb3bf88ce3828fa1c33d97b0be4cef49187b22ad7dd46b3056"
+  },
+  {
+   "source": "core/templates/01-audit-records/external-deployment-ref.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/external-deployment-ref.md",
+   "mode": "copy",
+   "sha256": "1856c24a9768c6046a62127dd9f09733aaffd3755a481123cf25297d18bbf5bc"
+  },
+  {
+   "source": "core/templates/01-audit-records/generic-event.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/generic-event.md",
+   "mode": "copy",
+   "sha256": "c1754a2da0ed1dbdc1badfd8edb3eb4c08e53f789ebda1d2036eaea5537f5bea"
+  },
+  {
+   "source": "core/templates/01-audit-records/impact.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/impact.md",
+   "mode": "copy",
+   "sha256": "68e24feef6e6ddd5a11228a641bc5959acc2fc254255b24f81feca90846bebc0"
+  },
+  {
+   "source": "core/templates/01-audit-records/interaction.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/interaction.md",
+   "mode": "copy",
+   "sha256": "53da32e81a0d09aa4be745fb70b9b3e34ebaf141551f40eba6387d54e9d28953"
+  },
+  {
+   "source": "core/templates/01-audit-records/painpoint.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/painpoint.md",
+   "mode": "copy",
+   "sha256": "f379bd8ffe39e2a9c2788b129dab9731f21f99a698d2141990f5257eadfa29e0"
+  },
+  {
+   "source": "core/templates/01-audit-records/revocation-supersede.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/revocation-supersede.md",
+   "mode": "copy",
+   "sha256": "87c60b69bd5f0fd37c612e08e96cc7ec3aa47435bd8b0746bf1a5c2667e8e60a"
+  },
+  {
+   "source": "core/templates/01-audit-records/stage-cost.md",
+   "target": ".aidlc-pkg/core/templates/01-audit-records/stage-cost.md",
+   "mode": "copy",
+   "sha256": "abae333df13c7a483fb08b4274cbde49369dc97320fe4901e1779d321efb8b9e"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/business-rules.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/business-rules.md",
+   "mode": "copy",
+   "sha256": "34bb60962ff0d5fb6bcebb1d82a31eeaed4805e3270f8440d286dc2d76b51381"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/delivery-plan.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/delivery-plan.md",
+   "mode": "copy",
+   "sha256": "5b2d1dee8b40cf3f95fbb478cb538ff0eecf0768da5f5f2ad9477d9462cb6c17"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/discovery-item.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/discovery-item.md",
+   "mode": "copy",
+   "sha256": "ac966f22e25c41f137655cb1091c750565266ddf2dd8b35c53afd432e36543c6"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/elicitation-plan.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/elicitation-plan.md",
+   "mode": "copy",
+   "sha256": "f883203cb3acda6c701ae0891a151522ae14fcb3eae6fa985cb5d77eb14167dd"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/elicitation-verification.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/elicitation-verification.md",
+   "mode": "copy",
+   "sha256": "eb18a14fba4166b523c0472195ba84d02bf57ef973b5a1a67c942e15a60dc715"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/epic.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/epic.md",
+   "mode": "copy",
+   "sha256": "f7855827401c46bad3a9881affefc3a2a10e7bcd3d94eeac67be605863b13b84"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/glossary.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/glossary.md",
+   "mode": "copy",
+   "sha256": "89e628422308a7ab36d636408f20fcc525a078729f5b76fbec29ef4b85470635"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/knowledge-sources.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/knowledge-sources.md",
+   "mode": "copy",
+   "sha256": "47530d749d0652869364b1e87ded0b5d172bbd51f3b929cbc2bd26d2ae5ca219"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/metric-spec.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/metric-spec.md",
+   "mode": "copy",
+   "sha256": "75af2b6e3d9bb4344410b292df3e3ae321f40f777d0722f275a594113764dd44"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/prd.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/prd.md",
+   "mode": "copy",
+   "sha256": "f0c597ba07c835f05fc949932d5752666cb404f34caebff31f689d423bde5953"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/process-index.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/process-index.md",
+   "mode": "copy",
+   "sha256": "81dd029a9b4b2603e8aa15608570a87318db0b9c0ee5cc53d73d36921ffc4a56"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/project-charter.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/project-charter.md",
+   "mode": "copy",
+   "sha256": "bd775a8e97d0bf06813a618e7d77f4d9fbaacca4ab7ad8e619586651b219508a"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/requirement-brief.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/requirement-brief.md",
+   "mode": "copy",
+   "sha256": "dce9b0ab86f1eabfe3db00a1e5dfa5701eef41088388c3aa2068038942e025c2"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/requirements.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/requirements.md",
+   "mode": "copy",
+   "sha256": "d4542c8bafa6afe1b04c05693a1b4b7feaa7edd7e9dedbd1fcf74699c5bb877a"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/story-map.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/story-map.md",
+   "mode": "copy",
+   "sha256": "87c4537a7406c4179b5e37ecc202b0389a722d9dc34ba48af4c753257eaff085"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/system-rules.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/system-rules.md",
+   "mode": "copy",
+   "sha256": "3c34b0bab4c2c5c9d298de8e128e2e23c8849e10dd8b2905812e6bd267ff2bc1"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/technical-environment.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/technical-environment.md",
+   "mode": "copy",
+   "sha256": "cb737174a584a487e43dfd5f0445090583ed033afeaa1b7ea87ece692778b8ad"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/use-case.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/use-case.md",
+   "mode": "copy",
+   "sha256": "828e85460d3318e7af72b336bb2788c1084a254b1884e150452f5622f6ad385f"
+  },
+  {
+   "source": "core/templates/02-discovery-requirements/user-story.md",
+   "target": ".aidlc-pkg/core/templates/02-discovery-requirements/user-story.md",
+   "mode": "copy",
+   "sha256": "541f0b316f185d55adc7f04afccf1033434956a5043ae4a336fee1c2365a47db"
+  },
+  {
+   "source": "core/templates/04-design/adr.md",
+   "target": ".aidlc-pkg/core/templates/04-design/adr.md",
+   "mode": "copy",
+   "sha256": "149ca6dd375b8f19999ac9b8c21f1055b8c05feb4b4a4ad942d40168b54785a7"
+  },
+  {
+   "source": "core/templates/04-design/application-design.md",
+   "target": ".aidlc-pkg/core/templates/04-design/application-design.md",
+   "mode": "copy",
+   "sha256": "2c02b6937c9d04f8399801b1a03c866f3ce76b4deb6849e67d9b5c13c6a7c3f3"
+  },
+  {
+   "source": "core/templates/04-design/architecture-assurance-trigger.md",
+   "target": ".aidlc-pkg/core/templates/04-design/architecture-assurance-trigger.md",
+   "mode": "copy",
+   "sha256": "67dd48b1698c71d5db4ac315afc0cf242001916c3bb8521b430c853e9920bf41"
+  },
+  {
+   "source": "core/templates/04-design/architecture-assurance.md",
+   "target": ".aidlc-pkg/core/templates/04-design/architecture-assurance.md",
+   "mode": "copy",
+   "sha256": "4bb93dd848da6be6e3abd56ff7671c3e00b8e8187426868f1aa183c1d62298ab"
+  },
+  {
+   "source": "core/templates/04-design/component-design.md",
+   "target": ".aidlc-pkg/core/templates/04-design/component-design.md",
+   "mode": "copy",
+   "sha256": "bcef8cdac0177e41e38e592c28b6fe7e3a07639eb7d2ab1fed81b9666d9085b1"
+  },
+  {
+   "source": "core/templates/04-design/conceptual-design.md",
+   "target": ".aidlc-pkg/core/templates/04-design/conceptual-design.md",
+   "mode": "copy",
+   "sha256": "95271cddd2da3cb27ef90cde802119a45ae5f929e2abd38c9b481afe566bc3f9"
+  },
+  {
+   "source": "core/templates/04-design/contracts/contract.md",
+   "target": ".aidlc-pkg/core/templates/04-design/contracts/contract.md",
+   "mode": "copy",
+   "sha256": "d8fb655661cc57ca5073940512f6ec9d59b766239d50b8ea4c284478b91a2c3d"
+  },
+  {
+   "source": "core/templates/04-design/data-model.md",
+   "target": ".aidlc-pkg/core/templates/04-design/data-model.md",
+   "mode": "copy",
+   "sha256": "fd2593272b79e4e21d4a2ebc25e4f3ed3a9c925e8eac5a243fbee11f90c4f321"
+  },
+  {
+   "source": "core/templates/04-design/design-tokens.md",
+   "target": ".aidlc-pkg/core/templates/04-design/design-tokens.md",
+   "mode": "copy",
+   "sha256": "4a8f71ad1a1e778daf77bd018b2db2f13ffd96582f250a3f084aa203fc0b1b53"
+  },
+  {
+   "source": "core/templates/04-design/infrastructure-design.md",
+   "target": ".aidlc-pkg/core/templates/04-design/infrastructure-design.md",
+   "mode": "copy",
+   "sha256": "51ed4c134980a2640d7359a8c20af3beb184e7ea7eb74378e088d7867780a220"
+  },
+  {
+   "source": "core/templates/04-design/nfr.md",
+   "target": ".aidlc-pkg/core/templates/04-design/nfr.md",
+   "mode": "copy",
+   "sha256": "70e7c49010689a1b2c7d13811b2c104ee3b6b30b3c290dcdd19fb23ebd485041"
+  },
+  {
+   "source": "core/templates/04-design/security-resilience.md",
+   "target": ".aidlc-pkg/core/templates/04-design/security-resilience.md",
+   "mode": "copy",
+   "sha256": "cdcc5ee554d3f36f458da54c91767520406aa8652d0a62cdc8e434be486442bc"
+  },
+  {
+   "source": "core/templates/04-design/uiux-spec.md",
+   "target": ".aidlc-pkg/core/templates/04-design/uiux-spec.md",
+   "mode": "copy",
+   "sha256": "517ad46eb0e2d75917a11dfc410050093dbf07d61d2787d9f586983ad88209fc"
+  },
+  {
+   "source": "core/templates/05-work-item/bug.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/bug.md",
+   "mode": "copy",
+   "sha256": "89555cb26fbcf92789d1323b31b29067f4355a39adba867cc0e6c714790c3dd3"
+  },
+  {
+   "source": "core/templates/05-work-item/code.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/code.md",
+   "mode": "copy",
+   "sha256": "2b5a5deac2eb2208eb644ad8fecf1d23fd23e75e9e9c62ea4cfaa5eebf0d614b"
+  },
+  {
+   "source": "core/templates/05-work-item/context.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/context.md",
+   "mode": "copy",
+   "sha256": "49378573c3ab25242548a755f6a7782daccdc643fcb818e1966e19ed7a6a9e64"
+  },
+  {
+   "source": "core/templates/05-work-item/design.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/design.md",
+   "mode": "copy",
+   "sha256": "14b64a32c700960a2f77191dc2729aadb4c4f4cbbb5c301c6224d394eb91bb7a"
+  },
+  {
+   "source": "core/templates/05-work-item/dossier-index.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/dossier-index.md",
+   "mode": "copy",
+   "sha256": "9f471c9f295a425ada32ec43ca805209107376e1dbc141b6bc7060b683767b67"
+  },
+  {
+   "source": "core/templates/05-work-item/forward-port.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/forward-port.md",
+   "mode": "copy",
+   "sha256": "ed91bcc769cbe7d938583a7236ca8534d055ba59c47bcd340c52121fee2087a9"
+  },
+  {
+   "source": "core/templates/05-work-item/reassignment-plan.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/reassignment-plan.md",
+   "mode": "copy",
+   "sha256": "01993dbe1244fe660663f41c54b84e794eeac024ab7a4584898d79dc09b3582d"
+  },
+  {
+   "source": "core/templates/05-work-item/test-case.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/test-case.md",
+   "mode": "copy",
+   "sha256": "5c25452f02e0e9fd1d7af696eb8282614eec9d2bfe2c8bced97317fc01124876"
+  },
+  {
+   "source": "core/templates/05-work-item/verification.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/verification.md",
+   "mode": "copy",
+   "sha256": "cc4acd706367870f697a6538f9205c414eb8e5cf88212b1dacd386f7069d265a"
+  },
+  {
+   "source": "core/templates/05-work-item/work-log.md",
+   "target": ".aidlc-pkg/core/templates/05-work-item/work-log.md",
+   "mode": "copy",
+   "sha256": "4f81cd8bd88f4f74e5d19bc66d8317c949828cd4bd00e874c3317c0ebcd5c355"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/archive-plan.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/archive-plan.md",
+   "mode": "copy",
+   "sha256": "90b3a51c87b42db677e45d3c9c823add813e8f499042973845f3aa39d83780ee"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/cutover.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/cutover.md",
+   "mode": "copy",
+   "sha256": "b53b888010af849e0f50d894c7f8f75540a37d812c1b0a55035e2c90b4460a3f"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/data-migration-runbook.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/data-migration-runbook.md",
+   "mode": "copy",
+   "sha256": "6c608896a91e0bc8b7caa83cbc3ff3ed9d790dc533452c979a3b816394380fb7"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/data-migration.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/data-migration.md",
+   "mode": "copy",
+   "sha256": "73ed2dd21826137843e8f6148193dadc1258ee57a9f07471d6917838dfa44e00"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/refresh-plan.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/refresh-plan.md",
+   "mode": "copy",
+   "sha256": "17bb07191b4bd5bba1c80d7b81de157ab82c9a62808ff502878cc3b524f60aaf"
+  },
+  {
+   "source": "core/templates/06-coordination-migration/rollback-plan.md",
+   "target": ".aidlc-pkg/core/templates/06-coordination-migration/rollback-plan.md",
+   "mode": "copy",
+   "sha256": "b7480b89fd73274314f689ab6fcf89b04bcc18663aeaf08d90dca74723876fab"
+  },
+  {
+   "source": "core/templates/07-baseline-uat/mainstream.md",
+   "target": ".aidlc-pkg/core/templates/07-baseline-uat/mainstream.md",
+   "mode": "copy",
+   "sha256": "064dff7cac9bcb1eab40377e4dee8380bf6074537f5f9b711e7c946fb7a902bd"
+  },
+  {
+   "source": "core/templates/07-baseline-uat/release-notes.md",
+   "target": ".aidlc-pkg/core/templates/07-baseline-uat/release-notes.md",
+   "mode": "copy",
+   "sha256": "e0401afe96a9c1d521e69b7fcd87c1750f8f015b26d009e601184fb4d6a34d0f"
+  },
+  {
+   "source": "core/templates/07-baseline-uat/uat-report.md",
+   "target": ".aidlc-pkg/core/templates/07-baseline-uat/uat-report.md",
+   "mode": "copy",
+   "sha256": "ffca258d882b8de17aebe5b9636ba28ee99b62cbb709b7366327de74941ecf32"
+  },
+  {
+   "source": "core/templates/08-publish-handoff/operations-runbook.md",
+   "target": ".aidlc-pkg/core/templates/08-publish-handoff/operations-runbook.md",
+   "mode": "copy",
+   "sha256": "7469fe022a5f463623339168aa5dd07a804b5b0c88be793071dd2f3d5170854e"
+  },
+  {
+   "source": "core/templates/08-publish-handoff/postmortem.md",
+   "target": ".aidlc-pkg/core/templates/08-publish-handoff/postmortem.md",
+   "mode": "copy",
+   "sha256": "6171e0903ae45f830b6f02092bd961966bcc5e51b8fe78d94622bd5cc72feb6d"
+  },
+  {
+   "source": "core/templates/09-derived/artifact-index.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/artifact-index.md",
+   "mode": "copy",
+   "sha256": "bbd166da5761c132ea07025c9b8f81bd7224d388c37bf14efa80fcd6e5b4d014"
+  },
+  {
+   "source": "core/templates/09-derived/cost-summary.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/cost-summary.md",
+   "mode": "copy",
+   "sha256": "bff13607e38db766d26b6c50f8d8778a5ac4db6b6019917e2c4a4b71607b7f97"
+  },
+  {
+   "source": "core/templates/09-derived/decision-log.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/decision-log.md",
+   "mode": "copy",
+   "sha256": "116abdb67f369b59316b90c5731556719b535c4a638e18c4012ddc4d42e3e79a"
+  },
+  {
+   "source": "core/templates/09-derived/member-usage.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/member-usage.md",
+   "mode": "copy",
+   "sha256": "23340744814709d9a2097fedcbf6d2498a53fa8ad03a518185f524998af8d736"
+  },
+  {
+   "source": "core/templates/09-derived/state.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/state.md",
+   "mode": "copy",
+   "sha256": "2f996191f7a8b42877dae2d28921e8f29dcc5af24688f4421377e07951b4242f"
+  },
+  {
+   "source": "core/templates/09-derived/traceability.md",
+   "target": ".aidlc-pkg/core/templates/09-derived/traceability.md",
+   "mode": "copy",
+   "sha256": "3d5f37ba45de39a987d158020ae0e89f919c03970c9b6e60b7e8fb11cf926a34"
+  },
+  {
+   "source": "core/templates/_meta/COVERAGE.md",
+   "target": ".aidlc-pkg/core/templates/_meta/COVERAGE.md",
+   "mode": "copy",
+   "sha256": "fc985ab45fe7cb038ec30d8cb2244b9fe5b6ba4085161d2b6ef0d7deb05026ad"
+  },
+  {
+   "source": "core/templates/_meta/README.md",
+   "target": ".aidlc-pkg/core/templates/_meta/README.md",
+   "mode": "copy",
+   "sha256": "7dcb9162a37e5bef29c576ae43c18b57fce7279e62bc0bb7190c888b06e09f07"
+  },
+  {
+   "source": "core/templates/_meta/_conventions.md",
+   "target": ".aidlc-pkg/core/templates/_meta/_conventions.md",
+   "mode": "copy",
+   "sha256": "d6a8139d6da6abed0fe2e959e7334869b77a9d6bb44b2df83939eb1076cd251d"
+  }
+ ]
+}

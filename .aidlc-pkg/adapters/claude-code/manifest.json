@@ -1,0 +1,127 @@
+{
+ "adapter_id": "claude-code",
+ "intent_mappings": [
+  {
+   "id": "AIDLC-I001-ONBOARD",
+   "skill": ".claude/skills/aidlc-onboarding/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I002-STATUS",
+   "skill": ".claude/skills/aidlc-status/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I003-NEXT",
+   "skill": ".claude/skills/aidlc-next/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I004-CHECK",
+   "skill": ".claude/skills/aidlc-check/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I005-INSTALL",
+   "skill": ".claude/skills/aidlc-bootstrap/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I006-UPGRADE",
+   "skill": ".claude/skills/aidlc-bootstrap/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I007-REPAIR",
+   "skill": ".claude/skills/aidlc-bootstrap/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I009-ROLLBACK",
+   "skill": ".claude/skills/aidlc-bootstrap/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I010-DOCTOR",
+   "skill": ".claude/skills/aidlc-doctor/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I011-CHANGE",
+   "skill": ".claude/skills/aidlc-cr/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I012-BUG",
+   "skill": ".claude/skills/aidlc-bug/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I014-CONTEXT",
+   "skill": ".claude/skills/aidlc-context/SKILL.md"
+  },
+  {
+   "id": "AIDLC-I015-FEEDBACK",
+   "skill": ".claude/skills/aidlc-feedback/SKILL.md"
+  }
+ ],
+ "kernel": ".claude/rules/aidlc/kernel.md",
+ "managed_block_target": "CLAUDE.md",
+ "rule_mappings": [
+  {
+   "id": "AIDLC-R000-EVIDENCE-OR-ASK",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R000-EVIDENCE-OR-ASK.md"
+  },
+  {
+   "id": "AIDLC-R010-PROJECT-OWNERSHIP",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R010-PROJECT-OWNERSHIP.md"
+  },
+  {
+   "id": "AIDLC-R020-PROFILE-RESOLUTION",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R020-PROFILE-RESOLUTION.md"
+  },
+  {
+   "id": "AIDLC-R030-AUTHORITY-APPROVAL",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R030-AUTHORITY-APPROVAL.md"
+  },
+  {
+   "id": "AIDLC-R040-HUB-TOPOLOGY",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R040-HUB-TOPOLOGY.md"
+  },
+  {
+   "id": "AIDLC-R041-HUB-TREE",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R041-HUB-TREE.md"
+  },
+  {
+   "id": "AIDLC-R042-DOCUMENT-CLASSES",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R042-DOCUMENT-CLASSES.md"
+  },
+  {
+   "id": "AIDLC-R050-CLAIMS-LEASES",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R050-CLAIMS-LEASES.md"
+  },
+  {
+   "id": "AIDLC-R051-DECISION-PASS",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R051-DECISION-PASS.md"
+  },
+  {
+   "id": "AIDLC-R060-GIT-COORDINATION",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R060-GIT-COORDINATION.md"
+  },
+  {
+   "id": "AIDLC-R070-WORKFLOW-ROUTING",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R070-WORKFLOW-ROUTING.md"
+  },
+  {
+   "id": "AIDLC-R080-QUALITY-EVIDENCE",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R080-QUALITY-EVIDENCE.md"
+  },
+  {
+   "id": "AIDLC-R090-MIGRATION",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R090-MIGRATION.md"
+  },
+  {
+   "id": "AIDLC-R100-BOOTSTRAP",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R100-BOOTSTRAP.md"
+  },
+  {
+   "id": "AIDLC-R110-CONFORMANCE",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R110-CONFORMANCE.md"
+  },
+  {
+   "id": "AIDLC-R120-RELEASE",
+   "projection": ".claude/rules/aidlc/rules/AIDLC-R120-RELEASE.md"
+  }
+ ],
+ "schema_version": 1,
+ "upstream_repository": "Quoc-Org/aidlc"
+}
