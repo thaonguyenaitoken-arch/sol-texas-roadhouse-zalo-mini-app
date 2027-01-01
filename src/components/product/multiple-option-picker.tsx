@@ -9,9 +9,17 @@ export const MultipleOptionPicker: FC<{
 	value: string[];
 	onChange: (value: string[]) => void;
 }> = ({ product, variant, value, onChange }) => {
+	const maxSelections = variant.key === "sides" ? 2 : Infinity;
 	return (
 		<Box my={8} className="space-y-2">
-			<Text.Title size="small">{variant.label}</Text.Title>
+			<Box flex justifyContent="space-between" alignItems="center">
+				<Text.Title size="small">{variant.label}</Text.Title>
+				{maxSelections === 2 && (
+					<Text size="xxSmall" className="text-gray">
+						Chọn tối đa 2 món ({value.length}/2)
+					</Text>
+				)}
+			</Box>
 			<Checkbox.Group
 				className="flex flex-col space-y-2"
 				name={variant.key}
@@ -30,7 +38,11 @@ export const MultipleOptionPicker: FC<{
 				value={value}
 				defaultValue={value}
 				onChange={(selectedOptions: string[]) => {
-					onChange(selectedOptions);
+					if (selectedOptions.length <= maxSelections) {
+						onChange(selectedOptions);
+					} else {
+						onChange(selectedOptions.slice(selectedOptions.length - maxSelections));
+					}
 				}}
 			/>
 		</Box>

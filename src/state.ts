@@ -350,10 +350,10 @@ export const locationState = selector<{ latitude: string; longitude: string } | 
 					"Chi tiết tham khảo: ",
 					"https://mini.zalo.me/blog/thong-bao-thay-doi-luong-truy-xuat-thong-tin-nguoi-dung-tren-zalo-mini-app"
 				);
-				console.warn("Giả lập vị trí mặc định: VNG Campus");
+				console.warn("Giả lập vị trí mặc định: Landmark 81 (Texas Roadhouse B1-39)");
 				return {
-					latitude: "10.7287",
-					longitude: "106.7317"
+					latitude: "10.795047",
+					longitude: "106.721978"
 				};
 			}
 		}
@@ -370,13 +370,8 @@ export const phoneState = selector<string | boolean>({
 			if (number) {
 				return number;
 			}
-			console.warn("Sử dụng token này để truy xuất số điện thoại của người dùng", token);
-			console.warn(
-				"Chi tiết tham khảo: ",
-				"https://mini.zalo.me/blog/thong-bao-thay-doi-luong-truy-xuat-thong-tin-nguoi-dung-tren-zalo-mini-app"
-			);
-			console.warn("Giả lập số điện thoại mặc định: 0337076898");
-			return "0337076898";
+			console.warn("Sử dụng token này để truy xuất số điện thoại của người dùng qua backend (OI-0003)", token);
+			return false;
 		}
 		return false;
 	}

@@ -6,12 +6,12 @@ import { getPaymentMethodInitiate } from "redux/payment-method/Actions";
 import { Box, Radio, Text } from "zmp-ui";
 
 export const Transfer = () => {
-	const [selectedOption, setSelectedOption] = useState<number | undefined>(undefined);
+	const [selectedOption, setSelectedOption] = useState<string | undefined>("cash");
 	const dispatch = useDispatch();
 
 	const { paymentMethod, isLoading } = usePaymentMethod();
 
-	const handleRadioChange = (selectedValue: number) => {
+	const handleRadioChange = (selectedValue: string) => {
 		setSelectedOption(selectedValue);
 	};
 
@@ -32,7 +32,7 @@ export const Transfer = () => {
 								<Box key={index} className="space-y-2">
 									<Box className="flex flex-row items-center justify-between">
 										<Box key={index} className="flex flex-row items-center space-x-2">
-											<img src={item.fields.image} className="w-8 h-8 p-1" alt="zalo_pay" />
+											<img src={item.fields.image} className="w-8 h-8 p-1 rounded" alt="payment" />
 											<Text>{item.fields.title}</Text>
 										</Box>
 										<Radio
@@ -44,12 +44,14 @@ export const Transfer = () => {
 										/>
 									</Box>
 
-									{selectedOption === 2 && index === 1 && (
-										<Box className="space-y-5">
-											<Text className="text-xs">Số tài khoản: 1234567891011121314</Text>
-											<Text className="text-xs">Tên tài khoản: Demo mini App</Text>
-											<Text className="text-xs">Nội dung: Số điện thoại của bạn</Text>
-											<Text className="text-xs">Ngân hàng: ABCXYZ</Text>
+									{selectedOption === "zalopay" && item.fields.value === "zalopay" && (
+										<Box className="p-3 rounded-lg bg-white space-y-1">
+											<Text className="text-xs font-medium">
+												ZaloPay / Chuyển khoản QR — Texas Roadhouse Landmark 81
+											</Text>
+											<Text className="text-xs text-gray">
+												Thanh toán trực tuyến sẽ kích hoạt sau khi cấu hình backend ký MAC (`OI-0003`) & Zalo Mini App ID (`OI-0004`). Vui lòng chọn thanh toán tại nhà hàng khi thử nghiệm.
+											</Text>
 										</Box>
 									)}
 									<Box className="flex-1 min-w-0 relative">

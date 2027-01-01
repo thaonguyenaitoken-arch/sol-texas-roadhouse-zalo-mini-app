@@ -41,7 +41,7 @@ const CategoryProducts: FC<{ categoryId: string }> = ({ categoryId }: { category
 		return product.fields.category_id.includes(categoryId);
 	});
 
-	if (!filteredProducts) {
+	if (filteredProducts.length === 0) {
 		return (
 			<Box className="flex-1 bg-background p-4 flex justify-center items-center">
 				<Text size="xSmall" className="text-gray">

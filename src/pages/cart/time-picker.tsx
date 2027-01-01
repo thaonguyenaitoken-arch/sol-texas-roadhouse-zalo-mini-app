@@ -31,14 +31,14 @@ export const TimePicker: FC = () => {
 			time.setHours(now.getHours());
 			time.setMinutes(minutes);
 		} else {
-			// Starting time is 7:00
-			time.setHours(7);
+			// Starting time is 10:00 (Texas Roadhouse Landmark 81 opening hour)
+			time.setHours(10);
 			time.setMinutes(0);
 		}
 		time.setSeconds(0);
 		time.setMilliseconds(0);
 		const endTime = new Date();
-		endTime.setHours(24);
+		endTime.setHours(22);
 		endTime.setMinutes(0);
 		endTime.setSeconds(0);
 		endTime.setMilliseconds(0);
