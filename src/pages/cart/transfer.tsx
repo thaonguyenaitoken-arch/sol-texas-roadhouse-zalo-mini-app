@@ -42,6 +42,7 @@ export const Transfer = () => {
 											size="medium"
 											value={item.fields.value}
 											checked={selectedOption === item.fields.value}
+											disabled={item.fields.value !== "cash"}
 											onChange={() => handleRadioChange(item.fields.value)}
 										/>
 									</Box>
@@ -52,7 +53,7 @@ export const Transfer = () => {
 												ZaloPay / Chuyển khoản QR — Texas Roadhouse Landmark 81
 											</Text>
 											<Text className="text-xs text-gray">
-												Thanh toán trực tuyến sẽ kích hoạt sau khi cấu hình backend ký MAC (`OI-0003`) & Zalo Mini App ID (`OI-0004`). Vui lòng chọn thanh toán tại nhà hàng khi thử nghiệm.
+												Thanh toán trực tuyến chưa mở. Vui lòng thanh toán tại nhà hàng.
 											</Text>
 										</Box>
 									)}

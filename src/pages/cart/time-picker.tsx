@@ -1,99 +1,90 @@
-import React, { FC, useMemo, useState } from "react";
-import { useRecoilState } from "recoil";
+import React, { FC, useEffect, useMemo, useState } from "react";
+import { useSetRecoilState } from "recoil";
 import { selectedDeliveryTimeState } from "state";
 import { displayDate, displayHalfAnHourTimeRange } from "utils/date";
 import { matchStatusBarColor } from "utils/device";
 import { Picker } from "zmp-ui";
 
+const DAY_COUNT = 5;
+const SLOT_MINUTES = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const startOfDay = (value: number | Date) => new Date(value).setHours(0, 0, 0, 0);
+
+const atMinutes = (day: number, minutes: number) => {
+	const d = new Date(day);
+	d.setHours(0, minutes, 0, 0);
+	return d;
+};
+
+/** Các khung giờ còn đặt được trong ngày, tính bằng phút từ 0h để giá trị không đổi khi khách đổi ngày. */
+const getSlots = (day: number) => {
+	const time = new Date(day);
+	time.setHours(10);
+	const endTime = new Date(day);
+	endTime.setHours(22);
+	const now = Date.now();
+	const slots: number[] = [];
+	// Khung cuối bắt đầu trước giờ đóng cửa
+	while (time < endTime) {
+		if (+time >= now) slots.push(time.getHours() * 60 + time.getMinutes());
+		time.setMinutes(time.getMinutes() + SLOT_MINUTES);
+	}
+	return slots;
+};
+
 export const TimePicker: FC = () => {
-	const [date, setDate] = useState(+new Date());
-	const [time, setTime] = useRecoilState(selectedDeliveryTimeState);
-
-	const availableDates = useMemo(() => {
-		const days: Date[] = [];
-		const today = new Date();
-		for (let i = 0; i < 5; i++) {
-			const nextDay = new Date(today);
-			nextDay.setDate(today.getDate() + i);
-			days.push(nextDay);
-		}
-		return days;
+	const setDeliveryTime = useSetRecoilState(selectedDeliveryTimeState);
+	const days = useMemo(() => {
+		const today = startOfDay(new Date());
+		const first = getSlots(today).length ? today : startOfDay(today + 1.5 * DAY_MS);
+		return Array.from({ length: DAY_COUNT }, (_, i) => startOfDay(new Date(first).setDate(new Date(first).getDate() + i)));
 	}, []);
+	const [day, setDay] = useState(days[0]);
+	const [minutes, setMinutes] = useState(() => getSlots(days[0])[0]);
 
-	const availableTimes = useMemo(() => {
-		const times: Date[] = [];
-		const now = new Date();
-		// eslint-disable-next-line @typescript-eslint/no-shadow
-		const time = new Date();
-		if (now.getDate() === new Date(date).getDate()) {
-			// Starting time is the current time rounded up to the nearest 30 minutes
-			const minutes = Math.ceil(now.getMinutes() / 30) * 30;
-			time.setHours(now.getHours());
-			time.setMinutes(minutes);
-		} else {
-			// Starting time is 10:00 (Texas Roadhouse Landmark 81 opening hour)
-			time.setHours(10);
-			time.setMinutes(0);
-		}
-		time.setSeconds(0);
-		time.setMilliseconds(0);
-		const endTime = new Date();
-		endTime.setHours(22);
-		endTime.setMinutes(0);
-		endTime.setSeconds(0);
-		endTime.setMilliseconds(0);
-		while (time <= endTime) {
-			times.push(new Date(time));
-			time.setMinutes(time.getMinutes() + 30);
-		}
-		return times;
-	}, [date]);
+	const slots = useMemo(() => getSlots(day), [day]);
+	const selected = slots.includes(minutes) ? minutes : slots[0];
+
+	useEffect(() => {
+		setDeliveryTime(+atMinutes(day, selected));
+	}, [day, selected]);
+
+	const data = useMemo(
+		() => [
+			{
+				name: "time",
+				options: slots.map((m) => ({ displayName: displayHalfAnHourTimeRange(atMinutes(day, m)), value: m }))
+			},
+			{
+				name: "date",
+				options: days.map((d) => ({ displayName: displayDate(new Date(d), true), value: d }))
+			}
+		],
+		[slots, days, day]
+	);
 
 	return (
 		<Picker
 			mask
 			maskClosable
-			onVisibilityChange={(visbile) => matchStatusBarColor(visbile)}
+			onVisibilityChange={(visible) => matchStatusBarColor(visible)}
 			inputClass="border-none bg-transparent text-sm text-primary font-medium text-md m-0 p-0 h-auto"
-			placeholder="Chọn thời gian nhận hàng"
-			title="Thời gian nhận hàng"
-			value={{
-				date,
-				time: availableTimes.find((t) => +t === time) ? time : +availableTimes[0]
-			}}
-			// eslint-disable-next-line @typescript-eslint/no-shadow
+			placeholder="Chọn giờ đến"
+			title="Giờ đến nhà hàng"
+			value={{ time: selected, date: day }}
 			formatPickedValueDisplay={({ date, time }) =>
 				date && time
-					? `${displayHalfAnHourTimeRange(new Date(time.value))}, ${displayDate(new Date(date.value))}`
+					? `${displayHalfAnHourTimeRange(atMinutes(Number(date.value), Number(time.value)))}, ${displayDate(
+							new Date(Number(date.value))
+						)}`
 					: "Chọn thời gian"
 			}
-			// eslint-disable-next-line @typescript-eslint/no-shadow
 			onChange={({ date, time }) => {
-				if (date) {
-					setDate(+date.value);
-				}
-				if (time) {
-					setTime(+time.value);
-				}
+				if (date) setDay(Number(date.value));
+				if (time) setMinutes(Number(time.value));
 			}}
-			data={[
-				{
-					// eslint-disable-next-line @typescript-eslint/no-shadow
-					options: availableTimes.map((time) => ({
-						displayName: displayHalfAnHourTimeRange(time),
-						value: +time
-					})),
-					name: "time"
-				},
-				{
-					// eslint-disable-next-line @typescript-eslint/no-shadow
-					options: availableDates.map((date) => ({
-						displayName: displayDate(date, true),
-						value: +date
-					})),
-					name: "date"
-				}
-			]}
+			data={data}
 		/>
 	);
 };

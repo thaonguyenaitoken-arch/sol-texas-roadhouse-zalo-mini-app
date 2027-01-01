@@ -6,7 +6,7 @@ import { useRecoilState } from "recoil";
 import { orderNoteState } from "state";
 import { Box, Icon, Text } from "zmp-ui";
 
-import { PersonPicker, RequestPersonPickerPhone } from "./person-picker";
+import { ContactForm } from "./contact-form";
 import { StorePicker } from "./store-picker";
 import { TimePicker } from "./time-picker";
 
@@ -14,7 +14,7 @@ export const Delivery: FC = () => {
 	const [note, setNote] = useRecoilState(orderNoteState);
 	return (
 		<Box className="space-y-3 px-4">
-			<Text.Header>Hình thức nhận hàng</Text.Header>
+			<Text.Header>Thông tin đặt bàn</Text.Header>
 			<ListRenderer
 				items={[
 					{
@@ -32,7 +32,7 @@ export const Delivery: FC = () => {
 								<Box className="flex-1 space-y-[2px]">
 									<TimePicker />
 									<Text size="xSmall" className="text-gray">
-										Thời gian nhận hàng
+										Giờ đến nhà hàng
 									</Text>
 								</Box>
 								<Icon icon="zi-chevron-right" />
@@ -42,9 +42,7 @@ export const Delivery: FC = () => {
 					{
 						left: <Icon icon="zi-user" className="my-auto" />,
 						right: (
-							<Suspense fallback={<RequestPersonPickerPhone />}>
-								<PersonPicker />
-							</Suspense>
+							<ContactForm />
 						)
 					},
 					{
@@ -52,7 +50,7 @@ export const Delivery: FC = () => {
 						right: (
 							<Box flex>
 								<ElasticTextarea
-									placeholder="Ghi chú (số khách, ghế trẻ em, yêu cầu đặc biệt)..."
+									placeholder="Ghi chú (ghế trẻ em, dị ứng, yêu cầu đặc biệt)..."
 									className="border-none px-0 w-full focus:outline-none"
 									maxRows={4}
 									value={note}

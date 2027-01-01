@@ -284,7 +284,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Phần thăn nội mềm nhất của Texas Roadhouse, ít mỡ, tan trong miệng. Kèm 2 món ăn kèm tự chọn.",
+				"[Giá tham khảo] Phần thăn nội mềm nhất của Texas Roadhouse, ít mỡ, tan trong miệng. Kèm 2 món ăn kèm tự chọn.",
 			variants: STEAK_VARIANTS
 		}
 	},
@@ -292,8 +292,8 @@ export const SEED_PRODUCTS: ProductItems[] = [
 		id: "prd_porterhouse",
 		fields: {
 			code: 104,
-			name: "Porterhouse T-Bone* (23oz)",
-			price: 1190000,
+			name: "Porterhouse 23oz (650g)",
+			price: 1955000,
 			sold: 112,
 			image: ribeyeCowboyImg,
 			category_id: ["cat_steak"],
@@ -304,7 +304,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Hai phần cắt trứ danh — Filet & Strip — trong một tảng steak Texas-sized 23oz khổng lồ. Kèm 2 món ăn kèm.",
+				"Hai phần cắt trứ danh — Filet & Strip — trong một tảng steak Texas-sized 23oz khổng lồ. Kèm 2 món ăn kèm.",
 			variants: STEAK_VARIANTS
 		}
 	},
@@ -386,7 +386,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Ức gà tẩm bột chiên giòn Chicken Critters® kết hợp sườn nướng BBQ và khoai tây chiên giòn.",
+				"[Giá tham khảo] Ức gà tẩm bột chiên giòn Chicken Critters® kết hợp sườn nướng BBQ và khoai tây chiên giòn.",
 			variants: RIB_VARIANTS
 		}
 	},
@@ -395,8 +395,8 @@ export const SEED_PRODUCTS: ProductItems[] = [
 		id: "prd_cactus_blossom",
 		fields: {
 			code: 401,
-			name: "Cactus Blossom® (Starter)",
-			price: 185000,
+			name: "Cactus Petals",
+			price: 145000,
 			sold: 390,
 			image: cactusBlossomImg,
 			category_id: ["cat_starters"],
@@ -407,7 +407,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Hành tây chiên giòn nguyên củ khổng lồ kiểu Texas, dùng kèm sốt Cajun cay nhẹ — món khai vị biểu tượng để chia sẻ cùng nhóm bạn.",
+				"Cánh hành tây chiên giòn phần lớn kiểu Texas, dùng kèm sốt Spicy Ranch.",
 			variants: []
 		}
 	},
@@ -416,8 +416,8 @@ export const SEED_PRODUCTS: ProductItems[] = [
 		id: "prd_bacon_cheeseburger",
 		fields: {
 			code: 501,
-			name: "Bacon Cheeseburger*",
-			price: 295000,
+			name: "All-American Cheeseburger",
+			price: 290000,
 			sold: 224,
 			image: cheeseburgerImg,
 			category_id: ["cat_burger"],
@@ -428,7 +428,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Thịt bò nướng lửa kèm thịt xông khói giòn, phô mai Mỹ tan chảy, rau xà lách, cà chua, hành tây trên bánh bun cỡ Texas, kèm Steak Fries.",
+				"Burger bò 225g với phô mai Mỹ, xà lách, cà chua và hành tây. Kèm khoai tây chiên và dưa chuột muối.",
 			variants: []
 		}
 	},
@@ -448,7 +448,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Phi lê cá hồi Na Uy nướng mềm mọng, rưới sốt bơ chanh tiêu (lemon pepper sauce), kèm 2 món ăn kèm.",
+				"[Giá tham khảo] Phi lê cá hồi Na Uy nướng mềm mọng, rưới sốt bơ chanh tiêu (lemon pepper sauce), kèm 2 món ăn kèm.",
 			variants: []
 		}
 	},
@@ -490,7 +490,7 @@ export const SEED_PRODUCTS: ProductItems[] = [
 			amount_price_sale: undefined as unknown as number[],
 			type_sale: undefined as unknown as string[],
 			description:
-				"[Giá tham khảo từ global-menu] Bánh táo nướng truyền thống ăn kèm kem vani và sốt caramel quế mật ong.",
+				"[Giá tham khảo] Bánh táo nướng truyền thống ăn kèm kem vani và sốt caramel quế mật ong.",
 			variants: []
 		}
 	},

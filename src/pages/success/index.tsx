@@ -12,7 +12,7 @@ const SuccessPage: FC = () => {
 
 	return (
 		<Page className="flex flex-col justify-center h-[100vh]">
-			<Header title="Xác nhận đơn hàng" />
+			<Header title="Yêu cầu đặt bàn" />
 			<Box
 				flexDirection="column"
 				flex
@@ -20,17 +20,30 @@ const SuccessPage: FC = () => {
 				justifyContent="center"
 				className="bg-background h-full space-y-4 px-4"
 			>
-				<div className="pyro">
-					<div className="before"></div>
-					<div className="after"></div>
-				</div>
-				<img src={thanksAnimation} alt="" className="w-64 mx-auto" />
-				<img src={success} className="w-28 h-28 object-cover" alt="success" />
-				<Text className="font-bold text-2xl text-slate-700">Cảm ơn quý khách!</Text>
+				{lastOrder?.sent && (
+					<div className="pyro">
+						<div className="before"></div>
+						<div className="after"></div>
+					</div>
+				)}
+				{lastOrder?.sent && (
+					<>
+						<img src={thanksAnimation} alt="" className="w-64 mx-auto" />
+						<img src={success} className="w-28 h-28 object-cover" alt="" />
+					</>
+				)}
+				<Text className="font-bold text-2xl text-slate-700">{lastOrder?.sent ? "Cảm ơn quý khách!" : "Yêu cầu chưa được gửi"}</Text>
 				<Text className="text-sm text-slate-500 text-center">
-					Đây là <strong>bản dùng thử</strong>, đơn hàng chưa được gửi tới nhà hàng{" "}
-					<strong>Texas Roadhouse Landmark 81</strong>. Để đặt bàn, vui lòng gọi hotline{" "}
-					<strong>0888 153 689</strong>.
+					{lastOrder?.sent ? (
+						<>
+							Yêu cầu tới <strong>Texas Roadhouse Landmark 81</strong> đã được ghi nhận. Bàn chỉ được giữ sau khi nhà hàng gọi xác nhận.
+						</>
+					) : (
+						<>
+							Đây là <strong>bản dùng thử</strong>, yêu cầu chưa được gửi tới nhà hàng. Để đặt bàn, vui lòng gọi{" "}
+							<strong>0888 153 689</strong>.
+						</>
+					)}
 				</Text>
 				{lastOrder && (
 					<Box className="w-full max-w-sm bg-white rounded-xl p-4 space-y-1.5 border border-slate-200 text-left">
@@ -39,6 +52,9 @@ const SuccessPage: FC = () => {
 						</Text>
 						<Text size="xSmall" className="text-slate-600">
 							Chi nhánh: {lastOrder.storeName}
+						</Text>
+						<Text size="xSmall" className="text-slate-600">
+							Giờ đến: {lastOrder.scheduledAt}
 						</Text>
 						<Text size="xSmall" className="text-slate-600">
 							Số lượng: {lastOrder.totalQuantity} món • Tổng:{" "}

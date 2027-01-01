@@ -12,7 +12,9 @@ import { StoreItem } from "types/store";
 import { displayDistance } from "utils/location";
 
 export const StorePicker: FC = () => {
-	const { store, isLoading } = useStores();
+	const { store: allStores, isLoading } = useStores();
+	// Thực đơn hiện chỉ có món Texas Roadhouse nên chỉ nhận đặt bàn cho thương hiệu này
+	const store = allStores.filter((s) => s.fields.name.startsWith("Texas Roadhouse"));
 
 	const [isVisible, setVisible] = useState(false);
 	const [selected, setSelected] = useState<StoreItem>();

@@ -333,6 +333,11 @@ export const selectedPaymentMethodState = atom<string>({
 	default: "cash"
 });
 
+export const contactState = atom<{ name: string; phone: string; guests: string }>({
+	key: "contact",
+	default: { name: "", phone: "", guests: "2" }
+});
+
 export const orderNoteState = atom<string>({
 	key: "orderNote",
 	default: ""
@@ -346,6 +351,8 @@ export interface OrderSummarySnapshot {
 	note: string;
 	totalQuantity: number;
 	totalPrice: number;
+	scheduledAt: string;
+	sent: boolean;
 }
 
 export const lastOrderState = atom<OrderSummarySnapshot | null>({
