@@ -2,6 +2,8 @@ import { ElasticTextarea } from "components/elastic-textarea";
 import { ListRenderer } from "components/list-renderer";
 import RequestStorePickerLocation from "components/RequestStorePickerLocation";
 import React, { FC, Suspense } from "react";
+import { useRecoilState } from "recoil";
+import { orderNoteState } from "state";
 import { Box, Icon, Text } from "zmp-ui";
 
 import { PersonPicker, RequestPersonPickerPhone } from "./person-picker";
@@ -9,6 +11,7 @@ import { StorePicker } from "./store-picker";
 import { TimePicker } from "./time-picker";
 
 export const Delivery: FC = () => {
+	const [note, setNote] = useRecoilState(orderNoteState);
 	return (
 		<Box className="space-y-3 px-4">
 			<Text.Header>Hình thức nhận hàng</Text.Header>
@@ -49,9 +52,11 @@ export const Delivery: FC = () => {
 						right: (
 							<Box flex>
 								<ElasticTextarea
-									placeholder="Nhập ghi chú..."
+									placeholder="Ghi chú (số khách, ghế trẻ em, yêu cầu đặc biệt)..."
 									className="border-none px-0 w-full focus:outline-none"
 									maxRows={4}
+									value={note}
+									onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)}
 								/>
 							</Box>
 						)

@@ -6,9 +6,9 @@ import { Navigation } from "./navigation";
 import RoutesWithTransition from "./RoutesWithTransition";
 import { ScrollRestoration } from "./scroll-restoration";
 if (getSystemInfo().platform === "android") {
-	const androidSafeTop = Math.round(
-		(window as any)?.ZaloJavaScriptInterface?.getStatusBarHeight() / window.devicePixelRatio
-	);
+	const rawHeight = (window as any)?.ZaloJavaScriptInterface?.getStatusBarHeight?.();
+	const dpr = window.devicePixelRatio || 1;
+	const androidSafeTop = Number.isFinite(rawHeight) ? Math.round(rawHeight / dpr) : 0;
 	document.body.style.setProperty("--zaui-safe-area-inset-top", `${androidSafeTop}px`);
 }
 

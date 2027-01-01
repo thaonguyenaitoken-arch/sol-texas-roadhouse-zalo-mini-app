@@ -323,6 +323,36 @@ export const selectedDeliveryTimeState = atom({
 	default: +new Date()
 });
 
+export const selectedStoreNameState = atom<string>({
+	key: "selectedStoreName",
+	default: "Texas Roadhouse — Landmark 81 (B1-39)"
+});
+
+export const selectedPaymentMethodState = atom<string>({
+	key: "selectedPaymentMethod",
+	default: "cash"
+});
+
+export const orderNoteState = atom<string>({
+	key: "orderNote",
+	default: ""
+});
+
+export interface OrderSummarySnapshot {
+	orderId: string;
+	createdAt: string;
+	storeName: string;
+	paymentMethod: string;
+	note: string;
+	totalQuantity: number;
+	totalPrice: number;
+}
+
+export const lastOrderState = atom<OrderSummarySnapshot | null>({
+	key: "lastOrder",
+	default: null
+});
+
 export const requestLocationTriesState = atom({
 	key: "requestLocationTries",
 	default: 0

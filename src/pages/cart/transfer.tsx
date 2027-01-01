@@ -1,12 +1,14 @@
 import { PaymentMethodSkeleton } from "components/skeletons";
 import usePaymentMethod from "hooks/useSelectorPaymentMethod";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
+import { useRecoilState } from "recoil";
 import { getPaymentMethodInitiate } from "redux/payment-method/Actions";
+import { selectedPaymentMethodState } from "state";
 import { Box, Radio, Text } from "zmp-ui";
 
 export const Transfer = () => {
-	const [selectedOption, setSelectedOption] = useState<string | undefined>("cash");
+	const [selectedOption, setSelectedOption] = useRecoilState(selectedPaymentMethodState);
 	const dispatch = useDispatch();
 
 	const { paymentMethod, isLoading } = usePaymentMethod();

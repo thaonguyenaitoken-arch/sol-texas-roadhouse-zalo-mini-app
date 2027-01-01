@@ -1,8 +1,8 @@
 {
-	"name": "zaui-coffee",
+	"name": "sol-texas-roadhouse-zalo-mini-app",
 	"private": true,
 	"version": "1.1.0",
-	"description": "ZaUI Dev",
+	"description": "Mini Zalo App cho Sense Of Life (SOL) × Texas Roadhouse Landmark 81",
 	"repository": "",
 	"license": "UNLICENSED",
 	"browserslist": [
@@ -22,6 +22,7 @@
 		"lint": "eslint . --ext .ts,.tsx",
 		"lint:fix": "eslint . --fix --ext .ts,.tsx",
 		"prettier": "prettier --write",
+		"verify": "node scripts/verify-app.mjs",
 		"postinstall": "husky install"
 	},
 	"lint-staged": {

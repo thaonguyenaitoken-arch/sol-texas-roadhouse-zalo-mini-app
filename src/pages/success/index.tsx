@@ -1,32 +1,61 @@
 import React, { FC } from "react";
 import { useNavigate } from "react-router";
+import { useRecoilValue } from "recoil";
+import { lastOrderState } from "state";
 import success from "static/success.gif";
 import thanksAnimation from "static/thanks.gif";
 import { Box, Header, Page, Text, Button } from "zmp-ui";
 
 const SuccessPage: FC = () => {
 	const navigate = useNavigate();
+	const lastOrder = useRecoilValue(lastOrderState);
+
 	return (
 		<Page className="flex flex-col justify-center h-[100vh]">
-			<Header />
+			<Header title="Xác nhận đơn hàng" />
 			<Box
 				flexDirection="column"
 				flex
 				alignItems="center"
 				justifyContent="center"
-				className="bg-background h-full space-y-5"
+				className="bg-background h-full space-y-4 px-4"
 			>
 				<div className="pyro">
 					<div className="before"></div>
 					<div className="after"></div>
 				</div>
-				<div className="flex flex-col items-center space-y-2">
-					<img src={thanksAnimation} alt="" className="w-80 h-50 mx-auto mb-4" />
-				</div>
-				<img src={success} className="w-40 h-40 object-cover" alt="success" />
-				<Text className="font-bold text-3xl text-slate-700 mb-2">Cảm ơn!</Text>
-				<Text className="text-1xl mb-6 mt-10 text-slate-500">Đơn hàng đã đặt thành công.</Text>
-				<Button size="medium" className="mt-4" onClick={() => navigate("/")}>
+				<img src={thanksAnimation} alt="" className="w-64 mx-auto" />
+				<img src={success} className="w-28 h-28 object-cover" alt="success" />
+				<Text className="font-bold text-2xl text-slate-700">Cảm ơn quý khách!</Text>
+				<Text className="text-sm text-slate-500 text-center">
+					Yêu cầu đặt món tại <strong>Texas Roadhouse Landmark 81</strong> đã được ghi nhận.
+				</Text>
+				{lastOrder && (
+					<Box className="w-full max-w-sm bg-white rounded-xl p-4 space-y-1.5 border border-slate-200 text-left">
+						<Text size="xSmall" className="font-bold" style={{ color: "#B81D24" }}>
+							Mã đơn: {lastOrder.orderId}
+						</Text>
+						<Text size="xSmall" className="text-slate-600">
+							Chi nhánh: {lastOrder.storeName}
+						</Text>
+						<Text size="xSmall" className="text-slate-600">
+							Số lượng: {lastOrder.totalQuantity} món • Tổng:{" "}
+							<strong>{lastOrder.totalPrice.toLocaleString("vi-VN")}đ</strong>
+						</Text>
+						<Text size="xSmall" className="text-slate-600">
+							Thanh toán: {lastOrder.paymentMethod}
+						</Text>
+						{lastOrder.note && (
+							<Text size="xSmall" className="text-slate-600">
+								Ghi chú: {lastOrder.note}
+							</Text>
+						)}
+						<Text size="xxSmall" className="text-slate-400 pt-1">
+							Hotline hỗ trợ: 0888 153 689 • Mở cửa: 10:00 – 22:00
+						</Text>
+					</Box>
+				)}
+				<Button size="medium" className="mt-2" onClick={() => navigate("/")}>
 					Trở về trang chủ
 				</Button>
 			</Box>
