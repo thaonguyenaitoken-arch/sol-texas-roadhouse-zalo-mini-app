@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Chrome: Debug Mini App (localhost:3002)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3002",
+      "webRoot": "${workspaceFolder}/src",
+      "preLaunchTask": "ZMP: Start Dev (Port 3002)"
+    }
+  ]
+}

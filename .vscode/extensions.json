@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "zalo-mini-app.zalo-mini-app",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "mikestead.dotenv",
+    "formulahendry.auto-rename-tag"
+  ]
+}

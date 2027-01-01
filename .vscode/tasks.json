@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ZMP: Start Dev Server",
+      "type": "shell",
+      "command": "yarn start",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "ZMP: Start Dev (Port 3002)",
+      "type": "shell",
+      "command": "yarn dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ZMP: Build Tailwind CSS",
+      "type": "shell",
+      "command": "yarn build:css",
+      "problemMatcher": []
+    },
+    {
+      "label": "ZMP: Deploy Mini App",
+      "type": "shell",
+      "command": "yarn deploy",
+      "problemMatcher": []
+    },
+    {
+      "label": "TS: Type Check",
+      "type": "shell",
+      "command": "npx tsc --noEmit",
+      "problemMatcher": "$tsc",
+      "group": "test"
+    },
+    {
+      "label": "ESLint: Check",
+      "type": "shell",
+      "command": "yarn lint",
+      "problemMatcher": "$eslint-stylish",
+      "group": "test"
+    }
+  ]
+}

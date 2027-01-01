@@ -1,0 +1,25 @@
+{
+	"app": {
+		"title": "SOL × Texas Roadhouse L81",
+		"headerColor": "#B81D24",
+		"textColor": "white",
+		"statusBarColor": "#B81D24",
+		"leftButton": "none",
+		"statusBar": "transparent",
+		"selfControlLoading": false,
+		"hideAndroidBottomNavigationBar": false,
+		"hideIOSSafeAreaBottom": false,
+		"actionBarHidden": true
+	},
+	"debug": false,
+	"listCSS": [],
+	"listSyncJS": [],
+	"listAsyncJS": [],
+	"pages": ["/user", "/form", "/dynamic-route", "/about", "/404"],
+	"template": {
+		"primaryColor": "#B81D24",
+		"prefixCurrencySymbol": false,
+		"currencySymbol": "đ",
+		"headerLogo": ""
+	}
+}
