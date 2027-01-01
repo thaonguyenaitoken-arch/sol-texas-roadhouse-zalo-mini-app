@@ -13,15 +13,15 @@
 
 | Role | Person | Git email | Scope | Notes |
 |---|---|---|---|---|
-| PO/PM | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Discovery, scope, Ready, UAT acceptance, activation, migration approval | Unverified — chờ xác nhận qua `INT-0001` |
-| SA (Project) | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Architecture, shared contracts, key NFRs, infra/topology, cross-Unit integration | Unverified — chờ xác nhận qua `INT-0001` |
-| Tech Lead | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Unit delivery, local technical design, component/Unit Done | Unverified — chờ xác nhận qua `INT-0001` |
-| Designer | none | — | UI/UX final approval | Open — chờ xác nhận tại `OI-0001` |
-| BA | none | — | business analysis and review of agent-drafted requirements | Open — chờ xác nhận tại `OI-0001` |
-| Dev | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | collaborates with and reviews agent output | Unverified — chờ xác nhận qua `INT-0001` |
-| QA | none | — | reviews QA-owned test cases and builds their test code | Tech Lead tạm review cho tới khi gán người |
+| PO/PM | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Discovery, scope, Ready, UAT acceptance, activation, migration approval | Confirmed `solo` (`INT-0001`) |
+| SA (Project) | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Architecture, shared contracts, key NFRs, infra/topology, cross-Unit integration | Confirmed `solo` (`INT-0001`) |
+| Tech Lead | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | Unit delivery, local technical design, component/Unit Done | Confirmed `solo` (`INT-0001`) |
+| Designer | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | UI/UX final approval | Confirmed `solo` (`INT-0001`) |
+| BA | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | business analysis and review of agent-drafted requirements | Confirmed `solo` (`INT-0001`) |
+| Dev | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | collaborates with and reviews agent output | Confirmed `solo` (`INT-0001`) |
+| QA | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | reviews QA-owned test cases and builds their test code | Confirmed `solo` (`INT-0001`) |
 | DA | none | — | metric specs and SQL | Chưa có báo cáo/BI trong phạm vi hiện tại |
-| DevOps / SRE | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | platform/access constraints; owns production release | Unverified — chờ xác nhận qua `INT-0001` |
+| DevOps / SRE | thaonguyenaitoken-arch | 355449059+thaonguyenaitoken-arch@users.noreply.github.com | platform/access constraints; owns production release | Confirmed `solo` (`INT-0001`) |
 
 ## RACI per decision area
 

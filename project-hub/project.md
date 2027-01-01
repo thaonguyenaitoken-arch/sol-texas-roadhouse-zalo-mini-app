@@ -19,7 +19,7 @@
 
 ## Governance defaults
 
-- **UI/UX final approver:** Open — pending PO/PM
+- **UI/UX final approver:** PO/PM (`thaonguyenaitoken-arch` · `solo`, confirmed `INT-0001`)
 - **Business document language:** vi
 - **Design System baseline:** `zmp-ui@1.6.0-rc.6`
 - **Human QA required:** yes — trigger: device/UX testing (Zalo Mini App trên iOS & Android)
