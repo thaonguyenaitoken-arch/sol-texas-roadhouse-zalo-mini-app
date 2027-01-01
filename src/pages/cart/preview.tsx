@@ -17,7 +17,7 @@ const PAYMENT_AT_RESTAURANT = "Thanh toán tại nhà hàng";
 
 export const CartPreview: FC = () => {
 	const cart = useSelectorCart();
-	const { brand, brandId, activeStoreName, specialDateNotice } = useCurrentBrand();
+	const { brand, brandId, activeStoreName, hotline, specialDateNotice } = useCurrentBrand();
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
 	const [isSending, setIsSending] = useState(false);
@@ -82,7 +82,7 @@ export const CartPreview: FC = () => {
 			} catch (err) {
 				console.warn("submitOrder failed", err);
 				setIsSending(false);
-				return setError(`Chưa xác nhận được đơn. Bạn thử lại hoặc gọi ${brand.hotline}.`);
+				return setError(`Chưa xác nhận được đơn. Bạn thử lại hoặc gọi ${hotline}.`);
 			}
 		}
 
@@ -91,7 +91,7 @@ export const CartPreview: FC = () => {
 			createdAt: new Date().toLocaleString("vi-VN"),
 			brandId,
 			brandName: brand.name,
-			hotline: brand.hotline,
+			hotline,
 			openingHoursLabel: brand.openingHoursLabel,
 			storeName: activeStoreName,
 			paymentMethod: PAYMENT_AT_RESTAURANT,

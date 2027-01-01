@@ -10,7 +10,7 @@ import { Box, Header, Text } from "zmp-ui";
 
 export const Welcome: React.FC = () => {
 	const user = useRecoilValueLoadable(userState);
-	const { brand } = useCurrentBrand();
+	const { brand, hotline } = useCurrentBrand();
 
 	return (
 		<React.Fragment>
@@ -29,11 +29,11 @@ export const Welcome: React.FC = () => {
 								<Text.Title size="small">SOL Dining • {brand.shortName}</Text.Title>
 								{user.state === "hasValue" && user.contents?.name ? (
 									<Text size="xxSmall" className="text-gray">
-										Chào {user.contents.name}! • {brand.hotline}
+										Chào {user.contents.name}! • {hotline}
 									</Text>
 								) : (
 									<Text size="xxSmall" className="text-gray">
-										Sense Of Life • {brand.hotline}
+										Sense Of Life • {hotline}
 									</Text>
 								)}
 							</Box>

@@ -5,7 +5,7 @@ import { StoreItem } from "types/store";
 
 import type { Brand } from "./index";
 
-const svgDataUri = (svg: string) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+const svgDataUri = (svg: string) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg).replace(/[()']/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`;
 
 const makeKsyCard = (label: string, title: string, subtitle: string, bg1: string, bg2: string, w = 600, h = 600) =>
 	svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -33,6 +33,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — Landmark 81",
 			address: "Tầng B1, 208 Nguyễn Hữu Cảnh, Quận Bình Thạnh, TP.HCM • 085 221 7699",
+			hotline: "085 221 7699",
 			lat: 10.7949,
 			long: 106.7218,
 			distance: 0.1
@@ -43,6 +44,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — Vincom Mega Mall Grand Park",
 			address: "Tầng 4, 88 Nguyễn Xiển, Long Bình, TP. Thủ Đức • 085 221 7699",
+			hotline: "085 221 7699",
 			lat: 10.8415,
 			long: 106.8432,
 			distance: 14.5
@@ -53,6 +55,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — LOTTE Mart Quận 7",
 			address: "Tầng 1, 469 Nguyễn Hữu Thọ, Phường Tân Hưng, Quận 7, TP.HCM • 0911 764 389",
+			hotline: "0911 764 389",
 			lat: 10.741,
 			long: 106.7024,
 			distance: 6.4
@@ -63,6 +66,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — AEON MALL Bình Tân",
 			address: "Tầng 3, 01 đường số 17A, Phường An Lạc, TP.HCM • 0888 104 799",
+			hotline: "0888 104 799",
 			lat: 10.7429,
 			long: 106.6122,
 			distance: 13.8
@@ -73,6 +77,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — AEON MALL Đà Nẵng",
 			address: "Tầng 4, 46 Điện Biên Phủ, Quận Thanh Khê, Đà Nẵng • 0888 104 799",
+			hotline: "0888 104 799",
 			lat: 16.0653,
 			long: 108.1981,
 			distance: 600
@@ -83,6 +88,7 @@ export const KSY_STORES: StoreItem[] = [
 		fields: {
 			name: "KSY — Vincom Long Xuyên",
 			address: "Tầng trệt, 1242 Trần Hưng Đạo, Long Xuyên, An Giang • 0888 104 799",
+			hotline: "0888 104 799",
 			lat: 10.3712,
 			long: 105.4323,
 			distance: 148

@@ -5,7 +5,7 @@ import { StoreItem } from "types/store";
 
 import type { Brand } from "./index";
 
-const svgDataUri = (svg: string) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+const svgDataUri = (svg: string) => `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg).replace(/[()']/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`;
 
 const makeS79Card = (label: string, title: string, subtitle: string, bg1: string, bg2: string, w = 600, h = 600) =>
 	svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">

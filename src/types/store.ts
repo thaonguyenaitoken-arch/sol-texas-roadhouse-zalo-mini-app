@@ -18,6 +18,7 @@ export interface StoreFields {
 	lat: number;
 	name: string;
 	address: string;
+	hotline?: string;
 	distance: number;
 }
 

@@ -80,6 +80,9 @@ export const isMenuAvailableForStore = (brand: Brand, storeName?: string): boole
 	return Boolean(matched && matched.id === brand.menuStoreId);
 };
 
+export const getStoreHotline = (brand: Brand, storeName?: string): string =>
+	brand.stores.find((s) => s.fields.name === storeName)?.fields.hotline ?? brand.hotline;
+
 export const getBrandProductsForStore = (brand: Brand, storeName?: string): ProductItems[] =>
 	isMenuAvailableForStore(brand, storeName) ? brand.products : [];
 

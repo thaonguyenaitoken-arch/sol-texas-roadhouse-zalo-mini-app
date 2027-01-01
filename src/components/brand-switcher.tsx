@@ -7,7 +7,7 @@ import { RootState } from "redux/rootReducer";
 import { Box, Button, Text } from "zmp-ui";
 
 export const BrandSwitcher: FC = () => {
-	const { brandId, brand, selectBrand, activeStoreName } = useCurrentBrand();
+	const { brandId, brand, selectBrand, activeStoreName, hotline } = useCurrentBrand();
 	const cartsByBrand = useSelector((state: RootState) => state.cart.cartsByBrand);
 	const navigate = useNavigate();
 
@@ -44,7 +44,7 @@ export const BrandSwitcher: FC = () => {
 			<Box flex justifyContent="space-between" alignItems="center" className="gap-2">
 				<Box className="min-w-0 flex-1">
 					<Text size="xxSmall" className="font-semibold truncate" style={{ color: brand.color }}>
-						{brand.name} • {brand.hotline}
+						{brand.name} • {hotline}
 					</Text>
 					<Text size="xxSmall" className="text-gray truncate">
 						{activeStoreName} • {brand.openingHoursLabel}

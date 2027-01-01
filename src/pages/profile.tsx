@@ -99,7 +99,7 @@ const Other: FC = () => {
 };
 
 const ProfilePage: FC = () => {
-	const { brand, activeStore } = useCurrentBrand();
+	const { brand, hotline, activeStore } = useCurrentBrand();
 	return (
 		<Page>
 			<Header showBackIcon={false} title={`SOL Dining • ${brand.shortName}`} />
@@ -117,7 +117,7 @@ const ProfilePage: FC = () => {
 					</Text>
 				)}
 				<Text size="xSmall" className="text-gray">
-					Hotline: {brand.hotline} • {brand.openingHoursLabel}
+					Hotline: {hotline} • {brand.openingHoursLabel}
 				</Text>
 			</Box>
 			<Personal />

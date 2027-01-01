@@ -5,6 +5,7 @@ import {
 	getBrandCategoriesForStore,
 	getBrandProductsForStore,
 	getSpecialDateNotice,
+	getStoreHotline,
 	isMenuAvailableForStore
 } from "data/brands";
 import { useCallback, useMemo } from "react";
@@ -60,6 +61,7 @@ export const useCurrentBrand = () => {
 		brand,
 		activeStore,
 		activeStoreName,
+		hotline: getStoreHotline(brand, activeStoreName),
 		setStoreName,
 		selectBrand,
 		menuAvailable,

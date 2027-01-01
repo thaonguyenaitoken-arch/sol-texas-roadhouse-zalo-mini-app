@@ -1,7 +1,7 @@
 import { getServiceSlots, getSpecialDateNotice } from "data/brands";
 import { useCurrentBrand } from "hooks/useCurrentBrand";
 import React, { FC, useEffect, useMemo, useState } from "react";
-import { useSetRecoilState } from "recoil";
+import { useRecoilState } from "recoil";
 import { selectedDeliveryTimeState } from "state";
 import { displayDate, displayTime } from "utils/date";
 import { matchStatusBarColor } from "utils/device";
@@ -20,7 +20,7 @@ const atMinutes = (day: number, minutes: number) => {
 
 export const TimePicker: FC = () => {
 	const { brand } = useCurrentBrand();
-	const setDeliveryTime = useSetRecoilState(selectedDeliveryTimeState);
+	const [deliveryTime, setDeliveryTime] = useRecoilState(selectedDeliveryTimeState);
 
 	const days = useMemo(() => {
 		const today = startOfDay(new Date());
@@ -32,9 +32,16 @@ export const TimePicker: FC = () => {
 		});
 	}, [brand]);
 
-	const [day, setDay] = useState(days[0]);
+	const [day, setDay] = useState(() => {
+		// Giữ ngày giờ khách đã chọn khi rời giỏ hàng rồi quay lại
+		const chosen = startOfDay(deliveryTime);
+		return days.includes(chosen) ? chosen : days[0];
+	});
 	const slots = useMemo(() => getServiceSlots(brand, day), [brand, day]);
-	const [minutes, setMinutes] = useState(() => slots[0] ?? 0);
+	const [minutes, setMinutes] = useState(() => {
+		const d = new Date(deliveryTime);
+		return d.getHours() * 60 + d.getMinutes();
+	});
 
 	useEffect(() => {
 		if (!days.includes(day)) setDay(days[0]);
