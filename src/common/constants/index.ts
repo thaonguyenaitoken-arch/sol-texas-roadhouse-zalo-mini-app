@@ -16,7 +16,9 @@ export const TABLE = {
 export const BASE_ID = "apphCRzZ88qQxnHGM";
 
 export const KEY_LOCAL_STORAGE = {
-	KEY_CART: "CartProduct"
+	KEY_CART: "CartProduct",
+	KEY_CART_BY_BRAND: "CartProductByBrand",
+	KEY_BRAND: "SelectedBrand"
 };
 
 export const LOCATION = {

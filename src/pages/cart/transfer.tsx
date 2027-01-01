@@ -1,4 +1,5 @@
 import { PaymentMethodSkeleton } from "components/skeletons";
+import { useCurrentBrand } from "hooks/useCurrentBrand";
 import usePaymentMethod from "hooks/useSelectorPaymentMethod";
 import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
@@ -9,6 +10,7 @@ import { Box, Radio, Text } from "zmp-ui";
 
 export const Transfer = () => {
 	const [selectedOption, setSelectedOption] = useRecoilState(selectedPaymentMethodState);
+	const { brand } = useCurrentBrand();
 	const dispatch = useDispatch();
 
 	const { paymentMethod, isLoading } = usePaymentMethod();
@@ -27,14 +29,16 @@ export const Transfer = () => {
 			<Box className="bg-background rounded-xl space-y-8">
 				<Box className="space-y-8 p-4">
 					{isLoading ? (
-						<PaymentMethodSkeleton numberMethod={3} />
+						<PaymentMethodSkeleton numberMethod={2} />
 					) : (
 						<>
 							{paymentMethod?.map((item, index) => (
 								<Box key={index} className="space-y-2">
 									<Box className="flex flex-row items-center justify-between">
-										<Box key={index} className="flex flex-row items-center space-x-2">
-											<img src={item.fields.image} className="w-8 h-8 p-1 rounded" alt="payment" />
+										<Box className="flex flex-row items-center space-x-2">
+											{item.fields.image && (
+												<img src={item.fields.image} className="w-8 h-8 p-1 rounded" alt="payment" />
+											)}
 											<Text>{item.fields.title}</Text>
 										</Box>
 										<Radio
@@ -42,7 +46,6 @@ export const Transfer = () => {
 											size="medium"
 											value={item.fields.value}
 											checked={selectedOption === item.fields.value}
-											disabled={item.fields.value !== "cash"}
 											onChange={() => handleRadioChange(item.fields.value)}
 										/>
 									</Box>
@@ -50,10 +53,10 @@ export const Transfer = () => {
 									{selectedOption === "zalopay" && item.fields.value === "zalopay" && (
 										<Box className="p-3 rounded-lg bg-white space-y-1">
 											<Text className="text-xs font-medium">
-												ZaloPay / Chuyển khoản QR — Texas Roadhouse Landmark 81
+												ZaloPay / Chuyển khoản QR — {brand.name}
 											</Text>
 											<Text className="text-xs text-gray">
-												Thanh toán trực tuyến chưa mở. Vui lòng thanh toán tại nhà hàng.
+												Thanh toán trực tuyến sẽ kích hoạt sau khi cấu hình backend ký MAC (`OI-0003`) & Zalo Mini App ID (`OI-0004`). Vui lòng chọn thanh toán tại nhà hàng khi thử nghiệm.
 											</Text>
 										</Box>
 									)}

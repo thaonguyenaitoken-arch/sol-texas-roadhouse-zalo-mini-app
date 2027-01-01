@@ -1,6 +1,5 @@
-// eslint-disable-next-line eslint-comments/disable-enable-pair
-/* eslint-disable jsx-a11y/alt-text */
 //* LIB
+import { useCurrentBrand } from "hooks/useCurrentBrand";
 import React from "react";
 import { useRecoilValueLoadable } from "recoil";
 import { userState } from "state";
@@ -9,10 +8,9 @@ import logo from "static/logo.png";
 import { getConfig } from "utils/config";
 import { Box, Header, Text } from "zmp-ui";
 
-import appConfig from "../../../app-config.json";
-
 export const Welcome: React.FC = () => {
 	const user = useRecoilValueLoadable(userState);
+	const { brand } = useCurrentBrand();
 
 	return (
 		<React.Fragment>
@@ -28,14 +26,14 @@ export const Welcome: React.FC = () => {
 								alt="Sense Of Life"
 							/>
 							<Box>
-								<Text.Title size="small">{appConfig.app.title}</Text.Title>
+								<Text.Title size="small">SOL Dining • {brand.shortName}</Text.Title>
 								{user.state === "hasValue" && user.contents?.name ? (
 									<Text size="xxSmall" className="text-gray">
-										Chào {user.contents.name}! • B1-39 Landmark 81
+										Chào {user.contents.name}! • {brand.hotline}
 									</Text>
 								) : (
 									<Text size="xxSmall" className="text-gray">
-										Sense Of Life • B1-39 Landmark 81
+										Sense Of Life • {brand.hotline}
 									</Text>
 								)}
 							</Box>

@@ -2,20 +2,23 @@ import { FinalPrice } from "components/display/final-price";
 import { DisplayPrice } from "components/display/price";
 import { ProductPicker } from "components/product/picker";
 import { Section } from "components/section";
-import { ProductSlideSkeleton } from "components/skeletons";
-import useStoreProduct from "hooks/useSelectorProduct";
-import React, { FC, Suspense } from "react";
+import { useCurrentBrand } from "hooks/useCurrentBrand";
+import React, { FC } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { recommendProductsState } from "utils/product";
 import { Box, Text } from "zmp-ui";
 
-export const RecommendContent: FC = () => {
-	const { products } = useStoreProduct();
-	const recommendProducts = recommendProductsState(products);
+export const Recommend: FC = () => {
+	const { brand, products, menuAvailable, specialDateNotice } = useCurrentBrand();
+
+	if (!menuAvailable || specialDateNotice || products.length === 0) {
+		return null;
+	}
+
+	const recommendProducts = products.slice(0, 6);
 
 	return (
 		<Section title="Món đặc trưng hôm nay" padding="title-only">
-			<Swiper slidesPerView={1.25} spaceBetween={16} className="px-4">
+			<Swiper key={brand.id} slidesPerView={1.25} spaceBetween={16} className="px-4">
 				{recommendProducts.map((product) => (
 					<SwiperSlide key={product.id}>
 						<ProductPicker product={product}>
@@ -60,31 +63,5 @@ export const RecommendContent: FC = () => {
 				))}
 			</Swiper>
 		</Section>
-	);
-};
-
-export const RecommendFallback: FC = () => {
-	const { products } = useStoreProduct();
-	const recommendProducts = recommendProductsState(products);
-
-	const recommendProductsNew = [...new Array(recommendProducts.length)];
-
-	return (
-		<Section title="Món đặc trưng hôm nay" padding="title-only">
-			<Swiper slidesPerView={1.25} spaceBetween={16} className="px-4">
-				{recommendProductsNew.map((_, i) => (
-					<SwiperSlide key={i}>
-						<ProductSlideSkeleton />
-					</SwiperSlide>
-				))}
-			</Swiper>
-		</Section>
-	);
-};
-
-export const Recommend: FC = () => {
-	const { isLoading } = useStoreProduct();
-	return (
-		<Suspense fallback={<RecommendFallback />}>{isLoading ? <RecommendFallback /> : <RecommendContent />}</Suspense>
 	);
 };

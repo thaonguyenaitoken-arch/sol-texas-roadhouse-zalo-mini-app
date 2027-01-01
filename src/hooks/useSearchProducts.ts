@@ -6,43 +6,48 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 //* IMPORT
+import { useCurrentBrand } from "hooks/useCurrentBrand";
 import { RootState } from "redux/rootReducer";
 import { getProductSearchKey } from "redux/search/Actions";
-import { ProductItem, InitialProdInterface } from "types/product";
+import { ProductItem } from "types/product";
+
 const useSearchProducts = () => {
 	const dispatch = useDispatch();
+	const { products, specialDateNotice } = useCurrentBrand();
 
 	const [keySearch, setKeySearch] = useState("");
-	const state = useSelector((state: RootState) => state.product);
-	const { products } = state as InitialProdInterface;
 	const [isMounted, setIsMounted] = useState(false);
+
 	const filteredProducts = useMemo(() => {
+		if (specialDateNotice) return [] as ProductItem[];
 		if (isMounted && keySearch) {
+			const needle = keySearch.toLocaleLowerCase();
 			return products.filter((product) => {
-				const nameProduct =
-					product.fields.name.toLocaleLowerCase() + product.fields.description.toLocaleLowerCase();
-				return nameProduct.includes(keySearch.toLocaleLowerCase());
+				const haystack =
+					(product.fields.name ?? "").toLocaleLowerCase() +
+					" " +
+					(product.fields.description ?? "").toLocaleLowerCase();
+				return haystack.includes(needle);
 			}) as ProductItem[];
-		} else {
-			return [] as ProductItem[];
 		}
-	}, [keySearch, products, isMounted]);
+		return [] as ProductItem[];
+	}, [keySearch, products, isMounted, specialDateNotice]);
 
 	const debouncedSearch = useMemo(
 		() =>
-			debounce((searchKey) => {
+			debounce((searchKey: string) => {
 				setKeySearch(searchKey);
-			}, 500),
+			}, 300),
 		[]
 	);
 
 	useEffect(() => {
 		if (!isMounted) {
-			return setIsMounted(true);
+			setIsMounted(true);
+			return;
 		}
-
 		dispatch(getProductSearchKey(filteredProducts as any));
-	}, [keySearch]);
+	}, [keySearch, products, specialDateNotice]);
 
 	return {
 		keySearch,
@@ -54,6 +59,5 @@ export default useSearchProducts;
 
 export const useSelectSearch = () => {
 	const state = useSelector((state: RootState) => state.searchProducts);
-
 	return state;
 };

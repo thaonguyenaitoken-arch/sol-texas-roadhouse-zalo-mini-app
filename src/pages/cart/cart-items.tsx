@@ -1,19 +1,19 @@
-import { KEY_LOCAL_STORAGE } from "common/constants";
 import { FinalPrice } from "components/display/final-price";
 import { DisplaySelectedOptions } from "components/display/selected-options";
 import { ListRenderer } from "components/list-renderer";
 import { ProductPicker } from "components/product/picker";
 import ToolTip from "components/tooltip";
+import { useCurrentBrand } from "hooks/useCurrentBrand";
 import useSelectorCart from "hooks/useSelectorCart";
-import React, { FC, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { FC, useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { getCartSuccessAction } from "redux/cart/Actions";
 import { CartItem } from "types/cart";
-import { saveToLocalStorage } from "utils/local-storage";
 import { Box, Button, Icon, Text } from "zmp-ui";
 
 export const CartItems: FC = () => {
 	const cart = useSelectorCart();
+	const { brand, brandId } = useCurrentBrand();
 	const productListInCart = cart.cart;
 	const dispatch = useDispatch();
 	const [editingItem, setEditingItem] = useState<CartItem | undefined>();
@@ -21,11 +21,10 @@ export const CartItems: FC = () => {
 
 	const removeItem = (itemToRemove: CartItem) => {
 		const updatedCartData = productListInCart.filter((item) => item !== itemToRemove);
-		dispatch(getCartSuccessAction(updatedCartData));
+		dispatch(getCartSuccessAction(updatedCartData, brandId));
 	};
 	const removeAllItems = () => {
-		// Update the cart by assigning an empty list
-		dispatch(getCartSuccessAction([]));
+		dispatch(getCartSuccessAction([], brandId));
 	};
 
 	const scrollToTop = () => {
@@ -50,10 +49,6 @@ export const CartItems: FC = () => {
 		};
 	}, []);
 
-	useEffect(() => {
-		saveToLocalStorage(KEY_LOCAL_STORAGE.KEY_CART, JSON.stringify(productListInCart));
-	}, [productListInCart]);
-
 	return (
 		<Box className="py-3 px-4" id="top-of-page">
 			{productListInCart.length > 0 ? (
@@ -71,8 +66,7 @@ export const CartItems: FC = () => {
 									JSON.stringify({ product: product.id, options, quantity })
 								}
 								renderLeft={(item) => (
-									// eslint-disable-next-line jsx-a11y/alt-text
-									<img className="w-10 h-10 rounded-lg" src={item.product.fields.image} />
+									<img className="w-10 h-10 rounded-lg object-cover" src={item.product.fields.image} alt="" />
 								)}
 								renderRight={(item) => (
 									<Box flex className="space-x-1">
@@ -107,13 +101,13 @@ export const CartItems: FC = () => {
 					</ProductPicker>
 					<Box flex className="space-x-1 flex justify-center zaui-box p-4">
 						<Text className="text-red-700 font-medium cursor-pointer" onClick={removeAllItems}>
-							Xóa toàn bộ
+							Xóa toàn bộ ({brand.shortName})
 						</Text>
 					</Box>
 				</React.Fragment>
 			) : (
-				<Text className="bg-background rounded-xl py-8 px-4 text-center text-gray" size="xxSmall">
-					Không có sản phẩm trong giỏ hàng
+				<Text className="bg-background rounded-xl py-6 px-4 text-center text-gray" size="xxSmall">
+					Chưa chọn món cho {brand.name}. Bạn vẫn có thể điền thông tin bên dưới để đặt bàn.
 				</Text>
 			)}
 		</Box>

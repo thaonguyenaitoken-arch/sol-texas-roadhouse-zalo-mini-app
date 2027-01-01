@@ -1,42 +1,60 @@
-import { KEY_LOCAL_STORAGE } from "common/constants";
+import { BrandId, isBrandId } from "data/brands";
 import { Cart, CartAction, CartItem, InitialDefaultCart } from "types/cart";
-import { getFromLocalStorage, saveToLocalStorage } from "utils/local-storage";
+import { loadCartsByBrand, loadSelectedBrand, saveCartsByBrand } from "utils/brand-storage";
 import { calcFinalPrice } from "utils/product";
 
 import { TYPES } from "./Types";
 
-const cartLocal = getFromLocalStorage(KEY_LOCAL_STORAGE.KEY_CART) || [];
-
-const initCartState: InitialDefaultCart = {
-	cart: cartLocal,
-	totalQuantity: cartLocal.reduce((total: number, item: CartItem) => total + item.quantity, 0),
-	totalPrice: cartLocal.reduce(
+const calcTotals = (cart: Cart) => ({
+	totalQuantity: cart.reduce((total: number, item: CartItem) => total + item.quantity, 0),
+	totalPrice: cart.reduce(
 		(total: number, item: CartItem) => total + item.quantity * (calcFinalPrice(item.product.fields, item.options) ?? 0),
 		0
 	)
+});
+
+const initialBrandId: BrandId = loadSelectedBrand();
+const initialCarts = loadCartsByBrand();
+const initialActiveCart = initialCarts[initialBrandId] || [];
+
+const initCartState: InitialDefaultCart = {
+	activeBrandId: initialBrandId,
+	cartsByBrand: initialCarts,
+	cart: initialActiveCart,
+	...calcTotals(initialActiveCart)
 };
 
-const CartReducer = (state: InitialDefaultCart = initCartState, action: CartAction<Cart>) => {
-	const { type, payload } = action;
-	switch (type) {
-		case TYPES.GET_CART_SUCCESS:
-			const totalQuantity = payload.reduce((total, item) => total + item.quantity, 0);
-			const totalPrice = payload.reduce(
-				(total, item) => total + item.quantity * (calcFinalPrice(item.product.fields, item.options) ?? 0),
-				0
-			);
-			saveToLocalStorage(KEY_LOCAL_STORAGE.KEY_CART, JSON.stringify(payload));
+const CartReducer = (state: InitialDefaultCart = initCartState, action: CartAction<Cart | BrandId>) => {
+	switch (action.type) {
+		case TYPES.SET_ACTIVE_BRAND_CART: {
+			const nextBrand: BrandId = isBrandId(action.payload) ? action.payload : state.activeBrandId;
+			const activeCart = state.cartsByBrand[nextBrand] || [];
 			return {
 				...state,
-				cart: payload,
-				totalQuantity: totalQuantity,
-				totalPrice: totalPrice
+				activeBrandId: nextBrand,
+				cart: activeCart,
+				...calcTotals(activeCart)
 			};
-
-		default:
+		}
+		case TYPES.GET_CART_SUCCESS: {
+			const targetBrand: BrandId =
+				action.brandId && isBrandId(action.brandId) ? action.brandId : state.activeBrandId;
+			const nextCart = Array.isArray(action.payload) ? action.payload : [];
+			const nextCartsByBrand = {
+				...state.cartsByBrand,
+				[targetBrand]: nextCart
+			};
+			saveCartsByBrand(nextCartsByBrand);
+			const activeCart = targetBrand === state.activeBrandId ? nextCart : state.cart;
 			return {
-				...state
+				...state,
+				cartsByBrand: nextCartsByBrand,
+				cart: activeCart,
+				...calcTotals(activeCart)
 			};
+		}
+		default:
+			return state;
 	}
 };
 

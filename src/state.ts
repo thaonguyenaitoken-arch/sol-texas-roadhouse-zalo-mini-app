@@ -259,38 +259,32 @@ export const resultState = selector<Product[]>({
 	}
 });
 
-export const storesState = atom<Store[]>({
-	key: "stores",
-	default: [
-		{
-			id: 1,
-			name: "Texas Roadhouse — Landmark 81 (B1-39)",
-			address: "Gian B1-39, Tầng B1, Landmark 81, Vinhomes Tân Cảng, 772 Điện Biên Phủ, P. Thạnh Mỹ Tây, TP. HCM",
-			lat: 10.795047,
-			long: 106.721978
-		},
-		{
-			id: 2,
-			name: "SOL • Kohaku Sashimi & Yakiniku (B1-29.30)",
-			address: "Gian B1-29.30, Tầng B1, Landmark 81, 772 Điện Biên Phủ, P. Thạnh Mỹ Tây, TP. HCM",
-			lat: 10.7949,
-			long: 106.7218
-		},
-		{
-			id: 3,
-			name: "SOL • Machida Shoten Ramen (B1)",
-			address: "Tầng B1, Landmark 81, Vinhomes Tân Cảng, TP. HCM",
-			lat: 10.7951,
-			long: 106.722
-		},
-		{
-			id: 4,
-			name: "SOL • S79 Japanese Teppanyaki (Tầng 79)",
-			address: "Tầng 79, Landmark 81, 772 Điện Biên Phủ, TP. HCM",
-			lat: 10.795,
-			long: 106.7221
+import { BrandId, BRAND_LIST, getBrand } from "data/brands";
+import { loadSelectedBrand, saveSelectedBrand } from "utils/brand-storage";
+
+export const selectedBrandState = atom<BrandId>({
+	key: "selectedBrand",
+	default: loadSelectedBrand(),
+	effects: [
+		({ onSet }) => {
+			onSet((nextBrand) => {
+				saveSelectedBrand(nextBrand);
+			});
 		}
 	]
+});
+
+export const storesState = atom<Store[]>({
+	key: "stores",
+	default: BRAND_LIST.flatMap((brand, bi) =>
+		brand.stores.map((s, si) => ({
+			id: bi * 100 + si + 1,
+			name: s.fields.name,
+			address: s.fields.address,
+			lat: s.fields.lat,
+			long: s.fields.long
+		}))
+	)
 });
 
 export const nearbyStoresState = selector({
@@ -325,7 +319,7 @@ export const selectedDeliveryTimeState = atom({
 
 export const selectedStoreNameState = atom<string>({
 	key: "selectedStoreName",
-	default: "Texas Roadhouse — Landmark 81 (B1-39)"
+	default: getBrand(loadSelectedBrand()).stores[0]?.fields.name ?? ""
 });
 
 export const selectedPaymentMethodState = atom<string>({
@@ -346,6 +340,10 @@ export const orderNoteState = atom<string>({
 export interface OrderSummarySnapshot {
 	orderId: string;
 	createdAt: string;
+	brandId: BrandId;
+	brandName: string;
+	hotline: string;
+	openingHoursLabel: string;
 	storeName: string;
 	paymentMethod: string;
 	note: string;
@@ -353,6 +351,8 @@ export interface OrderSummarySnapshot {
 	totalPrice: number;
 	scheduledAt: string;
 	sent: boolean;
+	isSpecialDate?: boolean;
+	specialDateNotice?: string;
 }
 
 export const lastOrderState = atom<OrderSummarySnapshot | null>({
@@ -387,7 +387,7 @@ export const locationState = selector<{ latitude: string; longitude: string } | 
 					"Chi tiết tham khảo: ",
 					"https://mini.zalo.me/blog/thong-bao-thay-doi-luong-truy-xuat-thong-tin-nguoi-dung-tren-zalo-mini-app"
 				);
-				console.warn("Giả lập vị trí mặc định: Landmark 81 (Texas Roadhouse B1-39)");
+				console.warn("Giả lập vị trí mặc định: Landmark 81");
 				return {
 					latitude: "10.795047",
 					longitude: "106.721978"

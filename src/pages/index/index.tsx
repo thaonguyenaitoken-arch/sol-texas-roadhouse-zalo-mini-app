@@ -1,5 +1,6 @@
+import { BrandSwitcher } from "components/brand-switcher";
 import { Divider } from "components/divider";
-import React, { Suspense } from "react";
+import React, { FC, Suspense } from "react";
 import { Box, Page } from "zmp-ui";
 
 import { Banner } from "./banner";
@@ -9,10 +10,11 @@ import { ProductList } from "./product-list";
 import { Recommend } from "./recommend";
 import { Welcome } from "./welcome";
 
-const HomePage: React.FunctionComponent = () => {
+const HomePage: FC = () => {
 	return (
 		<Page className="relative flex-1 flex flex-col bg-white">
 			<Welcome />
+			<BrandSwitcher />
 			<Box className="flex-1 overflow-auto">
 				<Inquiry />
 				<Banner />
